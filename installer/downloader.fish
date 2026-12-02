@@ -10,7 +10,6 @@ end
 export DLVersion=v0.1.11
 
 #----------------------------------------------------------
-
 function log
     #使用INS前缀是方便过滤查看
     echo INS (date '+[%Y-%m-%d %H:%M:%S]') $argv
@@ -36,16 +35,10 @@ function curl_download
     or return $status
 end
 
-
-
-
-
-
 function hiddenSudoRefresh
     # 先验证 sudo 认证
     sudo -v
     or return $status
-
     # 避免重复启动
     if set -q sudo_refresh_pid
         kill $sudo_refresh_pid 2>/dev/null
@@ -53,14 +46,9 @@ function hiddenSudoRefresh
     end
 
     # 后台定期刷新
-
-    # 这样写并不会返回。必须启用子shell才能达到目的。
+    # 直接写begin。。。end。。不会返回。必须启用子shell才能达到目的。
     #     begin
-    #         while true
-    #             sleep 60
-    #             sudo -n -v
-    #             or break
-    #         end
+    #        ....
     #     end </dev/null >/dev/null 2>&1 &
 
     fish -c '
@@ -91,33 +79,19 @@ function cleanupSudoRefresh --on-event fish_exit
     end
 end
 
-
 function check_proxy
-
     if set -q https_proxy
         set -gx http_proxy "$https_proxy"
-
     else
         if set -q http_proxy
             set -gx https_proxy "$http_proxy"
         end
     end
-
 end
-
 
 #----------------------------------------------------------
 
-
 function user_fetch_takahome
-
-    function __doc
-
-    end
-
-    #pushd popd是为了保证cd不会影响函数之外。其实在本脚本中没有必要。
-#     pushd . > /dev/null
-
     if set -q localUrl
 #     localUrl被定义
 #         gitUrl= localUrl+".git"
@@ -159,16 +133,7 @@ function user_fetch_takahome
         set -q gitProxy; or set -gx gitProxy "$https_proxy"
     end
 
-#     if set -q git_proxy
-#         set -gx gitProxy $git_proxy
-#     else if set -q https_proxy
-#         set -gx gitProxy $https_proxy
-#     else
-#         set -gx gitProxy ""
-#     end
-
     log "git proxy:$gitProxy url:$gitUrl branch:$gitBranch"
-
 
     # 开始正式下载和编译
 
