@@ -150,6 +150,25 @@ function pull_images
 
 end
 
+function clean_files
+    #clean files
+    mkdir -p ~/.install_takahome
+    and cd ~/.install_takahome
+    and rm -rf ./takahome
+    and rm -f install.jar
+
+    or exit 147
+end
+
+function build_all
+    cd ~/.install_takahome/takahome &&\
+    build_installer &&\
+    fish podman-build.fish &&\
+    log "step88163 build app images all ok"
+
+    or exit 177
+end
+
 
 function __main__
 
@@ -165,34 +184,13 @@ function __main__
     and echo "step98331 all tools installed"
     or exit 1
 
-    if true
-        #clean files
-        mkdir -p ~/.install_takahome
-        and cd ~/.install_takahome
-        and rm -rf ./takahome
-        and rm -f install.jar
+    clean_files
 
-        or exit 147
+    pull_images
 
-    end
+    user_fetch_takahome
 
-    if true
-        user_fetch_takahome
-    end
-
-    if true
-        cd ~/.install_takahome/takahome &&\
-        build_installer &&\
-        fish podman-build.fish &&\
-        log "step88163 build app images all ok"
-
-        or exit 177
-
-    end
-
-    if true
-        pull_images
-    end
+    build_all
 
 
     if false
