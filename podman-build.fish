@@ -51,6 +51,7 @@ end
 # end
 
 for i in (seq 1 5)
+    sleep 5s
     log "build sbuild-cache attempt: $i"
     bash ./sbuild-cache.sh
     and break
