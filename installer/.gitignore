@@ -1,8 +1,10 @@
 
 
-/install.jar
-
-/readme.md
-
+/*.jar
 /zetc/
+
+/*.md
+
+/*.adoc
+
 

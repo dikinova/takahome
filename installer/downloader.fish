@@ -55,13 +55,15 @@ function hiddenSudoRefresh
     end
 
     # 后台定期刷新
-#     begin
-#         while true
-#             sleep 60
-#             sudo -n -v
-#             or break
-#         end
-#     end </dev/null >/dev/null 2>&1 &
+
+    # 这样写并不会返回。必须启用子shell才能达到目的。
+    #     begin
+    #         while true
+    #             sleep 60
+    #             sudo -n -v
+    #             or break
+    #         end
+    #     end </dev/null >/dev/null 2>&1 &
 
     fish -c '
         while true
@@ -77,18 +79,6 @@ function hiddenSudoRefresh
 end
 
 
-function fa
-
-
-
-    set -g sudo_refresh_pid $last_pid
-
-    echo "returned"
-
-
-end
-
-
 function cleanupSudoRefresh --on-event fish_exit
     log "step81722 cleanup begin"
     if set -q sudo_refresh_pid
@@ -99,6 +89,19 @@ function cleanupSudoRefresh --on-event fish_exit
     log "step81722 cleanup end"
 end
 
+
+function check_proxy
+
+    if set -q https_proxy
+        set -gx http_proxy "$https_proxy"
+
+    else
+        if set -q http_proxy
+            set -gx https_proxy "$http_proxy"
+        end
+    end
+
+end
 
 
 #----------------------------------------------------------
@@ -235,7 +238,7 @@ function __main__
     log "=================================================="
     log "takahome downloader DLVersion $DLVersion";
     log "=================================================="
-    sleep 3s
+    sleep 1s
 
     log "check sudo"
     and sudo -v
@@ -250,6 +253,8 @@ function __main__
     and podman compose version
     and log "step98331 all tools installed"
     or exit 1
+
+    check_proxy
 
     clean_files
     pull_images
