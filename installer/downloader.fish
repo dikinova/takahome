@@ -182,13 +182,15 @@ function user_fetch_takahome
         for i in (seq 1 10)
             sleep 3
             log "Git fetch attempt: $i"
-            git fetch origin
+            git fetch --all
             and break
         end
 
-        or exit 1
+        or exit 189
 
-        git checkout -B main origin/main
+        git checkout -B "gitBranch" "origin/gitBranch"
+
+#         git checkout -B main origin/main
         or exit 149
 
         log "step61153 git clone ok"
