@@ -46,6 +46,8 @@ function curl_download
 end
 
 
+
+
 function user_fetch_takahome
 
     function __doc
@@ -75,7 +77,7 @@ function user_fetch_takahome
 
         set -q https_proxy; or set -gx https_proxy ""
 
-        //git clone https://github.com/dikinova/takahome.git
+        #git clone https://github.com/dikinova/takahome.git
         set -g gitUrl "https://github.com/$takaUrl.git"
         set -g gitProxy "$https_proxy"
         set -g gitBranch "main"
@@ -123,6 +125,17 @@ function user_fetch_takahome
 
 end
 
+function build_installer
+    rm -f ./installer/installer.jar &&\
+        ./gradlew :installer:shadowJar &&\
+        cp -f ./installer/build/libs/installer-all.jar ./installer/installer.jar &&\
+        ls -lh ./installer/installer.jar &&\
+        java -jar ./installer/installer.jar --version
+
+    #Fish 函数默认返回最后一条命令的退出码。所以return不需要再写。
+    #return $status
+end
+
 
 function __main__
 
@@ -139,7 +152,26 @@ function __main__
     or exit 1
 
     if true
+        #clean files
+        mkdir -p ~/.install_takahome
+        and cd ~/.install_takahome
+        rm -rf ./takahome install.jar
+
+        or exit 147
+
+    end
+
+    if true
         user_fetch_takahome
+    end
+
+    if true
+        cd ~/.install_takahome/takahome &&\
+        build_installer &&\
+        fish podman-build.fish
+
+        or exit 177
+
     end
 
 
