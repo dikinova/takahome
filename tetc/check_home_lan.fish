@@ -5,10 +5,12 @@ function checkConn
     if curl -sS --max-time 5 -o /dev/null $site
         echo "$site connect ok"
         sleep 1s
+        return 0
     else
         echo "WARN!! $site connect failure!! "
         sleep 3s
 #         exit 0
+        return 1
     end
 end
 
