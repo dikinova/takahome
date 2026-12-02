@@ -7,7 +7,7 @@ function __doc
 
 end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
-export DLVersion=v0.1.7
+export DLVersion=v0.1.8
 
 #----------------------------------------------------------
 
@@ -35,6 +35,10 @@ function curl_download
         -o "$output" "$url"
     or return $status
 end
+
+
+
+
 
 
 function hiddenSudoRefresh
@@ -170,15 +174,21 @@ function user_fetch_takahome
 
     #此处是故意使用相对路径 让路径字符串问题更简单好处理
     mkdir -p ~/.install_takahome &&\
-     cd ~/.install_takahome &&\
+    cd ~/.install_takahome &&\
     rm -rf ./takahome &&\
     mkdir ./takahome &&\
     log "step69015 git clone start" &&\
     # Git 提供了专门的方式：Shallow Clone（浅克隆）+ Single Branch（单分支克隆）。
     https_proxy="$gitProxy" http_proxy="$gitProxy" \
         git clone --depth 1 --single-branch --branch "$gitBranch" "$gitUrl" ./takahome &&\
-    log "step61153 git clone ok"
+    log "step61153 git clone ok" &&\
+    export gradleUrl="https://services.gradle.org/distributions/gradle-9.1.0-bin.zip" &&\
+    curl -fL --retry 100 --retry-delay 2 -O "$gradleUrl" &&\
+    cp ./gradle*zip ./takahome/gradle/wrapper/ &&\
+
     or exit 82
+#         wget -T 30 -v -c
+
 
 
 end
