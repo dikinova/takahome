@@ -18,6 +18,7 @@ end
 checkConn http://192.168.0.219:8015
 checkConn https://www.baidu.com
 checkConn https://www.google.com
+checkConn https://www.youtube.com
 
 sleep 3s
 
