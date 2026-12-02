@@ -7,7 +7,7 @@ function __doc
 
 end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
-export DLVersion=v0.1.14
+export DLVersion=v0.1.15
 
 #----------------------------------------------------------
 function log

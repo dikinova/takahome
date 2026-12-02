@@ -50,12 +50,15 @@ end
 #     or exit 49
 # end
 
-for i in (seq 1 5)
+for i in (seq 1 10)
     sleep 5s
     log "build sbuild-cache attempt: $i"
+    source ./tetc/print_env.fish
+
     bash ./sbuild-cache.sh
     and break
 end
+or exit 61
 
 if false
     ./gradlew --stop
