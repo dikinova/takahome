@@ -55,17 +55,38 @@ function hiddenSudoRefresh
     end
 
     # 后台定期刷新
-    begin
+#     begin
+#         while true
+#             sleep 60
+#             sudo -n -v
+#             or break
+#         end
+#     end </dev/null >/dev/null 2>&1 &
+
+    fish -c '
         while true
             sleep 60
             sudo -n -v
             or break
         end
-    end </dev/null >/dev/null 2>&1 &
+    ' </dev/null >/dev/null 2>&1 &
 
     set -g sudo_refresh_pid $last_pid
+
+    return 0
 end
 
+
+function fa
+
+
+
+    set -g sudo_refresh_pid $last_pid
+
+    echo "returned"
+
+
+end
 
 
 function cleanupSudoRefresh --on-event fish_exit
