@@ -51,7 +51,6 @@ end
 function user_fetch_takahome
 
     function __doc
-        todo 正式版本中 git clone这一行还需要修改。git proxy要修改。
 
     end
 
@@ -128,6 +127,7 @@ function user_fetch_takahome
 end
 
 function build_installer
+    cd ~/.install_takahome/takahome &&\
     rm -f ./installer/installer.jar &&\
         ./gradlew :installer:shadowJar &&\
         cp -f ./installer/build/libs/installer-all.jar ./installer/installer.jar &&\
@@ -162,8 +162,8 @@ end
 
 function build_all
     cd ~/.install_takahome/takahome &&\
-    build_installer &&\
     fish podman-build.fish &&\
+    build_installer &&\
     log "step88163 build app images all ok"
 
     or exit 177
@@ -172,10 +172,9 @@ end
 
 function __main__
 
-    echo "DLVersion $DLVersion"
+    echo "DLVersion $DLVersion"; sleep 3s
 
-    sudo -v
-    or exit 1
+    sudo -v or exit 1
 
     echo "check tools: java,podman"
     and java --version
@@ -185,11 +184,8 @@ function __main__
     or exit 1
 
     clean_files
-
     pull_images
-
     user_fetch_takahome
-
     build_all
 
 
