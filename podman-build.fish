@@ -9,7 +9,7 @@ end
 #打开脚本开关 错误则退出脚本
 # status on-error
 
-source ./tetc/proxy_none.sh
+# source ./tetc/proxy_none.sh
 
 
 source ./tetc/utils.fish
@@ -33,6 +33,7 @@ sudo -E podman build \
 or exit 20
 
 sudo -v
+or exit 36
 
 log "step11173 base image build end"
 sleep 3s

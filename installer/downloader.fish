@@ -166,7 +166,7 @@ end
 
 function build_all
     cd ~/.install_takahome/takahome &&\
-    fish podman-build.fish &&\
+    fish ./podman-build.fish &&\
     build_installer &&\
     log "step88163 build app images all ok"
 
