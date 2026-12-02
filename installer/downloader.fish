@@ -64,7 +64,6 @@ function hiddenSudoRefresh
     return 0
 end
 
-
 function cleanupSudoRefresh --on-event fish_exit
     if false
         log "step81722 cleanup begin" #关闭是防止干扰视线
@@ -90,7 +89,6 @@ function check_proxy
 end
 
 #----------------------------------------------------------
-
 
 function clean_files
     #clean files
@@ -280,10 +278,10 @@ function __main__
 
     check_proxy
     clean_files
-    pull_images
+
     user_fetch_takahome
     build_all
-
+    pull_images
 
     if false
 
