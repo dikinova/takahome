@@ -11,7 +11,7 @@ installer.jar会读取env文件。
 end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
 
-export DLVersion=v0.1.2
+export DLVersion=v0.1.3
 
 #----------------------------------------------------------
 
@@ -128,11 +128,13 @@ end
 
 function build_installer
     cd ~/.install_takahome/takahome &&\
+    rm -f ../install.jar &&\
     rm -f ./installer/installer.jar &&\
-        ./gradlew :installer:shadowJar &&\
-        cp -f ./installer/build/libs/installer-all.jar ./installer/installer.jar &&\
-        ls -lh ./installer/installer.jar &&\
-        java -jar ./installer/installer.jar --version
+    ./gradlew :installer:shadowJar &&\
+    cp -f ./installer/build/libs/installer-all.jar ./installer/installer.jar &&\
+    ls -lh ./installer/installer.jar &&\
+    java -jar ./installer/installer.jar --version &&\
+    cp ./installer/installer.jar ../install.jar
 
     or exit 133
 
