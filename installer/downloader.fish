@@ -223,6 +223,7 @@ end
 
 function clean_files
     #clean files
+    #仅仅删除两个目标。保留gradle*zip文件。
     mkdir -p ~/.install_takahome
     and cd ~/.install_takahome
     and rm -rf ./takahome
