@@ -7,7 +7,7 @@ function __doc
 
 end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
-export DLVersion=v0.1.16
+export DLVersion=v0.1.17
 
 #----------------------------------------------------------
 function log
@@ -198,8 +198,10 @@ function user_fetch_takahome
 
     if true
         #这个过程在实现上是没问题的。只是后来感觉不太需要这样的思路。暂时改变成最简单的下载方法。
-        #但是！！ gradle下载zip文件的问题，似乎不仅仅是速度的问题，而是需要设置properties否则无法连上。
+        #但是！！ gradle下载zip文件的问题，不仅仅是速度的问题，而是需要设置properties否则无法连上。
         set gradleFile "gradle-9.1.0-bin.zip"
+
+        cd ~/.install_takahome &&\
         log "step61153 gradle.zip download begin" &&\
         #begin download gradle.zip 该文件不会删除方便续传
         #奇怪的是 gradle网站似乎并不支持断线续传？！！！ 只能增加retry了
