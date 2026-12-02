@@ -174,7 +174,8 @@ function __main__
 
     echo "DLVersion $DLVersion"; sleep 3s
 
-    sudo -v or exit 1
+    sudo -v
+    or exit 1
 
     echo "check tools: java,podman"
     and java --version
