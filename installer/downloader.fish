@@ -106,7 +106,7 @@ function user_fetch_takahome
 #         set -gx gitProxy ""
 #     end
 
-    echo "git proxy:$gitProxy url:$gitUrl branch:$gitBranch"
+    log "git proxy:$gitProxy url:$gitUrl branch:$gitBranch"
 
 
     # 开始正式下载和编译
@@ -174,16 +174,17 @@ end
 
 function __main__
 
-    echo "DLVersion $DLVersion"; sleep 3s
+    log "DLVersion $DLVersion"; sleep 3s
 
-    sudo -v
+    log "check sudo"
+    and sudo -v
     or exit 1
 
-    echo "check tools: java,podman"
+    log "check tools: java,podman"
     and java --version
     and podman --version
     and podman compose version
-    and echo "step98331 all tools installed"
+    and log "step98331 all tools installed"
     or exit 1
 
     clean_files
@@ -219,7 +220,7 @@ function __main__
         # java -jar ./install.jar
     end
 
-    echo "step87097 downloader all ok"
+    log "step87097 downloader all ok"
 
 end
 
