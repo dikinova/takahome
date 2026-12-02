@@ -185,10 +185,10 @@ function user_fetch_takahome
     #begin download gradle
     export gradleUrl="https://services.gradle.org/distributions/gradle-9.1.0-bin.zip" &&\
     curl -fL \
-        --connect-timeout 33 \
+        --connect-timeout 22 \
         --max-time 0 \
-        --retry 55 \
-        --retry-delay 3 \
+        --retry 33 \
+        --retry-delay 5 \
         -C - -O \
         "$gradleUrl" &&\
     cp ./gradle*zip ./takahome/gradle/wrapper/ &&\
