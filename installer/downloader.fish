@@ -167,8 +167,8 @@ function __main__
         #clean files
         mkdir -p ~/.install_takahome
         and cd ~/.install_takahome
-        rm -rf ./takahome &&\
-        rm -f install.jar
+        and rm -rf ./takahome
+        and rm -f install.jar
 
         or exit 147
 
