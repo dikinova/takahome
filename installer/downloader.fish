@@ -136,7 +136,7 @@ function __main__
     end
 
 
-    if true
+    if false
 
         if set -q localUrl
 
