@@ -7,7 +7,7 @@ function __doc
 
 end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
-export DLVersion=v0.1.15
+export DLVersion=v0.1.16
 
 #----------------------------------------------------------
 function log
@@ -196,18 +196,24 @@ function user_fetch_takahome
     end
 
 
-    if false
+    if true
         #这个过程在实现上是没问题的。只是后来感觉不太需要这样的思路。暂时改变成最简单的下载方法。
+        #但是！！ gradle下载zip文件的问题，似乎不仅仅是速度的问题，而是需要设置properties否则无法连上。
+        set gradleFile "gradle-9.1.0-bin.zip"
         log "step61153 gradle.zip download begin" &&\
         #begin download gradle.zip 该文件不会删除方便续传
         #奇怪的是 gradle网站似乎并不支持断线续传？！！！ 只能增加retry了
         #可能我看错了curl的输出 其实是支持的。
-        export gradleUrl="https://services.gradle.org/distributions/gradle-9.1.0-bin.zip" &&\
+        export gradleUrl="https://services.gradle.org/distributions/$gradleFile" &&\
         curl -fL --connect-timeout 33 --max-time 0 \
             --retry 44 --retry-delay 5 \
-            -C - -o "gradle-9.1.0-bin.zip" \
+            -C - -o "$gradleFile" \
             "$gradleUrl" &&\
         cp ./gradle*zip ./takahome/gradle/wrapper/ &&\
+        #原来是如下的写法 是错误的 必须用双引号才能完成变量替换 分隔符改成|能避免/符号的错误
+#         sed -i 's/^distributionUrl=.*/distributionUrl=$gradleFile/' \
+        sed -i "s|^distributionUrl=.*|distributionUrl=$gradleFile|" \
+            ./takahome/gradle/wrapper/gradle-wrapper.properties &&\
         log "step89382 gradle.zip download end"
 
         or exit 82
