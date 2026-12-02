@@ -132,8 +132,22 @@ function build_installer
         ls -lh ./installer/installer.jar &&\
         java -jar ./installer/installer.jar --version
 
+    or exit 133
+
     #Fish 函数默认返回最后一条命令的退出码。所以return不需要再写。
     #return $status
+end
+
+function pull_images
+
+    sudo -E podman pull  postgres:17
+    and
+    sudo -E podman pull  redis:8.2
+    and
+    sudo -E podman pull  solr:9.11
+
+    or exit 144
+
 end
 
 
@@ -155,7 +169,8 @@ function __main__
         #clean files
         mkdir -p ~/.install_takahome
         and cd ~/.install_takahome
-        rm -rf ./takahome install.jar
+        rm -rf ./takahome &&\
+        rm -f install.jar
 
         or exit 147
 
@@ -168,10 +183,15 @@ function __main__
     if true
         cd ~/.install_takahome/takahome &&\
         build_installer &&\
-        fish podman-build.fish
+        fish podman-build.fish &&\
+        log "step88163 build app images all ok"
 
         or exit 177
 
+    end
+
+    if true
+        pull_images
     end
 
 
