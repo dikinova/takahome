@@ -211,7 +211,10 @@ end
 
 function __main__
 
-    log "DLVersion $DLVersion"; sleep 3s
+    log "=================================================="
+    log "takahome downloader DLVersion $DLVersion";
+    log "=================================================="
+    sleep 3s
 
     log "check sudo"
     and sudo -v
