@@ -80,7 +80,9 @@ function user_fetch_takahome
         #git clone https://github.com/dikinova/takahome.git
         set -g gitUrl "https://github.com/$takaUrl.git"
         set -g gitProxy "$https_proxy"
-        set -g gitBranch "main"
+#         set -g gitBranch "dev" #后续改成 main
+        set -q gitBranch; or set -gx gitBranch "main"
+
 
     else
         exit 77
