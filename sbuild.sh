@@ -1,8 +1,9 @@
 #!/bin/bash
 set -e
 
-rm -f out*.tmp
-rm -f tmp/tmp*
+rm -f out*.tmp || true
+
+rm -f tmp/tmp* || true
 
 fish ./tetc/check_home_lan.fish
 
@@ -11,7 +12,7 @@ echo step26539
 
 source ./tetc/java_version.sh
 
-./gradlew --stop
+#./gradlew --stop
 
 fish ./tetc/cleanup.fish
 

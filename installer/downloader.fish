@@ -1,21 +1,15 @@
 #!/usr/bin/env fish
-
 function __doc
+    本脚本不会读写env文件 or json file.
+    ~/.takahome/installer.env
 
-本脚本不会读写env文件 or json file.
-~/.takahome/installer.env
-
-installer.jar会读取env文件。
-
+    installer.jar会读取env文件。
 
 end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
-
-export DLVersion=v0.1.6
+export DLVersion=v0.1.7
 
 #----------------------------------------------------------
-
-
 
 function log
     #使用INS前缀是方便过滤查看
