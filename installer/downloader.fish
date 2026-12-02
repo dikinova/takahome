@@ -146,17 +146,23 @@ function user_fetch_takahome
     https_proxy="$gitProxy" http_proxy="$gitProxy" \
         git clone --depth 1 --single-branch --branch "$gitBranch" "$gitUrl" ./takahome &&\
     log "step61153 git clone ok" &&\
-    log "step61153 gradle.zip download begin" &&\
-    #begin download gradle.zip 该文件不会删除方便续传
-    export gradleUrl="https://services.gradle.org/distributions/gradle-9.1.0-bin.zip" &&\
-    curl -fL --connect-timeout 22 --max-time 0 \
-        --retry 33 --retry-delay 5 \
-        -C - -o "gradle-9.1.0-bin.zip" \
-        "$gradleUrl" &&\
-    cp ./gradle*zip ./takahome/gradle/wrapper/ &&\
-    log "step89382 gradle.zip download end"
+    or exit 149
 
-    or exit 82
+    if false
+        log "step61153 gradle.zip download begin" &&\
+        #begin download gradle.zip 该文件不会删除方便续传
+        #奇怪的是 gradle网站似乎并不支持断线续传？！！！ 只能增加retry了
+        #可能我看错了curl的输出 其实是支持的。
+        export gradleUrl="https://services.gradle.org/distributions/gradle-9.1.0-bin.zip" &&\
+        curl -fL --connect-timeout 33 --max-time 0 \
+            --retry 44 --retry-delay 5 \
+            -C - -o "gradle-9.1.0-bin.zip" \
+            "$gradleUrl" &&\
+        cp ./gradle*zip ./takahome/gradle/wrapper/ &&\
+        log "step89382 gradle.zip download end"
+
+        or exit 82
+    end
 
 end
 

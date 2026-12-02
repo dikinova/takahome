@@ -4,7 +4,7 @@ set -e
 #rm -f out*.tmp
 #rm -f tmp/tmp*
 
-fish tetc/check_home_lan.fish
+#fish tetc/check_home_lan.fish
 
 echo step26539
 

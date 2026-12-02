@@ -9,15 +9,15 @@ end
 #打开脚本开关 错误则退出脚本
 # status on-error
 
+# 千万不要随意改动proxy设置。该脚本是自动化过程的一部分。
 # source ./tetc/proxy_none.sh
 
-log "step11173 base image build begin"
 
 source ./tetc/utils.fish
 
+log "step11173 base image build begin"
+
 source ./tetc/print_env.fish
-
-
 
 # build docker_base image
 sudo -E podman build \
@@ -45,9 +45,15 @@ if false
     or exit 45
 end
 
-if true
+# if true
+#     bash ./sbuild-cache.sh
+#     or exit 49
+# end
+
+for i in (seq 1 5)
+    log "build sbuild-cache attempt: $i"
     bash ./sbuild-cache.sh
-    or exit 49
+    and break
 end
 
 if false
