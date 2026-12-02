@@ -91,6 +91,18 @@ end
 
 #----------------------------------------------------------
 
+
+function clean_files
+    #clean files
+    #仅仅删除两个目标。保留gradle*zip文件。
+    mkdir -p ~/.install_takahome
+    and cd ~/.install_takahome
+#     and rm -rf ./takahome
+    and rm -f install.jar
+
+    or exit 147
+end
+
 function user_fetch_takahome
     if set -q localUrl
 #     localUrl被定义
@@ -137,18 +149,55 @@ function user_fetch_takahome
 
     # 开始正式下载和编译
 
-    #此处是故意使用相对路径 让路径字符串问题更简单好处理
-    cd ~/.install_takahome &&\
-    rm -rf ./takahome &&\
-    mkdir ./takahome &&\
-    log "step69015 git clone start" &&\
-    # Git 提供了专门的方式：Shallow Clone（浅克隆）+ Single Branch（单分支克隆）。
-    https_proxy="$gitProxy" http_proxy="$gitProxy" \
-        git clone --depth 1 --single-branch --branch "$gitBranch" "$gitUrl" ./takahome &&\
-    log "step61153 git clone ok" &&\
-    or exit 149
 
     if false
+        #这个过程是没有问题的。只是git clone不能重复利用以前的下载。
+        #此处是故意使用相对路径 让路径字符串问题更简单好处理
+        cd ~/.install_takahome &&\
+        rm -rf ./takahome &&\
+        mkdir ./takahome &&\
+        log "step69015 git clone start" &&\
+        # Git 提供了专门的方式：Shallow Clone（浅克隆）+ Single Branch（单分支克隆）。
+        https_proxy="$gitProxy" http_proxy="$gitProxy" \
+            git clone --depth 1 --single-branch --branch "$gitBranch" "$gitUrl" ./takahome &&\
+        log "step61153 git clone ok" &&\
+        or exit 149
+    end
+
+    if true
+        #我的建议： 你的安装程序可以采用 git init + git fetch + git checkout 的方式，
+        #但不要把它理解为真正的断点续传。它的优势是失败后可以重新执行 fetch，并利用已经完整接收的 Git 对象。
+        cd ~/.install_takahome &&\
+        mkdir -p ./takahome &&\
+        cd ./takahome
+        or exit 173
+
+        log "step69015 git clone start"
+
+        if true
+            git init
+            git remote add origin $gitUrl
+        end
+
+        for i in (seq 1 10)
+            sleep 3
+            log "Git fetch attempt: $i"
+            git fetch origin main
+            and break
+        end
+
+        or exit 1
+
+        git checkout -B main origin/main
+        or exit 149
+
+        log "step61153 git clone ok"
+
+    end
+
+
+    if false
+        #这个过程在实现上是没问题的。只是后来感觉不太需要这样的思路。暂时改变成最简单的下载方法。
         log "step61153 gradle.zip download begin" &&\
         #begin download gradle.zip 该文件不会删除方便续传
         #奇怪的是 gradle网站似乎并不支持断线续传？！！！ 只能增加retry了
@@ -194,16 +243,7 @@ function pull_images
 
 end
 
-function clean_files
-    #clean files
-    #仅仅删除两个目标。保留gradle*zip文件。
-    mkdir -p ~/.install_takahome
-    and cd ~/.install_takahome
-    and rm -rf ./takahome
-    and rm -f install.jar
 
-    or exit 147
-end
 
 function build_all
     cd ~/.install_takahome/takahome &&\
