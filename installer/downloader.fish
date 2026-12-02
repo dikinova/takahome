@@ -80,13 +80,17 @@ end
 
 
 function cleanupSudoRefresh --on-event fish_exit
-    log "step81722 cleanup begin"
+    if false
+        log "step81722 cleanup begin" #关闭是防止干扰视线
+    end
     if set -q sudo_refresh_pid
         kill $sudo_refresh_pid 2>/dev/null
         wait $sudo_refresh_pid 2>/dev/null
         set -e sudo_refresh_pid
     end
-    log "step81722 cleanup end"
+    if false
+        log "step81722 cleanup end"
+    end
 end
 
 

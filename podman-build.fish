@@ -35,16 +35,19 @@ or exit 36
 log "step11173 base image build end"
 sleep 3s
 
+log "step11173 app image build begin"
 # 提取 appversion 并导出为环境变量
 export APPVERSION=$(find ./src -type f -name "APPTITLE.kt" | xargs cat  | grep VERSION | grep -o '"[^"]*"' | tr -d '"')
-echo takahome version: $APPVERSION
+echo "takahome version: $APPVERSION"
 
 if false
     bash ./sbuild.sh
+    or exit 45
 end
 
 if true
     bash ./sbuild-cache.sh
+    or exit 49
 end
 
 if false
@@ -115,7 +118,7 @@ if test $status -ne 0
     exit 113
 end
 
-log "step40104 app image build ok"
+log "step40104 app image build end"
 sleep 3s
 
 
