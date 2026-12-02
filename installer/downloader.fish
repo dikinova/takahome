@@ -7,7 +7,7 @@ function __doc
 
 end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
-export DLVersion=v0.1.8
+export DLVersion=v0.1.9
 
 #----------------------------------------------------------
 
@@ -182,9 +182,17 @@ function user_fetch_takahome
     https_proxy="$gitProxy" http_proxy="$gitProxy" \
         git clone --depth 1 --single-branch --branch "$gitBranch" "$gitUrl" ./takahome &&\
     log "step61153 git clone ok" &&\
+    #begin download gradle
     export gradleUrl="https://services.gradle.org/distributions/gradle-9.1.0-bin.zip" &&\
-    curl -fL --retry 100 --retry-delay 2 -O "$gradleUrl" &&\
+    curl -fL \
+        --connect-timeout 33 \
+        --max-time 0 \
+        --retry 55 \
+        --retry-delay 3 \
+        -C -O \
+        "$gradleUrl" &&\
     cp ./gradle*zip ./takahome/gradle/wrapper/ &&\
+    log "step89382 gradle download ok"
 
     or exit 82
 #         wget -T 30 -v -c
