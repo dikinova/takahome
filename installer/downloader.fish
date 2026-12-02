@@ -7,7 +7,7 @@ function __doc
 
 end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
-export DLVersion=v0.1.13
+export DLVersion=v0.1.14
 
 #----------------------------------------------------------
 function log
@@ -188,7 +188,7 @@ function user_fetch_takahome
 
         or exit 189
 
-        git checkout -B "gitBranch" "origin/gitBranch"
+        git checkout -B "$gitBranch" "origin/$gitBranch"
 
 #         git checkout -B main origin/main
         or exit 149
