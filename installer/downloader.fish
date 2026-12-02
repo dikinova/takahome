@@ -140,10 +140,8 @@ end
 
 function pull_images
 
-    sudo -E podman pull  postgres:17
-    and
-    sudo -E podman pull  redis:8.2
-    and
+    sudo -E podman pull  postgres:17 &&\
+    sudo -E podman pull  redis:8.2 &&\
     sudo -E podman pull  solr:9.11
 
     or exit 144
