@@ -7,7 +7,7 @@ function __doc
 
 end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
-export DLVersion=v0.1.12
+export DLVersion=v0.1.13
 
 #----------------------------------------------------------
 function log
@@ -182,7 +182,7 @@ function user_fetch_takahome
         for i in (seq 1 10)
             sleep 3
             log "Git fetch attempt: $i"
-            git fetch origin main
+            git fetch origin
             and break
         end
 
