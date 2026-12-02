@@ -33,9 +33,6 @@ function require_env
     end
 end
 
-#----------------------------------------------------------
-
-
 function curl_download
     set -l url "$argv[1]"
     set -l output "$argv[2]"
@@ -46,6 +43,44 @@ function curl_download
 end
 
 
+function hiddenSudoRefresh
+    # 先验证 sudo 认证
+    sudo -v
+    or return $status
+
+    # 避免重复启动
+    if set -q sudo_refresh_pid
+        kill $sudo_refresh_pid 2>/dev/null
+        set -e sudo_refresh_pid
+    end
+
+    # 后台定期刷新
+    begin
+        while true
+            sleep 60
+            sudo -n -v
+            or break
+        end
+    end </dev/null >/dev/null 2>&1 &
+
+    set -g sudo_refresh_pid $last_pid
+end
+
+
+
+function cleanupSudoRefresh --on-event fish_exit
+    log "step81722 cleanup begin"
+    if set -q sudo_refresh_pid
+        kill $sudo_refresh_pid 2>/dev/null
+        wait $sudo_refresh_pid 2>/dev/null
+        set -e sudo_refresh_pid
+    end
+    log "step81722 cleanup end"
+end
+
+
+
+#----------------------------------------------------------
 
 
 function user_fetch_takahome
@@ -182,6 +217,9 @@ function __main__
     and sudo -v
     or exit 1
 
+    # 启动
+    hiddenSudoRefresh
+
     log "check tools: java,podman"
     and java --version
     and podman --version
@@ -222,7 +260,11 @@ function __main__
         # java -jar ./install.jar
     end
 
+
     log "step87097 downloader all ok"
+
+    # 需要时主动停止
+    cleanupSudoRefresh
 
 end
 

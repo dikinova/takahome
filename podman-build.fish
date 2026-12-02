@@ -11,15 +11,12 @@ end
 
 # source ./tetc/proxy_none.sh
 
+log "step11173 base image build begin"
 
 source ./tetc/utils.fish
 
 source ./tetc/print_env.fish
-# echo "http_proxy=$http_proxy"
-# echo "https_proxy=$https_proxy"
-# sleep 1s
 
-log "step11173 base image build begin"
 
 
 # build docker_base image
@@ -122,7 +119,7 @@ log "step40104 app image build ok"
 sleep 3s
 
 
-sudo -E podman run --rm localhost/takahome:latest hello
+sudo -E podman run --rm takahome:latest hello
 or exit 106
 
 # sudo -E podman run --rm \
@@ -165,6 +162,7 @@ function __comment
 fish脚本中
 启动docker容器 运行某个脚本文件（文件在host文件系统中） 如果运行进程返回非零值 则退出脚本
 如何写
+
 
 
 

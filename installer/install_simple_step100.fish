@@ -20,28 +20,54 @@ end
 
 #----------------------------------------------------------
 
+# function hiddenSudoRefresh
+#     # 先验证 sudo 认证
+#     sudo -v
+#     or return 1
+#
+#     # 后台定期刷新
+#     while true
+#         sleep 60
+#         log "step53697 sudo delay"
+#         sudo -n -v
+#         or break
+#     end </dev/null >/dev/null 2>&1 &
+#
+#     # 保存后台进程 PID
+#     set -g sudo_refresh_pid $last_pid
+# end
+
 function hiddenSudoRefresh
     # 先验证 sudo 认证
     sudo -v
-    or return 1
+    or return $status
+
+    # 避免重复启动
+    if set -q sudo_refresh_pid
+        kill $sudo_refresh_pid 2>/dev/null
+        set -e sudo_refresh_pid
+    end
 
     # 后台定期刷新
-    while true
-        sleep 60
-        log "step53697 sudo delay"
-        sudo -n -v
-        or break
+    begin
+        while true
+            sleep 60
+            sudo -n -v
+            or break
+        end
     end </dev/null >/dev/null 2>&1 &
 
-    # 保存后台进程 PID
     set -g sudo_refresh_pid $last_pid
 end
+
+
 
 function cleanupSudoRefresh --on-event fish_exit
     log "step81722 cleanup"
     if set -q sudo_refresh_pid
         kill $sudo_refresh_pid 2>/dev/null
         wait $sudo_refresh_pid 2>/dev/null
+        set -e sudo_refresh_pid
     end
 end
 
