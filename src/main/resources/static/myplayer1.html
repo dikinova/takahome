@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>myplayer1 fMP4 Streaming Test</title>
+
+    <script type="module" src="./my_player/my_player.js"></script>
+
+    <script type="module">
+        import {f_app_video_encoded, test_a, test_kt, myapp_init,setupMedia} from "./my_player/my_player.js";
+
+        if (true) {
+            console.log("step90752")
+            f_app_video_encoded()
+            test_a()
+
+            myapp_init();
+            test_kt()
+
+            setupMedia();
+        }
+    </script>
+
+
+    <script>
+
+        //这个是可以正常播放的。
+
+        /*
+
+        http://localhost:8080/takahome/api/ytb/video/7ZPEXSH5xRg.html
+
+demo4_b.mp4
+video/mp4; codecs="av01,mp4a.40.2"
+         */
+        if (false) {
+            const mime = 'video/mp4; codecs="av01,mp4a.40.2"';
+            globalThis.appState.video_mime = mime;
+            globalThis.appState.video_encoded = false;
+        }
+
+
+        if (false) {
+            document.addEventListener("DOMContentLoaded", () => {
+                setupVideoA();
+            });
+
+        }
+
+
+    </script>
+
+
+
+
+</head>
+
+<body>
+
+
+<!--
+
+/takahome/work/save/ct-2026-07-30_r-0172729_ok-yes_i-n142parser_tt-Meditation Math_ytbid-bZeL1IDM4PM/
+
+
+-->
+<video
+        id="TAKA-123456-bZeL1IDM4PM"
+        controls
+        width="444">
+
+
+</video>
+
+</body>
+</html>
+

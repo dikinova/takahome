@@ -1,0 +1,237 @@
+<configuration>
+
+    <property name="STDOUT_LEVEL" value="${STDOUT_LEVEL:-INFO}"/>
+
+
+
+    <!--    <property name="TKH_INSTANCE" value="${TKH_INSTANCE:TKH}" />-->
+
+    <property name="LOG_PATH" value="/takahome/work/log"/>
+    <property name="APP" value="takahome"/>
+
+
+    <appender name="ERROR_COLLECTOR"
+              class="com.takahome.server.jcommon.logging.ErrorCollector">
+
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>ERROR</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+
+    </appender>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>${STDOUT_LEVEL}</level>
+        </filter>
+        <encoder>
+            <pattern>%d{YYYY-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 1. 定义专用的 Appender，用于写入特定日志文件 -->
+    <appender name="USER_FILE" class="ch.qos.logback.core.FileAppender">
+        <!-- 指定日志文件的路径 -->
+        <file>${LOG_PATH}/${APP}.user.log</file>
+
+        <encoder>
+            <pattern>%date %level [%thread] %logger{10} -%kvp- %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <appender name="FILEALL" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/${APP}.trace.log</file>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>TRACE</level>
+        </filter>
+
+        <append>false</append>
+
+        <encoder>
+            <pattern>%date %level [%thread] %logger{10} -%kvp- %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 按天滚动，如果一天内超过 100MB，则按序号分割 -->
+            <fileNamePattern>${LOG_PATH}/${APP}.trace.log.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+
+            <!-- 单个文件最大 100MB -->
+            <maxFileSize>30MB</maxFileSize>
+
+            <!-- 保存 10 天 -->
+            <maxHistory>10</maxHistory>
+
+            <!-- 总大小上限 -->
+            <totalSizeCap>2GB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+
+
+    <appender name="FILEDEBUG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/${APP}.debug.log</file>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>DEBUG</level>
+        </filter>
+
+        <append>false</append>
+
+        <encoder>
+            <pattern>%date %level [%thread] %logger{10} -%kvp- %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 按天滚动，如果一天内超过 100MB，则按序号分割 -->
+            <fileNamePattern>${LOG_PATH}/${APP}.debug.log.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+
+            <!-- 单个文件最大 100MB -->
+            <maxFileSize>20MB</maxFileSize>
+
+            <!-- 保存 10 天 -->
+            <maxHistory>10</maxHistory>
+
+            <!-- 总大小上限 -->
+            <totalSizeCap>2GB</totalSizeCap>
+        </rollingPolicy>
+
+    </appender>
+
+
+    <!--文件输出,时间窗口滚动-->
+    <appender name="FILEINFO" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!--日志名,指定最新的文件名，其他文件名使用FileNamePattern -->
+        <File>${LOG_PATH}/${APP}.info.log</File>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>INFO</level>
+        </filter>
+        <append>true</append>
+
+        <encoder>
+            <pattern>%date %level [%thread] %logger{10} -%kvp- %msg%n</pattern>
+K            <charset>UTF-8</charset>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/${APP}.info.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>10</maxHistory>
+        </rollingPolicy>
+
+    </appender>
+
+
+    <!--    warn和err都按照每月轮换-->
+    <appender name="FILEWARN" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!--日志名,指定最新的文件名，其他文件名使用FileNamePattern -->
+        <File>${LOG_PATH}/${APP}.warn.log</File>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>WARN</level>
+        </filter>
+        <append>true</append>
+
+        <encoder>
+            <pattern>%date %level [%thread] %logger{10} [%file:%line] -%kvp- %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/${APP}.warn.%d{yyyy-MM}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+
+    </appender>
+
+
+    <appender name="FILEERR" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!--日志名,指定最新的文件名，其他文件名使用FileNamePattern -->
+        <File>${LOG_PATH}/${APP}.werr.log</File>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+        <append>true</append>
+
+        <encoder>
+            <pattern>%date %level [%thread] %logger{10} [%file:%line] -%kvp- %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/${APP}.werr.%d{yyyy-MM}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+
+    </appender>
+
+
+    <!--文件输出,时间窗口滚动-->
+    <appender name="timeFileOutput" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!--日志名,指定最新的文件名，其他文件名使用FileNamePattern -->
+        <File>${LOG_PATH}/${APP}.d.log</File>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/${APP}.d.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>3</maxHistory>
+        </rollingPolicy>
+
+        <!--输出格式-->
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!--格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符-->
+            <pattern>%date %level %logger{10} -%kvp- %msg%n</pattern>
+            <!--设置编码-->
+            <charset>UTF-8</charset>
+        </encoder>
+
+        <!-- 只接受 INFO 及以上 -->
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>DEBUG</level>
+        </filter>
+    </appender>
+
+    <logger name="org.eclipse.jetty" level="INFO"/>
+    <logger name="io.netty" level="INFO"/>
+    <logger name="org.quartz.core" level="INFO"/>
+
+    <!--   不知道这个配置是否有作用？。事实证明 用这种打印出来的简化格式配置是不行的。必须使用正常名称 -->
+    <!--    <logger name="o.q.c.QuartzSchedulerThread" level="INFO"/>-->
+    <logger name="org.quartz.core.QuartzSchedulerThread" level="INFO"/>
+
+
+    <logger name="com.jayway.jsonpath" level="INFO"/>
+
+    7    <!-- 2. 定义专用的 Logger，并关联上面创建好的 Appender -->
+    <!-- name 属性指定要拦截的包名或类名，例如：com.example.special 或 com.example.SpecialService -->
+    <logger name="download.user" level="debug" additivity="true">
+        <!-- 将我们自定义的 Appender 关联到此 Logger -->
+        <appender-ref ref="USER_FILE"/>
+    </logger>
+
+
+    <!--    与 prod文件的区别： root-trace and FILEALL ? 后来认识的log目录在disk-s上面 所以不需要改动了 -->
+    <root level="trace">
+        <appender-ref ref="STDOUT"/>
+        <appender-ref ref="FILEDEBUG"/>
+        <appender-ref ref="FILEINFO"/>
+        <appender-ref ref="FILEWARN"/>
+        <appender-ref ref="FILEERR"/>
+        <appender-ref ref="timeFileOutput"/>
+
+        <appender-ref ref="FILEALL"/>
+        <appender-ref ref="ERROR_COLLECTOR"/>
+    </root>
+
+
+</configuration>
+
+        <!--
+
+
+
+
+         -->

@@ -1,0 +1,140 @@
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>DEBUG</level>
+        </filter>
+        <encoder>
+            <pattern>%d{YYYY-MM-dd HH:mm:ss.SSS} %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="FILEALL" class="ch.qos.logback.core.FileAppender">
+        <file>jtakahom.etc.all.tmp</file>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>TRACE</level>
+        </filter>
+
+        <append>false</append>
+        <encoder>
+            <pattern>%date %level %logger{10} -%kvp- %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="FILEDEBUG" class="ch.qos.logback.core.FileAppender">
+        <file>jtakahom.etc.debug.tmp</file>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>DEBUG</level>
+        </filter>
+        <append>false</append>
+        <encoder>
+            <pattern>%date %level %logger{10} -%kvp- %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="FILEINFO" class="ch.qos.logback.core.FileAppender">
+        <file>jtakahom.info.log</file>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>INFO</level>
+        </filter>
+        <append>true</append>
+        <encoder>
+            <pattern>%date %level -%kvp- %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="FILEWARN" class="ch.qos.logback.core.FileAppender">
+        <file>jtakahom.warn.log</file>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>WARN</level>
+        </filter>
+        <append>true</append>
+        <encoder>
+            <pattern>%date %level %logger{10} [%file:%line] -%kvp- %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="FILEERR" class="ch.qos.logback.core.FileAppender">
+        <file>jtakahom.werr.log</file>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+        <append>true</append>
+        <encoder>
+            <pattern>%date %level [%thread] %logger{10} [%file:%line] -%kvp- %msg%n</pattern>
+        </encoder>
+    </appender>
+
+
+    <!--文件输出,时间窗口滚动-->
+    <appender name="timeFileOutput" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!--日志名,指定最新的文件名，其他文件名使用FileNamePattern -->
+        <File>logs/app.log</File>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/app.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+
+        <!--输出格式-->
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!--格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符-->
+            <pattern>%date %level %logger{10} -%kvp- %msg%n</pattern>
+            <!--设置编码-->
+            <charset>UTF-8</charset>
+        </encoder>
+
+        <!-- 只接受 INFO 及以上 -->
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>DEBUG</level>
+        </filter>
+
+        <!--文件滚动模式-->
+        <!--        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">-->
+        <!--            &lt;!&ndash;日志文件输出的文件名,可设置文件类型为gz,开启文件压缩&ndash;&gt;-->
+        <!--            &lt;!&ndash;            <FileNamePattern>${LOG_HOME}/timeFile/info.%d{yyyy-MM-dd}.%i.log.gz</FileNamePattern>&ndash;&gt;-->
+        <!--            <FileNamePattern>info.%d{yyyy-MM-dd}.%i.log</FileNamePattern>-->
+        <!--            &lt;!&ndash;日志文件保留天数&ndash;&gt;-->
+        <!--            <MaxHistory>5</MaxHistory>-->
+        <!--            &lt;!&ndash;按大小分割同一天的&ndash;&gt;-->
+        <!--            <timeBasedFileNamingAndTriggeringPolicy-->
+        <!--                    class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">-->
+        <!--                <maxFileSize>10MB</maxFileSize>-->
+        <!--            </timeBasedFileNamingAndTriggeringPolicy>-->
+        <!--        </rollingPolicy>-->
+
+    </appender>
+
+    <logger name="org.eclipse.jetty" level="INFO"/>
+    <logger name="io.netty" level="INFO"/>
+    <logger name="org.quartz.core" level="INFO"/>
+
+    <!--   不知道这个配置是否有作用？。事实证明 用这种打印出来的简化格式配置是不行的。必须使用正常名称 -->
+    <!--    <logger name="o.q.c.QuartzSchedulerThread" level="INFO"/>-->
+    <logger name="org.quartz.core.QuartzSchedulerThread" level="INFO"/>
+
+    <!--    -->
+
+    <logger name="com.jayway.jsonpath" level="INFO"/>
+
+
+    <root level="DEBUG">
+        <appender-ref ref="STDOUT"/>
+        <!--        <appender-ref ref="timeFileOutput" />-->
+
+<!--        <appender-ref ref="FILEALL"/>-->
+        <appender-ref ref="FILEDEBUG"/>
+        <appender-ref ref="FILEINFO"/>
+        <appender-ref ref="FILEWARN"/>
+        <appender-ref ref="FILEERR"/>
+
+        <appender-ref ref="timeFileOutput"/>
+
+    </root>
+
+
+</configuration>

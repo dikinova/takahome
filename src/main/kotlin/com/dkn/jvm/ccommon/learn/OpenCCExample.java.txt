@@ -1,0 +1,26 @@
+package org.example.project.p37zdemo.learn;
+
+import com.github.houbb.opencc4j.OpenCC;
+import com.github.houbb.opencc4j.support.datamap.impl.DataMapTree;
+
+public class OpenCCExample {
+
+    public static void com.takahome.installer.main(String[] args) {
+        OpenCC openCC = new OpenCC();
+
+        // 简体转繁体
+        String simplified = "这是一个简体中文的示例";
+        String traditional = openCC.simplifiedToTraditional(simplified);
+        System.out.println("简体转繁体: " + traditional);
+
+        // 繁体转简体
+        String traditionalText = "這是一個繁體中文的示例";
+        String simplifiedText = openCC.traditionalToSimplified(traditionalText);
+        System.out.println("繁体转简体: " + simplifiedText);
+
+        // 使用不同的转换配置
+        String result1 = openCC.simplifiedToTraditional(simplified, "s2t");
+        String result2 = openCC.simplifiedToTraditional(simplified, "s2tw"); // 转台湾繁体
+        String result3 = openCC.simplifiedToTraditional(simplified, "s2hk"); // 转香港繁体
+    }
+}

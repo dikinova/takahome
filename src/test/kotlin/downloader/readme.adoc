@@ -1,0 +1,41 @@
+
+
+
+
+测试downloader的基本功能
+
+
+dev 开发设备上运行。
+
+文件系统
+    只需要基本目录结构（可以自己创建）
+
+需要
+    ytdlp
+
+    pgsql
+
+    不需要??
+        solr
+
+过程
+    查询channel
+
+    查询plist
+
+    下载video
+        多种下载方式。
+        video
+        audio
+        json
+
+
+
+
+
+
+
+
+
+
+

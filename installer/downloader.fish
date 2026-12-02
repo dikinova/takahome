@@ -1,0 +1,171 @@
+#!/usr/bin/env fish
+
+function __doc
+
+本脚本不会读写env文件 or json file.
+~/.takahome/installer.env
+
+installer.jar会读取env文件。
+
+
+end
+# 这个文件为了可靠性 不可太复杂。控制在300行之内。
+
+#----------------------------------------------------------
+
+function log
+    #使用INS前缀是方便过滤查看
+    echo INS (date '+[%Y-%m-%d %H:%M:%S]') $argv
+end
+
+function require_env
+    #用来确保环境变量存在并且不是空字符串
+    for name in $argv
+        #注意这里的两个$$符号的用法！！！
+        if test -z "$$name"
+            echo "err57794: environment variable $name is not set"
+            exit 16
+        end
+    end
+end
+
+#----------------------------------------------------------
+
+
+function curl_download
+    set -l url "$argv[1]"
+    set -l output "$argv[2]"
+    echo "url:$url output:$output"
+    curl -fL --retry 5 --retry-delay 2 \
+        -o "$output" "$url"
+    or return $status
+end
+
+
+function user_fetch_takahome
+
+    function __doc
+        todo 正式版本中 git clone这一行还需要修改。git proxy要修改。
+
+    end
+
+    #pushd popd是为了保证cd不会影响函数之外。其实在本脚本中没有必要。
+#     pushd . > /dev/null
+
+    if set -q localUrl
+#     localUrl被定义
+#         gitUrl= localUrl+".git"
+#         gitProxy=""
+#         gitbranch=dev
+        set -g gitUrl "$localUrl.git"
+        set -g gitProxy ""
+        set -g gitBranch "dev"
+
+    else if set -q takaUrl
+
+#     takaUrl被定义
+#          https-proxy default is ""
+#         gitUrl = takaUrl +".git"
+#         gitProxy = https-proxy
+#         gitbranch=main
+
+        set -q https_proxy; or set -gx https_proxy ""
+
+        set -g gitUrl "$takaUrl.git"
+        set -g gitProxy "$https_proxy"
+        set -g gitBranch "main"
+
+    else
+        exit 77
+    end
+
+
+    if false
+        # 设置变量c的值，优先使用环境变量a（如果a被设置） 否则使用环境变量b 再或者使用缺省值d 应该如何写
+        set -q gitUrl; or set -gx gitUrl "https://github.com/xyz/def"
+
+        # 如果环境变量a没有定义或者不存在 则设置a为缺省值 否则保持a不变 如何写
+        set -q gitBranch; or set -gx gitBranch "main"
+
+        set -q gitProxy; or set -gx gitProxy "$https_proxy"
+    end
+
+#     if set -q git_proxy
+#         set -gx gitProxy $git_proxy
+#     else if set -q https_proxy
+#         set -gx gitProxy $https_proxy
+#     else
+#         set -gx gitProxy ""
+#     end
+
+    echo "git proxy:$gitProxy url:$gitUrl branch:$gitBranch"
+
+
+    # 开始正式下载和编译
+
+    #此处是故意使用相对路径 让路径字符串问题更简单好处理
+    mkdir -p ~/.install_takahome
+    and cd ~/.install_takahome
+    rm -rf ./takahome &&\
+    mkdir ./takahome &&\
+    log "step69015 git clone start" &&\
+    # Git 提供了专门的方式：Shallow Clone（浅克隆）+ Single Branch（单分支克隆）。
+    https_proxy="$gitProxy" http_proxy="$gitProxy" \
+        git clone --depth 1 --single-branch --branch "$gitBranch" "$gitUrl" ./takahome &&\
+    log "step61153 git clone ok"
+    or exit 82
+
+
+end
+
+
+function __main__
+
+    sudo -v
+    or exit 1
+
+    echo "check tools: java,podman"
+    and java --version
+    and podman --version
+    and podman compose version
+    and echo "step98331 all tools installed"
+    or exit 1
+
+    if true
+        user_fetch_takahome
+    end
+
+
+    if true
+
+        if set -q localUrl
+
+            mkdir -p ~/.install_takahome
+            and cd ~/.install_takahome
+            and rm -f install.jar
+            and https_proxy="$gitProxy" http_proxy="$gitProxy" \
+                    curl_download "$localUrl/raw/branch/dev/installer/installer.jar" "install.jar"
+            and ls -lh install.jar
+            and echo "step37344 download install.jar"
+
+            or exit 40
+
+
+        else if set -q takaUrl
+
+            exit 168 #unimplemented
+
+        else
+            exit 166
+        end
+
+        #不能在此处执行 否则可能在java中无法获取console
+        # java -jar ./install.jar
+    end
+
+    echo "step87097 downloader all ok"
+
+end
+
+__main__
+

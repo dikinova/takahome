@@ -1,0 +1,23 @@
+package com.dkn.z_taka_etc1.p37download.learnjava;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.dataformat.json5.JSON5Factory;
+import java.util.Map;
+
+public class ReadJson5Example {
+    public static void com.takahome.installer.main(String[] args) throws Exception {
+        String json5 = """
+        {
+          // 这是注释
+          unquotedKey: 'hello',
+          number: 42,
+          trailingComma: [1, 2, 3,],
+        }
+        """;
+
+        ObjectMapper mapper = new ObjectMapper(new JSON5Factory());
+        Map<String, Object> data = mapper.readValue(json5, Map.class);
+
+        System.out.println(data);
+    }
+}

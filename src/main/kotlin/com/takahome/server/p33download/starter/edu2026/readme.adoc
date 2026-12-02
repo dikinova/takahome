@@ -1,0 +1,236 @@
+
+
+
+== hocon文件基本规则
+
+
+key:多行字符串
+
+key如果用_开头 则完全忽略
+
+否则 解析r-xxx部分获得分辨率
+
+多个key之间没有顺序。解析的时候会将顺序打乱。
+
+
+语法解析的接口。
+
+yvid等解析之后的接口。
+
+
+手动配置为基于目录的任务。
+    用通配符指定特定的文件系列。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+== 其他
+
+
+
+
+
+
+
+
+
+注意，parseFile() 和 parseString() 默认只解析配置内容，不会自动完成变量替换；resolve() 会处理变量引用。
+
+lightbend.github.io
+
+
+
+
+我的建议： 如果你的目的是实现一个插件系统、动态任务配置或动态参数映射，直接使用 ConfigObject 遍历动态字段，再用 ConfigValue.unwrapped() 转换成 Java 类型，通常是最灵活的方案。
+
+
+
+-----
+
+可以。`com.typesafe.config.ConfigFactory` 完全支持动态解析 HOCON 文件，不要求预先定义 Java Bean，也不要求所有字段事先确定。可以通过 `Config`、`ConfigObject`、`ConfigValue` 遍历任意字段。
+
+[image](https://www.google.com/s2/favicons?domain=https://lightbend.github.io\&sz=32)
+
+lightbend.github.io
+
++1
+
+
+
+## 1. 示例：字段数量和名称都是动态的
+
+假设 `config.conf` 内容如下：
+
+```
+plugins {
+  pluginA {
+    type = "video"
+    enabled = true
+    options {
+      url = "https://example.com/a"
+      retries = 3
+    }
+  }
+
+  pluginB {
+    type = "translate"
+    enabled = false
+    options {
+      language = "en"
+      model = "default"
+    }
+  }
+}
+```
+
+这里的 `pluginA`、`pluginB` 都是动态字段，可能随时增加或删除。
+
+## 2. Java 代码动态遍历所有字段
+
+```
+import com.typesafe.config.*;
+
+import java.io.File;
+import java.util.Map;
+
+public class Main {
+    public static void main(String[] args) {
+        Config config = ConfigFactory.parseFile(
+                new File("config.conf")
+        );
+
+        ConfigObject plugins = config.getObject("plugins");
+
+        for (Map.Entry<String, ConfigValue> entry : plugins.entrySet()) {
+            String pluginName = entry.getKey();
+
+            Config pluginConfig = ((ConfigObject) entry.getValue())
+                    .toConfig();
+
+            String type = pluginConfig.getString("type");
+            boolean enabled = pluginConfig.getBoolean("enabled");
+
+            System.out.println("插件名称: " + pluginName);
+            System.out.println("类型: " + type);
+            System.out.println("启用: " + enabled);
+
+            Config options = pluginConfig.getConfig("options");
+
+            for (Map.Entry<String, ConfigValue> option
+                    : options.root().entrySet()) {
+                System.out.println(
+                        "  " + option.getKey() + " = "
+                                + option.getValue().unwrapped()
+                );
+            }
+        }
+    }
+}
+```
+
+输出类似：
+
+```
+插件名称: pluginA
+类型: video
+启用: true
+  url = https://example.com/a
+  retries = 3
+
+插件名称: pluginB
+类型: translate
+启用: false
+  language = en
+  model = default
+```
+
+## 3. 如果字段类型也完全动态
+
+如果你连字段类型都不确定，例如可能是字符串、数字、布尔值、数组或嵌套对象，可以直接使用 `ConfigValue`：
+
+```
+Config config = ConfigFactory.parseFile(
+        new File("config.conf")
+);
+
+for (Map.Entry<String, ConfigValue> entry
+        : config.root().entrySet()) {
+
+    String key = entry.getKey();
+    ConfigValue value = entry.getValue();
+
+    switch (value.valueType()) {
+        case OBJECT ->
+                System.out.println(key + " 是对象");
+
+        case LIST ->
+                System.out.println(key + " 是数组");
+
+        case STRING ->
+                System.out.println(key + " 是字符串");
+
+        case NUMBER ->
+                System.out.println(key + " 是数字");
+
+        case BOOLEAN ->
+                System.out.println(key + " 是布尔值");
+
+        case NULL ->
+                System.out.println(key + " 是 null");
+    }
+
+    // 转换为对应的 Java 类型
+    Object javaValue = value.unwrapped();
+    System.out.println(javaValue);
+}
+```
+
+`unwrapped()` 可以将 HOCON 值转换为普通 Java 对象，例如 `Map`、`List`、`String`、`Number` 和 `Boolean`。
+
+## 4. 如果 HOCON 内容本身是动态生成的字符串
+
+不必先写入文件，可以直接解析字符串：
+
+```
+String hocon = """
+        service {
+          host = "127.0.0.1"
+          port = 8080
+        }
+        """;
+
+Config config = ConfigFactory.parseString(hocon);
+
+String host = config.getString("service.host");
+int port = config.getInt("service.port");
+```
+
+如果配置中使用了 `${...}` 变量替换，可以调用 `resolve()` 解析：
+
+```
+Config config = ConfigFactory.parseString(hocon).resolve();
+```
+
+注意，`parseFile()` 和 `parseString()` 默认只解析配置内容，不会自动完成变量替换；`resolve()` 会处理变量引用。
+
+[image](https://www.google.com/s2/favicons?domain=https://lightbend.github.io\&sz=32)
+
+lightbend.github.io
+
+
+
+我的建议： 如果你的目的是实现一个插件系统、动态任务配置或动态参数映射，直接使用 `ConfigObject` 遍历动态字段，再用 `ConfigValue.unwrapped()` 转换成 Java 类型，通常是最灵活的方案。
+
+
+-----

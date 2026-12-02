@@ -1,0 +1,36 @@
+对文件数据的分区 根据mtime进行范围搜索和分区。 创建mtime索引。
+
+分区信息，来自文件系统，而不是db中。
+
+数据行并不update 执行的是delete 然后insert
+
+数据行仅仅存储数据文件的信息。不存储目录的信息。
+
+假设mtime是均匀分布的。在最早mtime到当前时刻的时间段上，均匀分布。 也可以采用复杂一些的时间分区。
+
+cttid: (pathhash,mtime-seconds,length-int) 数据库中cttid uuid fsitem pojo:uuid SFI: ByteArray key 另外wrapper使用content hash
+
+是否将所有json文件内容都存储数据库中？
+
+CREATE TABLE fscontent ( id int8 NOT NULL, ctt bytea NOT NULL,
+
+	metauuid uuid NOT NULL,
+	"path" varchar(4096) NOT NULL,
+	pathhash int8 NOT NULL,
+	mtime int8 NOT NULL,
+	length int8 NOT NULL,
+	chash int8 NOT NULL,
+	pname varchar(255) NOT NULL,
+	"name" varchar(255) NOT NULL,
+	ytbid varchar(64) NOT NULL,
+	ext varchar(32) NOT NULL,
+	extlower varchar(32) NOT NULL,
+
+CONSTRAINT fscontent_pkey PRIMARY KEY (id)
+
+);
+
+psgsql db中 表a 表b 都有metauuid字段 是uuid类型 是unique key 现在希望将 表b metauuid设置为外键 是否可以
+
+java开发中 读取拥有大量文件的目录下的文件信息 目录是samba协议挂载的局域网的共享目录 仅仅获取所有文件的元数据 包括mtime size name path等等 如何做能得到良好性能
+

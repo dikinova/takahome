@@ -1,0 +1,94 @@
+package com.takahome.p233download.service
+
+import com.dkn.bcommon.memory.JvmMemory
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
+import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.flow.windowed
+
+
+class ReactiveJvmMemoryMonitor {
+    private val globalMaxUsedMemory = AtomicLong(0)
+    
+    // 创建内存数据流
+    fun memoryFlow(intervalMillis: Long = 1000): Flow<JvmMemory> = flow {
+        while (true) {
+            val memory = getJvmMemory()
+            emit(memory)
+            delay(intervalMillis)
+        }
+    }
+    
+    // 5分钟窗口统计流
+    fun fiveMinuteStatsFlow(): Flow<FiveMinuteStats> = memoryFlow()
+        .buffer(100)
+        .windowed(
+            size = 5 * 60,  // 5分钟 = 300个采样点（每秒1个）
+            step = 5 * 60
+        )
+        .map { window ->
+            val usedMemoryList = window.map { it.usedMemory }
+            FiveMinuteStats(
+                timestamp = System.currentTimeMillis(),
+                maxUsed = usedMemoryList.maxOrNull() ?: 0L,
+                minUsed = usedMemoryList.minOrNull() ?: 0L,
+                avgUsed = usedMemoryList.average(),
+                sampleCount = window.size,
+                globalMax = globalMaxUsedMemory.get()
+            )
+        }
+    
+    private fun getJvmMemory(): JvmMemory {
+        val runtime = Runtime.getRuntime()
+        val totalMemory = runtime.totalMemory()
+        val freeMemory = runtime.freeMemory()
+        val maxMemory = runtime.maxMemory()
+        val usedMemory = totalMemory - freeMemory
+        
+        // 更新全局最大值
+        updateGlobalMax(usedMemory)
+        
+        return JvmMemory(maxMemory, totalMemory, usedMemory)
+    }
+    
+    private fun updateGlobalMax(currentUsed: Long) {
+        while (true) {
+            val currentMax = globalMaxUsedMemory.get()
+            if (currentUsed <= currentMax) break
+            if (globalMaxUsedMemory.compareAndSet(currentMax, currentUsed)) break
+        }
+    }
+    
+    data class FiveMinuteStats(
+        val timestamp: Long,
+        val maxUsed: Long,
+        val minUsed: Long,
+        val avgUsed: Double,
+        val sampleCount: Int,
+        val globalMax: Long
+    )
+}
+
+// 使用 Flow 版本
+fun com.takahome.installer.main() = runBlocking {
+    val monitor = ReactiveJvmMemoryMonitor()
+    
+    // 启动5分钟统计报告
+    monitor.fiveMinuteStatsFlow()
+        .onEach { stats ->
+            println("""
+                ===== 5分钟统计 =====
+                时间: ${java.util.Date(stats.timestamp)}
+                最大内存: ${stats.maxUsed / 1024 / 1024} MB
+                最小内存: ${stats.minUsed / 1024 / 1024} MB
+                平均内存: ${stats.avgUsed / 1024 / 1024} MB
+                采样数: ${stats.sampleCount}
+                全局峰值: ${stats.globalMax / 1024 / 1024} MB
+                ====================
+            """.trimIndent())
+        }
+        .launchIn(this)
+    
+    // 持续运行
+    delay(600000) // 运行10分钟
+}

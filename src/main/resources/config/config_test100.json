@@ -1,0 +1,70 @@
+/*
+
+这是用于 main100 test的配置文件。使用在开发笔记本电脑之中。
+
+
+*/
+
+
+{
+  "version": "0.5",
+
+  "database": {
+    "jdbcUrl": "jdbc:postgresql://localhost:5432/takahome_app_prod",
+    "username": "takahome",
+    "password": "HelloHarry123"
+  },
+
+  "redis": {
+    "address": "redis://localhost:5433",
+    "password": "HelloHarry123"
+  },
+  "solr_url": "http://127.0.0.1:5434/solr",
+
+
+  "http_proxy": {
+    "host": "192.168.8.80",
+    "port": 7894
+  },
+
+//    "ssh": [
+//      {
+//        "host": "192.168.8.51",
+//        "username": "dknova",
+//        "password": "zh0987qidi",
+//      }
+//    ],
+
+
+//  "ssh": [
+//    {
+//      "host": "192.168.0.142",
+//      "username": "dknova",
+//      "password": "zh960743qidi",
+//    }
+//  ],
+
+
+
+
+  "resolution": 480,
+  "videoSizeLimit": "200M",
+
+  "loopStart": 20,
+  "v每日总下载字节配额": 140018240,
+  "downMaxRate": 300000,//1M速度
+  "downMinRate": 300000,
+  "url_public_prefix": "http://192.168.8.3:8080",
+  "http_transfer_encoded": true,
+
+
+//  "dev_run_parser": true,
+//  "dev_http_video_encoded": true,
+
+//  "dev_static_path": "/media/f/UDIKIB/takahome/src/com.takahome.installer.main/resources/static",
+  //---------------------------------
+
+}
+
+
+

@@ -1,0 +1,27 @@
+name: "${TKH_BASE_PROJ}"
+
+services:
+  redis:
+    image: redis:8.2
+    container_name: "${TKH_BASE_PROJ}-redis"
+    restart: unless-stopped
+    env_file:
+      - database.env
+    ports:
+      - "${REDIS_SERVER_PORT}:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes --requirepass ${TKH_PASSWORD}
+
+    networks:
+      - shared
+
+networks:
+  shared:
+    external: true
+    name: "${TKH_NETWORK}"
+
+volumes:
+  redis-data:
+
+

@@ -1,0 +1,177 @@
+{
+  "guid": "5NIMgGuGRMKW",
+  "title": "example-simple-e",
+  "index": 24,
+  "dateAdded": 1795260808002000,
+  "lastModified": 1795270410819000,
+  "id": 57363,
+  "typeCode": 2,
+  "type": "text/x-moz-place-container",
+  "children": [
+    {
+      "guid": "wRDJ6Sy5JQSC",
+      "title": "takahome",
+      "index": 0,
+      "dateAdded": 1795260814548000,
+      "lastModified": 1795262715408000,
+      "id": 57364,
+      "typeCode": 2,
+      "type": "text/x-moz-place-container",
+      "children": [
+        {
+          "guid": "uJlLH7Iv6Ous",
+          "title": "The Power of Love – Céline Dion | Slow Rock Cover (Emotional Power Ballad) | BARRET STONE - YouTube",
+          "index": 0,
+          "dateAdded": 1795262411996000,
+          "lastModified": 1795262416864000,
+          "id": 57373,
+          "typeCode": 1,
+          "tags": "L-3 L-download L-audio music",
+          "iconUri": "https://www.youtube.com/s/desktop/95c3254f/img/favicon_144x144.png",
+          "type": "text/x-moz-place",
+          "uri": "https://www.youtube.com/watch?v=y30k8TW5bGM"
+        },
+        {
+          "guid": "wqLXFWMH42gh",
+          "title": "cx_simple_r-480",
+          "index": 1,
+          "dateAdded": 1795262576593000,
+          "lastModified": 1795270587875000,
+          "id": 57375,
+          "typeCode": 2,
+          "type": "text/x-moz-place-container",
+          "children": [
+            {
+              "guid": "pxzZb6j_MTIs",
+              "title": "(25) 老梁解读洗脑术 过瘾！！ - YouTube",
+              "index": 0,
+              "dateAdded": 1795260925195000,
+              "lastModified": 1795262614390000,
+              "id": 57365,
+              "typeCode": 1,
+              "iconUri": "https://www.youtube.com/s/desktop/95c3254f/img/favicon_144x144.png",
+              "type": "text/x-moz-place",
+              "uri": "https://www.youtube.com/watch?v=yFNE_KpG5FU&t=113s"
+            },
+            {
+              "guid": "zyOLfosDgPuM",
+              "title": "Where the Rails Turn to Silk — Vesper of the Blue Corridor | Surreal AI Dance Film 4K - YouTube",
+              "index": 1,
+              "dateAdded": 1795262437323000,
+              "lastModified": 1795262624639000,
+              "id": 57374,
+              "typeCode": 1,
+              "iconUri": "https://www.youtube.com/s/desktop/95c3254f/img/favicon_144x144.png",
+              "type": "text/x-moz-place",
+              "uri": "https://www.youtube.com/watch?v=FqZV1Ox-2Yc"
+            }
+          ]
+        },
+        {
+          "guid": "r36ZNauiVM7p",
+          "title": "cx_simple_r-720",
+          "index": 2,
+          "dateAdded": 1795262637129000,
+          "lastModified": 1795270581612000,
+          "id": 57376,
+          "typeCode": 2,
+          "type": "text/x-moz-place-container",
+          "children": [
+            {
+              "guid": "xcgI6iwVIDmS",
+              "title": "AI Music Video | Strange Beautiful Circus (Director's Cut) | Surreverb | 4K Surreal Animation - YouTube",
+              "index": 0,
+              "dateAdded": 1795262334186000,
+              "lastModified": 1795262643161000,
+              "id": 57371,
+              "typeCode": 1,
+              "iconUri": "https://www.youtube.com/s/desktop/95c3254f/img/favicon_144x144.png",
+              "type": "text/x-moz-place",
+              "uri": "https://www.youtube.com/watch?v=FljAPFMTAGA"
+            }
+          ]
+        },
+        {
+          "guid": "jVFYvh-T6BXL",
+          "title": "cx_simple_r-1080",
+          "index": 3,
+          "dateAdded": 1795262668928000,
+          "lastModified": 1795270594051000,
+          "id": 57377,
+          "typeCode": 2,
+          "type": "text/x-moz-place-container",
+          "children": [
+            {
+              "guid": "7VFYK62vFqSl",
+              "title": "Alice Coopurr - Purrison | Rock & Roar (Official Meowsic Video) - YouTube",
+              "index": 0,
+              "dateAdded": 1795262295376000,
+              "lastModified": 1795262682321000,
+              "id": 57370,
+              "typeCode": 1,
+              "iconUri": "https://www.youtube.com/s/desktop/95c3254f/img/favicon_144x144.png",
+              "type": "text/x-moz-place",
+              "uri": "https://www.youtube.com/watch?v=iitVyFCIGHk"
+            }
+          ]
+        },
+        {
+          "guid": "ZPE_TXo9rA4S",
+          "title": "cx_simple_r-360",
+          "index": 4,
+          "dateAdded": 1795262704818000,
+          "lastModified": 1795270599969000,
+          "id": 57378,
+          "typeCode": 2,
+          "type": "text/x-moz-place-container",
+          "children": [
+            {
+              "guid": "MzbJFmDXJJu0",
+              "title": "(27) 諾言/ R&B |原唱：李翊君｜『無奈人在風裡 人在雨裡 人在愛的歲月裡漂流』 - YouTube",
+              "index": 0,
+              "dateAdded": 1795262354265000,
+              "lastModified": 1795262712203000,
+              "id": 57372,
+              "typeCode": 1,
+              "iconUri": "https://www.youtube.com/s/desktop/95c3254f/img/favicon_144x144.png",
+              "type": "text/x-moz-place",
+              "uri": "https://www.youtube.com/watch?v=y04JK8eewKs"
+            },
+            {
+              "guid": "vdUcdGJKnCd3",
+              "title": "《万水千山总是情》伍珂玥-情定郧西七夕音乐会#伍珂玥 #万水千山总是情 - YouTube",
+              "index": 1,
+              "dateAdded": 1765560744067000,
+              "lastModified": 1795262715408000,
+              "id": 38044,
+              "typeCode": 1,
+              "iconUri": "https://www.youtube.com/s/desktop/95c3254f/img/favicon_144x144.png",
+              "type": "text/x-moz-place",
+              "uri": "https://www.youtube.com/watch?v=F-tcWtbdFcs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "guid": "zIo4y2TZxvw3",
+      "title": "etc",
+      "index": 1,
+      "dateAdded": 1795270404629000,
+      "lastModified": 1795270404629000,
+      "id": 57384,
+      "typeCode": 2,
+      "type": "text/x-moz-place-container"
+    },
+    {
+      "guid": "0ofoZcX2Vgdp",
+      "title": "news",
+      "index": 2,
+      "dateAdded": 1795270410819000,
+      "lastModified": 1795270410819000,
+      "id": 57385,
+      "typeCode": 2,
+      "type": "text/x-moz-place-container"
+    }
+  ]
+}

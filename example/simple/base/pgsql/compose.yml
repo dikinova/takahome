@@ -1,0 +1,34 @@
+name: "${TKH_BASE_PROJ}"
+
+services:
+  postgres:
+    image: postgres:17
+    #同一个网络中 container-name必须是唯一的 否则dns解析会出错
+    container_name: "${TKH_BASE_PROJ}-postgres"
+    restart: unless-stopped
+    env_file:
+      - database.env
+    environment:
+      POSTGRES_USER: takahome
+      POSTGRES_PASSWORD: ${TKH_PASSWORD}
+      POSTGRES_DB: takahome_app_prod
+      PGTZ: ${TZ}
+    ports:
+      - "${PGSQL_SERVER_PORT}:5432"
+    volumes:
+      - pgsql-data:/var/lib/postgresql/data
+      - ./pgsql/initdb:/docker-entrypoint-initdb.d
+    networks:
+      - shared
+
+networks:
+  shared:
+    external: true
+    name: "${TKH_NETWORK}"
+
+volumes:
+  pgsql-data:
+#    name: "${PROJNAME}-pgsql-data" 会自动附加projname在前面
+
+
+# docker volume rm pg_takahome_prod2

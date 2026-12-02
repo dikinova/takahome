@@ -1,0 +1,33 @@
+{
+  "version": "0.5",
+
+  "downloadPhrases": [
+    {
+      "name": "N",
+      "type": "direct",
+      "percent": 50,
+      "once": false
+    },
+    {
+      "name": "L",
+      "type": "chan",
+      "percent": 35,
+      "v_count": 3,
+      "v_date_after": 7,
+      "once":true,
+      "file": "channel_phrase_L.clist.md"
+    },
+    {
+      "name": "M",
+      "type": "chan",
+      "percent": 35,
+      "v_count": 6,
+      "v_date_after": 14,
+      "once": false,
+      "file": "channel_phrase_M.clist.md"
+    },
+  ],
+
+
+}
+

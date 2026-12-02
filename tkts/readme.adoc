@@ -1,0 +1,100 @@
+
+
+项目首先在vscode中处理。
+
+似乎要扩展复杂代码 也可以在idea中处理？
+    刷新似乎较慢。有时候不正常。
+
+cd web
+npm install
+
+npm run dev
+
+
+=== 注意事项
+
+kotln中的 suspend fun faa(){}
+对接ts中的 await faa() 调用。
+
+Long类型在js中并不能完善的支持。要谨慎使用。
+
+
+
+
+
+
+
+
+=== 其他
+
+
+    # 将路由指向8.24 dns 8.8.8.8 编译成功一次。
+
+
+JsExport无法在公共代码（客户端和服务端）直接使用吧？
+
+
+kotlin jvm平台编译的时候 可以通过选项控制 让编译期忽略JsExport注解吗
+
+
+用python脚本，遍历某个目录树内的所有特定扩展名(.kt)的文件
+将正则匹配 //@JsExport 字符串的行，将行首的//两个字符去掉。直接修改原始文件即可。
+
+//@JsExport
+
+
+我可以在浏览器的主页面内嵌入iframe 然后在主页面js中控制和修改iframe的所有dom元素吗
+
+
+是否有开源的java实现的类似filebrowser这样的web文件浏览器
+
+
+这是基于jquery的js框架 文件浏览器
+https://github.com/Studio-42/elFinder
+
+"elFinder is an open-source file manager for web, written in JavaScript using jQuery UI".
+
+
+有java后端 connector
+
+
+
+https://svar.dev/react/filemanager/
+
+SVAR React File Manager 是否可以自定义open file的操作 比如点击某个文件 在新tab页面中打开一个html页面？
+
+    可以，而且 SVAR React File Manager 官方就提供了 open-file action，可以由你自己接管文件点击后的行为。官方示例本身就是在 open-file 事件里调用 window.open(..., "_blank")。
+
+SVAR 的文件数据对象本身可以携带额外字段，所以你完全可以让 Java/Kotlin 后端返回类似
+
+    如果文件数据对象有额外字段。这些字段也可以被搜索吗
+
+
+而且 SVAR 官方本身支持后端过滤，所以对于你前面说的几十万文件，我反而强烈建议采用这种方式，而不是把几十万条 metadata 全部发送到浏览器。
+
+另外，SVAR 自己还有一个独立的 React Filter 组件，可以构造多字段、AND/OR、嵌套条件的查询，并输出结构化 JSON；如果你以后想做类似高级文件搜索，它会比简单的文件名搜索更合适。
+
+后端过滤有什么作用 是什么原理
+
+SVAR如何指定某个普通文件的显示缩略图？
+
+    可以。SVAR 的 Filemanager 有一个 icons 属性，可以根据每个文件对象返回自定义图标 URL。官方文档明确说明，icons(file, size) 返回的字符串就是要显示的图标 URL，并且 file 对象还可以包含后端提供的额外字段。
+
+SVAR的成熟和稳定性如何 是否已经在其他项目中使用并得到验证
+
+
+家里的家庭电脑服务器，安装在支架上，但是支架是放置在地面的 容易被外力移动而损坏机械硬盘。希望有一种支架设计，可以在底部放置重物增加稳定度，并让支架难以移动。有没有类似的设计或者产品 或者解决办法
+
+
+我在win11中安装ubuntu wsl2 vm。 希望vm使用局域网ip 可以让外部通过ssh访问 应该如何配置
+
+    可以。你这个需求在 Windows 11 + WSL2 上，现在最推荐的方案不是自己做 NAT/端口转发，而是使用 Mirrored networking（镜像网络）。
+    不过要注意一个概念：
+    Mirrored 模式下，WSL2 不会获得一个独立的 LAN IP；它会与 Windows 主机共享网络接口/IP。
+    LAN 设备可以直接访问 WSL 中监听的服务。
+
+
+我在win11中安装ubuntu wsl2 vm。 希望vm尽量的稳定 （我以前多次发生wsl2无法启动的问题） 应该注意哪些事项
+
+
+希望html页面的布局和结构能够跨越桌面和手机浏览器。应该引用哪些css框架？

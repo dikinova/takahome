@@ -1,0 +1,204 @@
+package org.cf
+
+import java.math.BigDecimal
+
+@JvmInline
+value class PID(private val v: Long) {
+    /*
+    跟生物人是一一映射关系。而且是终身不变的。
+     */
+}
+
+
+enum class EDocInfoType {
+    e犯罪资料记录,
+
+    e民意代表名单,
+}
+
+class DocInfo(val doctype: EDocInfoType, val text: String) {
+    /*
+    公文资料和信息。内部内容是可以定制和扩展的。
+     */
+}
+
+
+typealias IDListMap = Map<PID, ArrayList<PID>>
+
+
+class BkPersonGroup(
+    val level: Int,
+    val title: String,
+    val v最多总人数: Int,
+    val v每个县级行政区选举排名选取最多人数: Int,
+    val v联邦民意代表选取最多人数: Int,
+    val v自治区地方民意代表选取最多人数: Int,
+    val v上上届择优选取最多人数: Int,
+    val v每人货币数量: Int,
+    val v货币价值系数: BigDecimal,
+//    有且只有一个保底级别。用来包括所有的剩余的发言人。
+    val v是否兜底级别: Boolean,
+
+    val vH主贴指标每年数量: Int,
+    val vI跟帖指标每年数量: Int,
+    val vJ操作指标每年数量: Int,
+
+    val v主贴字节限制: Int,
+    val v跟帖字节限制: Int,
+) {
+    /*
+    上届择优是最后一个项目。这是用来填充到全部人数的，所以就不限制了。
+
+     */
+
+    fun check() {
+        assert(this.level > 0)
+        assert(this.v最多总人数 > this.v每个县级行政区选举排名选取最多人数 + this.v自治区地方民意代表选取最多人数 + this.v上上届择优选取最多人数)
+
+    }
+}
+
+
+class BkNodeCfg(
+    val v县级行政区数量: Int,
+    val groups: List<BkPersonGroup>,
+) {
+
+
+}
+
+class C某届基础信息(
+    val id: Int,
+    val start_epoch_ms: Long,
+    val end_epoch_ms: Long,
+
+    ) {
+
+}
+
+
+open class CBaseOper(val nodeid: Int) {
+
+}
+
+class C发言人基础信息(
+    val id: PID,
+    val nodeid: Int,
+    val name: String,
+    val nickname: String,
+
+    val cert公钥签名证书: String,
+
+    val v是否报名本县行政区的选举候选人: Boolean,
+    val v是否愿意加入级别团体: List<Boolean>,
+
+    val v犯罪资料记录: DocInfo?,
+
+    ) {
+
+
+    //    发言人所属于的分组级别。
+    var group_level: Int = 0
+
+}
+
+
+class C本届发言人登记A名单(
+    _nodeid: Int,
+
+    val v本届信息: C某届基础信息,
+
+    val allperson: List<C发言人基础信息>,
+
+    val v上上届择优顺序名单: DocInfo,
+    val v上届择优顺序名单: DocInfo,
+
+    val v最近3届联邦民意代表名单: DocInfo,
+    val v最近3届自治区地方民意代表名单: DocInfo,
+
+
+    ) : CBaseOper(nodeid = _nodeid) {
+    /*
+
+这个数据会比较大。可能在100M以上。数据本身会永久存档，只是指纹上链。
+
+此阶段，经过软件设计，发现最好是两次上链数据。在进行选举结果之前，首先拿到随机数和各种固有的名单进行第一次上链。在选举完成之后，进行第二次上链。
+
+
+
+     */
+
+
+}
+
+class C本届发言人登记B选举结果(
+    _nodeid: Int,
+
+
+    val v本届信息: C某届基础信息,
+
+    val v随机数: String,
+
+
+//    存储每个人的选举的投票选择. 这个信息跟下面的选举结果名单是有冗余交叉的信息存在的。
+    val idlistMap: IDListMap,
+    val v内部选举结果顺序名单: DocInfo,
+
+
+    ) : CBaseOper(nodeid = _nodeid) {
+    /*
+
+这个数据会比较大。可能在100M以上。数据本身会永久存档，只是指纹上链。
+
+此阶段，经过软件设计，发现最好是两次上链数据。在进行选举结果之前，首先拿到随机数和各种固有的名单进行第一次上链。在选举完成之后，进行第二次上链。
+
+
+
+     */
+
+
+}
+
+class CBlock() {
+
+
+}
+
+class BkService() {
+
+
+    val _node1 = BkNodeCfg(listOf(BkPersonGroup(level = 1)))
+
+    fun nodecfg(nodeid: Int): BkNodeCfg {
+
+        return _node1
+    }
+
+}
+
+
+val _bkstate = BkService()
+fun curr_bk_service(): BkService {
+    return _bkstate
+}
+
+fun f_iter_blocks() = iterator<CBaseOper> {
+
+
+}
+
+
+fun add_001(gs: BkService, ca: C本届发言人登记A名单) {
+
+
+    val node = gs.nodecfg(ca.nodeid)
+//    应该已经设置了正确的分组
+    assert(ca.allperson.all { it.group_level > 0 && it.group_level in node.groups.map { it.level } })
+
+
+}
+
+fun teseta() {
+
+
+}

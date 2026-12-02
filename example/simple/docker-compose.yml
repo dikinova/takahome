@@ -1,0 +1,133 @@
+name: "${TKH_PROJ}"
+
+services:
+
+  takahome-app:
+    image: takahome:latest
+    container_name: "${TKH_PROJ}-takahome"
+    hostname: takahome-app
+    restart: "${RESTART}"
+    #这个配置是方便访问host网络
+#    extra_hosts:
+#      - "host.docker.internal:host-gateway"
+    user: "${TKH_USER}:${TKH_USER}"
+    env_file:
+      - database.env
+      - common.env
+      - takahome.env
+    environment:
+      JAVA_TOOL_OPTIONS: >-
+        -Dfile.encoding=UTF-8
+        -XX:ErrorFile=/takahome/err_hs_pid%p.log
+        -XX:+HeapDumpOnOutOfMemoryError
+        -XX:HeapDumpPath=/takahome/err_oom_dump.hprof
+        -Dsun.jnu.encoding=UTF-8
+        -XX:MaxRAMPercentage=70.0
+
+    volumes:
+      - ./takahome_conf:/app/conf:ro
+      - ${TKH_HOME}:/takahome
+      - ${TKH_SAVE}:/takahome/work/save
+      - ${TKH_HOME}/share:/takahome/index
+      - ${TKH_USER_DATA}:/takahome/user/user_data:ro
+
+    command:
+      - --prod
+      - parser
+    networks:
+      - shared
+
+
+    healthcheck:
+      # 1. 检查指令：在容器内部通过 curl 请求健康检查接口
+      test: [ "CMD-SHELL", "curl -f http://localhost:8080/takahome/public/api/ping || exit 1" ]
+      # 2. 检查间隔：每隔 x 秒执行一次检查
+      interval: 3s
+      # 3. 超时时间：单次检查超过 x 秒未响应则视为本次失败
+      timeout: 3s
+      # 4. 重试次数：连续失败 3 次后，容器状态正式标记为 unhealthy
+      retries: 3
+      # 5. 启动缓冲期：容器启动后的前 60 秒为初始化时间，这期间检查失败不计入重试次数
+      start_period: 30s
+      # 6. 状态保持间隔：容器标记为 unhealthy 后，尝试恢复检查的频率（Compose 2.22+ 支持）
+      start_interval: 30s
+
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 3000M
+        reservations:
+          cpus: '0.5'
+          memory: 300M
+
+  # 统一的反向代理入口
+  nginx-lan:
+    image: nginx/nginx-unprivileged:alpine3.24
+    container_name: "${TKH_PROJ}-nginx-lan"
+    user: "${TKH_USER}:${TKH_USER}"
+    restart: "${RESTART}"
+    env_file:
+      - database.env
+      - common.env
+      - takahome.env
+    ports:
+      - "${TKH_LAN_PORT}:8080"
+    volumes:
+      - ./etc/nginx_lan_conf/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${TKH_HOME}/share:/takahome/index:ro
+
+    depends_on:
+      - takahome-app
+    networks:
+      - shared
+
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 300M
+        reservations:
+          cpus: '0.5'
+          memory: 300M
+
+  # 统一的反向代理入口 public访问的功能
+  nginx-public:
+    image: nginx/nginx-unprivileged:alpine3.24
+    container_name: "${TKH_PROJ}-nginx-public"
+    user: "${TKH_USER}:${TKH_USER}"
+    restart: "${RESTART}"
+    env_file:
+      - database.env
+      - common.env
+      - takahome.env
+    ports:
+      - "${TKH_WAN_PORT}:8080"
+    volumes:
+      - ./etc/nginx_public_conf/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - takahome-app
+      - nginx-lan
+    networks:
+      - shared
+
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 300M
+        reservations:
+          cpus: '0.5'
+          memory: 300M
+
+
+networks:
+  shared:
+    external: true
+    name: "${TKH_NETWORK}"
+
+#volumes:
+#  tkh-home:
+#  tkh-share:
+
+

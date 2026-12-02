@@ -1,0 +1,264 @@
+/* 下面 style.css 我从bootstrap css上面进行修改 */
+
+body {
+    margin: 0;
+}
+
+h1 {
+    color: #888;
+}
+
+.video-main {
+    width: 100%;
+    padding-left: 2px;
+    padding-right: 2px;
+}
+
+
+video {
+    max-width: 100%;
+    max-height: 333px;
+
+}
+
+/* -----------------------------------*/
+
+.htmx-indicator {
+    display: none;
+}
+
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+    display: flex;
+}
+
+.search-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgb(0 0 0 / 30%);
+}
+
+.search-loading > div {
+    padding: 20px 30px;
+    background: white;
+    border-radius: 8px;
+
+    font-size: 24px;
+    font-weight: 500;
+
+}
+
+/*--------------------------------------*/
+
+#result-box {
+    margin-top: 20px;
+    padding: 2px 0px;
+    border: 0px dashed #ccc;
+    min-height: 80px;
+}
+
+div.search-result {
+    padding: 4px 0px;
+    border: 0px solid #4CAF50;
+    background-color: #e8f5e9;
+    border-radius: 4px;
+}
+
+
+div.myspecial {
+    display: none;
+}
+
+
+/*-----------------------------------*/
+
+
+button {
+    padding: 10px 16px;
+    min-height: 44px;
+    margin: 6px 4px;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+.top-links a,
+.video-chan a,
+.video-etc a,
+.video-links a {
+    display: inline-block;
+    padding: 7px 12px;
+    border: 1px solid #999;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+
+.card {
+    padding-left: 0;
+    padding-right: 0;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08),
+    0 6px 14px rgba(0, 0, 0, 0.10);
+}
+
+.card-body {
+    padding: 8px 0;
+}
+
+
+/*div.video-note {*/
+/*    white-space: pre-wrap;*/
+/*    word-break: break-word;*/
+/*    font-family: monospace;*/
+/*}*/
+
+
+/*内部*/
+.card-body h3,
+.card-body div {
+    margin-left: 2px;
+    margin-right: 2px;
+}
+
+
+.top-links,
+.video-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+.video-title {
+    margin-top: 10px;
+}
+
+
+.video-hint {
+    color: #888; /* 浅 */
+    padding-inline: 0px;
+}
+
+div.bottom {
+    padding-inline: 4px;
+}
+
+
+@media (max-width: 600px) {
+    .video-links,
+    .top-links {
+        gap: 12px;
+    }
+
+    .top-links a,
+    .vidio-chan a,
+    .video-links a {
+        padding: 12px 18px;
+        font-size: 16px;
+        border-radius: 8px;
+    }
+
+
+}
+
+
+/*-------------------------------*/
+
+
+.video-etc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0;
+    row-gap: 6px;
+
+    padding: 4px 0px;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+.video-etc .video-info-row {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+}
+
+.video-etc .video-info-row + .video-info-row {
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left: 1px solid #ddd;
+}
+
+.video-etc .video-info-label {
+    margin-right: 5px;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    color: #666;
+}
+
+.video-etc .video-info-value {
+    color: #777777;
+}
+
+.video-head {
+    color: #888;
+}
+
+.video-etc > a {
+    padding: 3px 8px;
+    text-decoration: none;
+}
+
+.video-data-file {
+    white-space: normal !important;
+}
+
+.video-data-file .video-info-value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+
+.video-note {
+    margin: 0;
+    padding: 0;
+}
+
+.video-note-label {
+    margin: 0;
+    padding: 0;
+}
+
+
+.video-note-value {
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+
+    font-family: monospace;
+    line-height: 1.4;
+}
+
+
+
+
+
+
+
+

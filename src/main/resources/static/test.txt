@@ -1,0 +1,15 @@
+大家好
+hello world
+
+
+javalin中 将src/com.takahome.installer.main/resources/static目录作为静态资源目录 映射到/static 应该如何配置
+
+
+使用pandoc等工具将md adoc等文件转换为html文件 方便展示
+
+
+
+
+
+
+

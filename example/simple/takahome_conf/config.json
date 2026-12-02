@@ -1,0 +1,46 @@
+{
+  "version": "0.1",
+
+  "database": {
+//    "jdbcUrl": "jdbc:postgresql://${TKH_HOST_IP}:${PGSQL_SERVER_PORT}/takahome_app_prod",
+    "jdbcUrl": "jdbc:postgresql://${TKH_BASE_PROJ}-postgres:5432/takahome_app_prod",
+  },
+  
+  "redis": {
+//    "url": "redis://${TKH_HOST_IP}:${REDIS_SERVER_PORT}",
+    "url": "redis://${TKH_BASE_PROJ}-redis:6379",
+  },
+  
+//  "solr_url": "http://${TKH_HOST_IP}:${SOLR_SERVER_PORT}/solr",
+  "solr_url": "http://${TKH_BASE_PROJ}-solr:8983/solr",
+  
+  "http_proxy": {
+    "url": "${TKH_HTTP_PROXY}",
+  },
+  
+  //todo 这个 host-ip是个问题 如何获取呢？自动获取还是能去掉这个参数？
+//  "url_lan_prefix": "http://${TKH_HOST_IP}:${TKH_LAN_PORT}",
+  "url_lan_prefix": "",
+
+
+  "loop_start": 7,
+
+  // 每日总下载字节配额 这个变量名称 用英语怎么表达
+  "daily_download_quota": "300m",
+  "daily_download_quota": "500m",//不知道这样重复是否可行 json解析器是否接受。
+
+  //100KB byte/s
+  "down_max_rate": "30k",
+  "down_max_rate": "50k",
+
+
+}
+
+/*
+
+  //todo 需要在rpc2中添加和设置
+//  "url_public_prefix": "http://101.42.104.80:9568",
+
+
+*/
+

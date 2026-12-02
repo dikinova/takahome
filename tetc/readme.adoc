@@ -1,0 +1,68 @@
+
+
+
+
+标准输入是多行文本，每行都是一个目录路径（可能有中文或者空格等）文本采用utf8编码
+写一个python脚本
+功能是从stdin读入目录列表
+然后在每个目录中 找到所有的webp文件 然后保留一个length最大的webp文件 将其余的webp文件都删除
+
+
+cat dirs.txt | python3 clean_webp.py
+
+
+
+
+gen_small_webp.py
+
+python 写函数和脚本
+功能遍历多个目录，在每个目录中生成一个缩略图webp格式的文件。
+
+步骤是
+从stdin读入多行文本。
+    标准输入的每一行包括2个数据，是逗号,分割的两个数据
+    第一个数据是生成的目标文件名称fn 比如 small_v1_abc.webp
+    第二个数据是目录路径fd（可能有中文或者空格等）。全部文本采用utf8编码。
+
+在每个目录中 找到最大的webp文件 肯定至少存在一个webp文件
+然后在该目录下 生成缩略图
+    生成方法是，使用ffmpeg命令 逐步调整quality参数 直到参数最小或者输出文件length小于20KB即可。
+    ffmpeg -i input.webp -vf "scale=480:-1" -c:v libwebp -quality 50 small_v1_abc.webp
+    循环生成webp文件。从 -quality 50开始 步长为5 逐步减小到20。
+    最后保存的webp文件使用fn的实际值。
+
+生成过程中，必须考虑webp文件的原始数据可能损坏，因此执行ffmpeg无法生成缩略图的异常情况。
+
+函数最后打印所有生成失败的目录列表。
+
+python3 gen_small_webp.py < input.txt 2>&1 | tee -a output.txt
+
+
+
+select
+'_gen_small['|| ytbid || '].webp,' || pppath||'/'||pname
+from v_pname_ok
+limit 111
+
+这个文件名 _gen_small[71PPBWSLc4o].webp
+会在下面的命令中打印出来吗？是否符合正则？
+
+find . -type f \
+-newermt '8 hours ago' \
+-regextype posix-extended \
+! -regex '.*/_gen_small\[.{11,11}\]\.webp' \
+-print
+
+
+
+
+find . -type f \
+-newermt '8 hours ago' \
+! -regex '.*/_gen_small\[.{11,11}\]\.webp' \
+-delete
+
+
+用find命令将目录树内 ct-20开头的空目录全部删除
+find /some/dir -type d -name 'ct-20*' -empty -delete
+
+

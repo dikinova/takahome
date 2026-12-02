@@ -1,0 +1,50 @@
+
+
+
+fun com.takahome.installer.main() {
+
+    val app = Javalin.create { config ->
+
+        config.staticFiles.add("/static")
+    }
+
+    setupDirectoryListing(
+        app = app,
+        urlPrefix = "/files",
+        root = Paths.get("/takahome/files")
+    )
+
+    app.start(8080)
+}
+
+
+
+不过你这个项目我建议再改一下
+
+你之前的项目本身就有大量文件、视频、缩略图、移动端文件浏览需求，所以这个最基础版本还有几个地方可以进一步优化：
+
+目录很大时不要 Files.list().toList()
+几十万文件的目录会一次性加载。
+可以分页，或者使用 DirectoryStream<Path>。
+不要使用 URLEncoder 直接编码整个 URL path
+它本质是 application/x-www-form-urlencoded。
+对 / 的处理需要特别注意。
+更合适的是逐个 path segment 做 RFC 3986 encoding。
+可以增加：
+文件类型图标
+MP4/WebM 直接 <video>
+图片缩略图
+文件大小排序
+修改时间排序
+文件名排序
+?sort=name
+?sort=size
+?sort=mtime
+?order=asc
+搜索
+Bootstrap 5.3 UI
+htmx 分页/加载
+
+尤其你之前提到几十万文件的文件浏览场景，我不会建议直接用上面的 Files.list().use { ...toList() } 作为最终版本；它更适合作为一个简单的 Nginx autoindex 替代品。
+
+

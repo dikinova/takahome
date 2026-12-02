@@ -1,0 +1,103 @@
+
+/*
+没有配置ssh 使用docker内部的ytdlp进行下载。
+
+
+
+*/
+
+
+{
+  "version": "0.5",
+
+  "database": {
+    "jdbcUrl": "jdbc:postgresql://localhost:5432/takahome_app_dev",
+    "username": "postgres",
+    "password": "postgres"
+  },
+
+
+  "http_proxy": {
+    "host": "192.168.8.80",
+    "port": 7894
+  },
+
+//  "ssh": [
+//    {
+//      "host": "192.168.0.142",
+//      "username": "dknova",
+//      "password": "zh960743qidi",
+//      //      "proxy": "socks5://192.168.0.80:7890",
+//      //这应该有缺省值的吧？此处应该可以省略配置 todo
+//      "exportPath": "export PATH=/home/$USER/.local/bin:/home/$USER/.deno/bin:$PATH"
+//    }
+//  ],
+
+
+
+
+  "resolution": 480,
+  "videoSizeLimit": "200M",
+
+
+
+
+
+
+  "ssh": [
+    {
+      "host": "192.168.8.51",
+      "username": "dknova",
+      "password": "zh0987qidi",
+//      "proxy": "socks5://192.168.8.24:7890",
+//      "exportPath": "export PATH=/home/$USER/.local/bin:/home/$USER/.deno/bin:$PATH"
+    }
+  ],
+
+
+  "redis": {
+    "address": "redis://192.168.0.142:6379",
+    "password": "helloworld"
+  },
+
+
+
+
+  "loopStart": 20,
+  "v每日总下载字节配额": 140018240,
+  "downMaxRate": 300000,//1M速度
+  "downMinRate": 300000,
+  "url_public_prefix": "http://192.168.8.3:8080",
+  "http_transfer_encoded": true,
+  "dev_run_parser": true,
+  "dev_http_video_encoded": true,
+  "dev_static_path": "/media/f/UDIKIB/takahome/src/main/resources/static",
+  //---------------------------------
+
+  //                        "/media/f/UDIKIB/takahome/src/main/resources/static" // src/main/resources 内部的路径
+  "测试是否支持多行文本": "sdfsf\ndsfsfdfsfdsf",
+  "vJ精读_zac_start_day": "20251022",
+  "vJ精读_zac_start_book_title": "",
+  "vF泛读_zac_start_day": "20251022",
+  "vF泛读_zac_start_book_title": ""
+}
+
+/*
+
+mkdir -p /home/dknova/takahome_server/remote_data/VcP3iYeoLGA
+
+export PATH=/home/dknova/.deno/bin:$PATH
+
+/home/dknova/.local/bin/yt-dlp \
+
+
+
+UserConfigJson
+    val version: String,
+    val user: UserInfo,
+    val bookmarkRoot: String,
+    val downloadPhrases: List<DownloadPhrase>,
+
+
+*/
+

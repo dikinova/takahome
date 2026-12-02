@@ -1,0 +1,16 @@
+package com.dkn.z_taka_etc1.p37download.learnjava;
+
+import com.github.json5.Json5Reader;
+import java.io.StringReader;
+import java.util.Map;
+
+public class Json5ReaderExample {
+    public static void com.takahome.installer.main(String[] args) throws Exception {
+        String json5 = "{a:1, b:'text', c:[1,2,3],}";
+
+        Json5Reader reader = new Json5Reader(new StringReader(json5));
+        Map<String, Object> result = (Map<String, Object>) reader.readValue();
+
+        System.out.println(result);
+    }
+}

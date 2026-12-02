@@ -1,0 +1,21 @@
+
+
+[a-zA-Z0-9._-]+
+
+
+app.name=My Application
+app.version=Version
+menu.home=Home
+menu.settings=Settings
+button.save=Save
+button.cancel=Cancel
+button.report=Report
+error.not_found=Resource not found
+error.permission_denied=Permission denied
+user.welcome=Welcome, {0}
+
+
+
+這種機制非常適合多語言項目：基本文件定義完整的 Key，其他語言只需要翻譯已完成的部分，不必每個語言文件都重複定義所有 Key。
+
+

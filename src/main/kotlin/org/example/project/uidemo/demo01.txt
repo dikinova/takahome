@@ -1,0 +1,38 @@
+
+//@Serializable
+object Profile
+
+//@Serializable
+object FriendsList
+
+@Composable
+fun MyAppNavHost(
+    modifier: Modifier = Modifier,
+    navController: NavHostController = rememberNavController(),
+
+    ) {
+    NavHost(
+        modifier = modifier,
+        navController = navController,
+        startDestination = Profile
+    ) {
+        composable<Profile> {
+            ProfileScreen(
+                onNavigateToFriends = { navController.navigate(route = FriendsList) },
+                /*...*/
+            )
+        }
+        composable<FriendsList> { /**/ }
+    }
+}
+
+@Composable
+fun ProfileScreen(
+    onNavigateToFriends: () -> Unit,
+    /*...*/
+) {
+    /*...*/
+    Button(onClick = onNavigateToFriends) {
+        Text(text = "See friends list")
+    }
+}

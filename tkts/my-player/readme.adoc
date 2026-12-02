@@ -1,0 +1,79 @@
+
+
+
+npm create vite@latest my-player -- --template vanilla-ts
+cd my-player
+npm install
+npm run dev
+
+npm run dev -- --host 0.0.0.0
+
+
+<source src="http://localhost:8080/takahome/api/y/video/AALHvZym16w.mp4" type="video/mp4">
+
+
+
+这是我的html video元素
+
+  <video id="demo5" controls poster="" style="max-width: 666px;max-height: 333px;width: auto;height: auto;"
+         preload="none">
+
+    <source src="http://localhost:8080/takahome/static/demo5_c_rev" type="video/mp4">
+
+    您的浏览器不支持 HTML5 video 标签。
+
+  </video>
+
+source的src属性中的数据是自定义格式（在标准fmp4文件的格式中，单个字节进行了bit reversal）
+
+现在用Shaka player进行数据加载和数据转换。能够正常播放，暂停之后会停止数据的下载。请给出能运行的示例代码。
+
+
+将二进制文件按照bit进行二进制反转 这个是bit reversal
+
+
+python3 -c '
+import sys
+data = open("demo.webp", "rb").read()
+out = bytes(int(f"{b:08b}"[::-1], 2) for b in data)
+open("output_rev", "wb").write(out)
+'
+将上面的python脚本修改，对某个目录下的所有 m4s文件都进行bit reverssal 修改之后 直接替换原来的文件
+
+
+python3 -c '
+import os
+import tempfile
+
+directory = "./"
+
+table = bytes(
+    int(f"{b:08b}"[::-1], 2)
+    for b in range(256)
+)
+
+for name in os.listdir(directory):
+    if not name.lower().endswith(".m4s"):
+        continue
+
+    path = os.path.join(directory, name)
+
+    if not os.path.isfile(path):
+        continue
+
+    fd, tmp = tempfile.mkstemp(dir=directory)
+
+    try:
+        with os.fdopen(fd, "wb") as dst, open(path, "rb") as src:
+            while chunk := src.read(1024 * 1024):
+                dst.write(chunk.translate(table))
+
+        os.replace(tmp, path)
+        print(f"reversed: {path}")
+
+    except Exception:
+        os.unlink(tmp)
+        raise
+'
+
+

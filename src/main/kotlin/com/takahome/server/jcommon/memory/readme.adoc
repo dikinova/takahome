@@ -1,0 +1,5 @@
+
+
+runtime.getInputArguments()
+只能看到启动命令行明确传入的参数。
+

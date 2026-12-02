@@ -1,0 +1,18 @@
+org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+kotlin.code.style=official
+kotlin.version=2.3.10
+compose.version=1.8.2
+
+## ~/.gradle/gradle.properties
+systemProp.socksProxyHost=192.168.8.80
+systemProp.socksProxyPort=7893
+
+systemProp.http.nonProxyHosts=192.168.*
+systemProp.http.proxyHost=192.168.8.80
+systemProp.http.proxyPort=7893
+
+systemProp.https.nonProxyHosts=192.168.*
+systemProp.https.proxyHost=192.168.8.80
+systemProp.https.proxyPort=7893
+
+

@@ -1,0 +1,24 @@
+package com.dkn.z_taka_etc1.p43app.config// 需要添加依赖
+// implementation("com.typesafe:config:1.4.2")  // 支持 JSON5 的 HOCON
+// 或使用专门库
+// implementation("com.github.everit-org.json5:json5:1.0.0")
+
+import com.github.everit.json5.Json5
+
+fun com.takahome.installer.main() {
+    val json5String = """
+        {
+            // 用户配置
+            name: '张三',
+            age: 30,
+            enabled: true,
+        }
+    """.trimIndent()
+    
+    // 解析 JSON5
+    val parser = Json5.parser()
+    val jsonValue = parser.parse(json5String)
+    
+    // 使用
+    println(jsonValue.asJsonObject().get("name"))  // "张三"
+}
