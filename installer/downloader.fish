@@ -142,9 +142,9 @@ end
 
 function pull_images
 
-    sudo -E podman pull  docker.io/library/postgres:17 &&\
-    sudo -E podman pull  docker.io/library/redis:8.2 &&\
-    sudo -E podman pull  docker.io/library/solr:9.11
+    sudo -E podman pull docker.io/library/postgres:17 &&\
+    sudo -E podman pull docker.io/library/redis:8.2 &&\
+    sudo -E podman pull docker.io/library/solr:9.11
 
     ## podman pull docker.io/library/postgres:17
 
