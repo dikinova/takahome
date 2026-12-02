@@ -138,7 +138,6 @@ function user_fetch_takahome
     # 开始正式下载和编译
 
     #此处是故意使用相对路径 让路径字符串问题更简单好处理
-    mkdir -p ~/.install_takahome &&\
     cd ~/.install_takahome &&\
     rm -rf ./takahome &&\
     mkdir ./takahome &&\
@@ -150,7 +149,9 @@ function user_fetch_takahome
     log "step61153 gradle.zip download begin" &&\
     #begin download gradle.zip 该文件不会删除方便续传
     export gradleUrl="https://services.gradle.org/distributions/gradle-9.1.0-bin.zip" &&\
-    curl -fL --connect-timeout 22 --max-time 0 --retry 33 --retry-delay 5 -C - -O \
+    curl -fL --connect-timeout 22 --max-time 0 \
+        --retry 33 --retry-delay 5 \
+        -C - -o "gradle-9.1.0-bin.zip" \
         "$gradleUrl" &&\
     cp ./gradle*zip ./takahome/gradle/wrapper/ &&\
     log "step89382 gradle.zip download end"
@@ -230,7 +231,6 @@ function __main__
     or exit 1
 
     check_proxy
-
     clean_files
     pull_images
     user_fetch_takahome
