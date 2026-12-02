@@ -7,7 +7,7 @@ function __doc
 
 end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
-export DLVersion=v0.1.9
+export DLVersion=v0.1.10
 
 #----------------------------------------------------------
 
@@ -189,7 +189,7 @@ function user_fetch_takahome
         --max-time 0 \
         --retry 55 \
         --retry-delay 3 \
-        -C -O \
+        -C - -O \
         "$gradleUrl" &&\
     cp ./gradle*zip ./takahome/gradle/wrapper/ &&\
     log "step89382 gradle download ok"
