@@ -111,8 +111,8 @@ function user_fetch_takahome
     # 开始正式下载和编译
 
     #此处是故意使用相对路径 让路径字符串问题更简单好处理
-    mkdir -p ~/.install_takahome
-    and cd ~/.install_takahome
+    mkdir -p ~/.install_takahome &&\
+     cd ~/.install_takahome &&\
     rm -rf ./takahome &&\
     mkdir ./takahome &&\
     log "step69015 git clone start" &&\
