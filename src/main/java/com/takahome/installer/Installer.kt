@@ -26,9 +26,9 @@ fun main(args: Array<String>) {
         build的时候 在代码中写入版本信息。或者build日期。或者写epoch时间是最准确的。
         然后跟 baseUrl/versions.txt文档内容对比，就可以发现是否有新的版本发布。
 
-
-
      */
+
+
     mainPicocli(args)
 
 

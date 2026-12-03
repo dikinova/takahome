@@ -96,8 +96,6 @@ echo "=== .dockerignore .dockerignore file ctt ==="
 cat .dockerignore 2>/dev/null || echo ".dockerignore not exist"
 
 
-
-
 #本地文件拷贝
 # cp ./config.json /takahome/bin
 

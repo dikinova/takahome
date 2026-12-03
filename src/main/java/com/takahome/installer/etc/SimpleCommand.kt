@@ -2,14 +2,20 @@ package com.takahome.installer.etc
 
 import picocli.CommandLine
 
+/*
+
+等待用户输入
+
+进行变量替换
+
+然后本地运行。
+
+
+
+
+ */
 @CommandLine.Command(
     name = "simple",
-//    subcommands = [
-//        DockerBuildCommand::class,
-//        DockerPsCommand::class,
-//        DockerStartCommand::class,
-//        DockerStopCommand::class
-//    ],
     description = ["simple management"]
 )
 class SimpleCommand : Runnable {
