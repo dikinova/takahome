@@ -5,6 +5,18 @@ import java.time.ZoneOffset
 import java.util.Locale
 import java.time.format.TextStyle
 
+
+
+/*
+
+获取当前系统时区
+    val zoneId = ZoneId.systemDefault()
+    println(zoneId.id)
+
+
+
+
+ */
 object TimeZoneUtils {
 
     /**
@@ -77,4 +89,7 @@ object TimeZoneUtils {
     fun toLinuxTZ(id: String): String {
         return normalize(id)
     }
+
+
+
 }

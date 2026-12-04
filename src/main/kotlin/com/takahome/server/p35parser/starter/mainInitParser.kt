@@ -16,7 +16,9 @@ import com.takahome.server.p35parser.jobs.mainParserJobs
 import com.takahome.server.p35parser.meili.MeiliSearchServiceIfc
 import com.takahome.server.p35parser.search.f_meili_clear_tasks_database
 import com.takahome.server.p35parser.solr.*
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
+@ExperimentalAtomicApi
 fun mainInitParser() {
 
     run L_InitSolrRepo@{
@@ -57,7 +59,7 @@ fun mainInitParser() {
             ATAssert(solrRepo.fetchVideoCount() == 0L)
         }
 
-        appCtx.state.solr_videos_cnt.set(solrRepo.fetchVideoCount())
+        appCtx.state.solr_videos_cnt.store(solrRepo.fetchVideoCount())
 
         appSetRunLevel(65)
 

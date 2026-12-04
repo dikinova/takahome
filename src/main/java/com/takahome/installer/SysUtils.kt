@@ -1,6 +1,5 @@
 package com.takahome.installer
 
-import com.takahome.installer.EtcUtils.NN
 import java.io.File
 import java.net.BindException
 import java.net.ServerSocket
@@ -11,7 +10,19 @@ import kotlin.use
 
 object SysUtils {
 
-    val userHomeDir: File by lazy { File(System.getProperty("user.home")) }
+    val userHomeDir: File by lazy {
+        /*
+
+        System.getProperty("user.home")
+        System.getenv("HOME")
+        发部分情况是一致的。
+        但两者来源不同 如果要修改 都是可以通过程序来修改的
+
+         */
+
+        File(System.getProperty("user.home"))
+    }
+    val envHome: String get() = userHomeDir.absolutePath//  System.getenv("HOME").NN()
 
 
     tailrec fun findSequencelPorts(startPort: Int, n: Int): List<Int> {
@@ -60,8 +71,6 @@ object SysUtils {
 
 
     }
-
-    val envHome: String get() = System.getenv("HOME").NN()
 
 
     fun runFish(script: String): EtcUtils.ScriptResult {

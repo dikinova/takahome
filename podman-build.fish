@@ -50,15 +50,17 @@ end
 #     or exit 49
 # end
 
-for i in (seq 1 10)
-    sleep 5s
-    log "build sbuild-cache attempt: $i"
-    source ./tetc/print_env.fish
+if true
+    for i in (seq 1 10)
+        sleep 5s
+        log "build sbuild-cache attempt: $i"
+        source ./tetc/print_env.fish
 
-    bash ./sbuild-cache.sh
-    and break
+        bash ./sbuild-cache.sh
+        and break
+    end
+    or exit 61
 end
-or exit 61
 
 if false
     ./gradlew --stop
@@ -123,7 +125,7 @@ sudo -E podman build \
 
 if test $status -ne 0
     echo "err58386 docker build failure"
-    exit 113
+    exit 26
 end
 
 log "step40104 app image build end"
@@ -131,7 +133,7 @@ sleep 3s
 
 
 sudo -E podman run --rm takahome:latest hello
-or exit 106
+or exit 34
 
 # sudo -E podman run --rm \
 #     --entrypoint fish \

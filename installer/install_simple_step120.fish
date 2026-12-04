@@ -18,10 +18,9 @@ end
 #-------------------------------------------------------
 
 function user_start_database
-
 #     pushd . > /dev/null
 
-    require_env tki_home_dir tki_home_dir tki_home_dir
+    require_env tki_home_dir tki_home_dir
     log "step63945 cd tki_home_dir=$tki_home_dir"
 
     set -l tkuser 1000
@@ -56,10 +55,8 @@ function user_start_database
         fish -c 'cd ./base && bash ./restart.sh && fish ./init.fish' &&\
         #等待db等容器运行一段时间 服务完全初始化和启动
         sleep 20s &&\
-        fish -c 'bash ./restart.sh' &&\
-        sleep 10s
+        fish -c 'bash ./restart.sh'
         or exit 124
-
 
     end
 
@@ -67,11 +64,26 @@ function user_start_database
 
 end
 
+function check_hello
+    require_env tki_port tki_port
+
+    sleep 20s
+    curl -fsSL "http://localhost:$tki_port/takahome/hello"
+    or exit 74
+
+    log "step47838 curl check hello ok"
+
+
+end
+
+
 function __main__
 
     echo "tki_port=$tki_port"
 
     user_start_database
+
+    check_hello
 
     echo "step67109 fish script end all ok."
 

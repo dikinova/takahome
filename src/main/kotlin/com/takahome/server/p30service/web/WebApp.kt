@@ -136,7 +136,7 @@ object WebApp {
             val path = ctx.path()
             val report = path.endsWith("/report")
             if (!report) {
-                appCtx.state.web_hit_before.addAndGet(1)
+                appCtx.state.web_hit_before.addAndFetch(1)
             }
             if (false) {
                 println("REQUEST ${ctx.method()} ${ctx.path()}")
@@ -147,7 +147,7 @@ object WebApp {
             val path = ctx.path()
             val report = path.endsWith("/report")
             if (!report) {
-                appCtx.state.web_hit_after.addAndGet(1)
+                appCtx.state.web_hit_after.addAndFetch(1)
             }
             if (false) {
                 println("RESPONSE ${ctx.status()} ${ctx.path()}")
@@ -162,7 +162,7 @@ object WebApp {
 
              */
             val path = ctx.path()
-            appCtx.state.web_hit_except.addAndGet(1)
+            appCtx.state.web_hit_except.addAndFetch(1)
             AT2.recordCnt(
                 TakaServerLogEvent.v1075_WebErr,
                 t = true,

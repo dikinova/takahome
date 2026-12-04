@@ -3,7 +3,7 @@ package com.takahome.installer
 //import com.dkn.jvm.dcommon.AT3
 import com.takahome.installer.EtcUtils.never
 import com.takahome.installer.EtcUtils.tmpScriptFile
-import com.takahome.installer.InstallerTools.InstallConfig
+//import com.takahome.installer.InstallerTools.InstallUserInput
 import com.takahome.installer.InstallerTools.findUserOptionDir
 import com.takahome.installer.SysUtils.userHomeDir
 import com.takahome.installer.etc.TimeZoneUtils
@@ -11,6 +11,7 @@ import com.takahome.installer.install_scripts.step100_script_build_image
 import com.takahome.installer.install_scripts.step120_script_start_container
 import java.io.File
 import java.net.URI
+
 
 interface InstallAppIfc : UserInputHandleIfc {
 
@@ -29,9 +30,15 @@ interface InstallAppIfc : UserInputHandleIfc {
     val fname_step120 get() = "install_simple_step120.fish"
 
 
-    val fishFileStep100: File get() = File(userHomeDir, "tmp/$fname_step100")
+    val installDir: File
+        get() {
+            val r = userHomeDir.resolve(".install_takahome/takahome")
+            check(r.exists() && r.isDirectory) { "err95367" }
+            return r
+        }
+    val fishFileStep100: File get() = File(installDir, "installer/$fname_step100")
 
-    val fishFileStep120: File get() = File(userHomeDir, "tmp/$fname_step120")
+    val fishFileStep120: File get() = File(installDir, "installer/$fname_step120")
 
 //    fun stepScriptFile(step: StepType): File?
 
@@ -50,7 +57,7 @@ interface InstallAppIfc : UserInputHandleIfc {
         }
     }
 
-    val subCmd: String
+    val subCmd: SubCmdType
 
 
 //    val demoMode: Boolean get() = false//demoData != null
@@ -62,7 +69,10 @@ interface InstallAppIfc : UserInputHandleIfc {
 
 //    val dummyData: Map<String, String>? get() = null
 
-    fun inputProperties(config: InstallConfig, password: String) {
+
+    var userInput: InstallUserInputIfc? //get() = never("err17455")
+
+    fun inputProperties(config: InstallUserInputIfc, password: String) {
 
         /*
             com.takahome.installer.TkiName.tki_home_dir to envWrapper.tki_home_dir.absolutePath,
@@ -70,6 +80,7 @@ interface InstallAppIfc : UserInputHandleIfc {
             com.takahome.installer.TkiName.tki_port to envWrapper.tki_port.toString(),
 
          */
+        userInput = config
 
         System.setProperty(
             TkiName.tki_home_dir.name,
@@ -85,6 +96,7 @@ interface InstallAppIfc : UserInputHandleIfc {
         System.setProperty(TkiName.tki_proxy.name, config.httpProxy)
 
         System.setProperty(TkiName.tki_password.name, password)
+
         System.setProperty(TkiName.tki_tz.name, config.zoneId)
 
 
@@ -131,7 +143,7 @@ interface InstallAppIfc : UserInputHandleIfc {
         fun fsmall(): Map<String, String> {
             val r = listOf(
 
-                TkiName.tki_subcmd to subCmd,
+                TkiName.tki_subcmd to subCmd.name,
                 TkiName.tki_git_url to git_url,
                 TkiName.tki_git_branch to git_branch,
 
@@ -184,7 +196,7 @@ interface InstallAppIfc : UserInputHandleIfc {
 
                         TkiName.tki_git_proxy to git_proxy,
 
-                        TkiName.tki_subcmd to subCmd,
+                        TkiName.tki_subcmd to subCmd.name,
 
 
                     ).associate { (k, v) -> k.name to v }
@@ -204,11 +216,9 @@ interface InstallAppIfc : UserInputHandleIfc {
         }
 
         return when {
-            subCmd == "build" -> fsmall()
+            subCmd == SubCmdType.build -> fsmall()
             else -> fbig()
         }
-
-
     }
 
     fun printEnv(step: StepType) {
@@ -250,7 +260,9 @@ interface InstallAppIfc : UserInputHandleIfc {
 
 
             val test = object : InstallAppIfc {
-                override fun readInstallConfig(): InstallConfig {
+
+
+                override fun readInstallConfig(): InstallUserInput {
 
                     val abc = File("/home/dkadmin/tmp/takahome_999")
                     abc.mkdirs()
@@ -264,10 +276,13 @@ interface InstallAppIfc : UserInputHandleIfc {
 
                     val shanghai = TimeZoneUtils.normalize("Asia/Shanghai")
 
-                    return InstallConfig(
+                    val lang = LangItemObj.langs.first()
+
+                    return InstallUserInput(
                         homeDir = fdir.toPath(),
                         port = ports[0],
                         httpProxy = "http://192.168.8.80:7894",
+                        lang = lang,
                         zoneId = shanghai,
                     )
 
@@ -300,8 +315,11 @@ interface InstallAppIfc : UserInputHandleIfc {
                     }
                 }
 
-                override val subCmd: String
-                    get() = "demo10"
+                override val subCmd: SubCmdType
+                    get() = SubCmdType.demo10
+                override var userInput: InstallUserInputIfc? = null
+//                    get() = TODO("Not yet implemented")
+//                    set(value) {}
 
 
                 val demoWorkDir: File
@@ -311,10 +329,13 @@ interface InstallAppIfc : UserInputHandleIfc {
             return test
         }
 
-        fun _prodProfile(subcmd: String): InstallAppIfc {
+        fun _prodProfile(subcmd: SubCmdType): InstallAppIfc {
             return object : InstallAppIfc {
 
-                override fun readInstallConfig(): InstallConfig {
+                override var userInput: InstallUserInputIfc? = null
+
+
+                override fun readInstallConfig(): InstallUserInputIfc {
                     return InstallerTools.readInstallConfig()
                 }
 
@@ -334,7 +355,7 @@ interface InstallAppIfc : UserInputHandleIfc {
                     }
                 }
 
-                override val subCmd: String
+                override val subCmd: SubCmdType
                     get() = subcmd
             }
         }

@@ -1,17 +1,41 @@
 package com.takahome.installer
 
 //import com.dkn.jvm.dcommon.AT3
-import com.takahome.installer.EtcUtils.never
+import com.takahome.installer.EtcUtils.NN
+import com.takahome.installer.EtcUtils.listFilesAsList
 import com.takahome.installer.EtcUtils.trimToNull
+import com.takahome.installer.SysUtils.userHomeDir
+import com.takahome.installer.etc.TimeZoneUtils
 import java.io.File
+import java.lang.System.err
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
+import java.time.ZoneId
 
 
 interface UserInputHandleIfc {
-    fun readInstallConfig(): InstallerTools.InstallConfig
+    fun readInstallConfig(): InstallUserInputIfc
 
+}
+
+enum class LangItem {
+    English,
+    Chinese,
+    Japanese,
+}
+
+data class LangItemObj(val code: String, val title: String) {
+
+    companion object {
+
+        val langs by lazy {
+            listOf(
+                LangItemObj(code = "en-US", title = "English"),
+                LangItemObj(code = "zh-CNS", title = "Chinese Simplified"),
+            )
+        }
+    }
 }
 
 object InstallerTools {
@@ -21,28 +45,29 @@ object InstallerTools {
         return null
     }
 
-    data class InstallConfig(
-        override val homeDir: Path,
-        override val port: Int,
-        override val httpProxy: String,
-        override val zoneId: String,
-    ) : UserInputIfc
+    fun File.canDoAll() = this.canRead() && this.canWrite() && this.canExecute()
 
     fun findUserOptionDir(): File {
         /*
         在home目录下找到一个目录名
         目录不存在
+        或者目录存在，但是空目录
 
          */
-        val homeDir = File(System.getenv("HOME"))
-        var n: Int = 100
+//        val homeDir = File(System.getenv("HOME"))
+        val homeDir = userHomeDir
+        var n: Int = 10
         while (true) {
-            Thread.sleep(50)
-            val now = System.currentTimeMillis()
+//            Thread.sleep(50)
+//            val now = System.currentTimeMillis()
 //            val dayn: Long = now / 1.days.inWholeMilliseconds
             val dirName = "takahome_${n}"
             val dir = File(homeDir, dirName)
-            if (!dir.exists()) {
+
+
+            val good = !dir.exists()
+                    || (dir.exists() && dir.isDirectory && dir.canDoAll() && dir.listFilesAsList().isEmpty())
+            if (good) {
                 return dir
             }
             n += 1
@@ -51,12 +76,35 @@ object InstallerTools {
 
     }
 
+    fun findHttpProxy(): String? {
+        val r = (
+                System.getenv("https_proxy")
+                    ?: System.getenv("http_proxy")
+                ).trimToNull()
 
-    fun readInstallConfig(): InstallConfig {
+        return when {
+            r != null && (r.startsWith("http://") || r.startsWith("https://")) -> {
+                r
+            }
+
+            else -> null
+        }
+    }
+
+
+    fun readInstallConfig(): InstallUserInputIfc {
+
+
+        val profile = InstallAppIfc.curr
 
         // =========================
         // 1. Input and validate directory
         // =========================
+
+        fun eprintln(s: String) {
+            err.println(s)
+            Thread.sleep(1000)
+        }
 
 
         var directory: Path? = null
@@ -65,22 +113,31 @@ object InstallerTools {
 
             val optDir = findUserOptionDir()
 
-            println()
-            println("Please enter the installation directory.")
-            println("Example: /data/takahome 系统中可用目录建议: ${optDir}")
-            println(
-                "Requirements: The directory must exist and be empty." +
-                        "该目录可以不存在，如果存在则必须是空目录。必须具备读写权限。"
-            )
-            print("Installation directory: ")
+            val ma = "Please enter the installation directory."
+            /*
+            当前用户需要对该目录有完整的操作权限。目录如果已经存在，则必须是空目录。
+             */
+            val mb =
+                "Requirements: 当前用户需要对该目录有完整的操作权限。目录如果已经存在，则必须是空目录。当前系统的可用目录建议是 ${optDir}"
 
-            val input = readLine()?.trimToNull()
-                ?: throw RuntimeException("Console input has ended.")
+            val inputKey = "Installation directory: "
+
+            println()
+            println(ma)
+            println(mb)
+
+            print(inputKey)
+
+            /*
+            能否输入中文？ 需要测试
+             */
+            val input = readlnOrNull()?.trimToNull()
+                ?: throw RuntimeException("err13077 Console input has ended.")
 
             val path = try {
                 Paths.get(input.trim())
             } catch (e: Exception) {
-                println("Invalid directory path. Please try again.")
+                eprintln("err11990 Invalid directory path. Please try again.")
                 continue
             }
 
@@ -89,30 +146,32 @@ object InstallerTools {
                     Files.createDirectories(path)
                     println("step27104 create directory $path")
 
-                }.onFailure { t ->
-                    System.err.println("err58978 create directory error. Please try again. 重新设置目录.")
+                }.getOrElse { t ->
+                    eprintln("err58978 create directory error Please try again. [${t.message}]")
                     continue
                 }
-//                println("Directory does not exist. Please try again.")
-//                continue
             }
 
+            check(Files.exists(path)) { "err89379" }
+
             if (!Files.isDirectory(path)) {
-                println("The specified path is not a directory. Please try again.")
-//                continue
+                eprintln("The specified path is not a directory. Please try again.")
+                continue
             }
 
             val isEmpty = try {
-                Files.list(path).use { stream ->
-                    !stream.findAny().isPresent
-                }
+                val dir = path.toFile()
+                dir.listFilesAsList().isEmpty()
+//                Files.list(path).use { stream ->
+//                    !stream.findAny().isPresent
+//                }
             } catch (e: Exception) {
-                println("Unable to read directory: ${e.message}")
+                eprintln("Unable to read directory: ${e.message}")
                 continue
             }
 
             if (!isEmpty) {
-                println("The directory is not empty. Please try again.")
+                eprintln("The directory is not empty. Please try again.")
                 continue
             }
 
@@ -124,7 +183,6 @@ object InstallerTools {
         // 2. Input and validate port
         // =========================
 
-        val profile = InstallAppIfc.curr
 
         var port: Int? = null
 
@@ -135,9 +193,12 @@ object InstallerTools {
                     check(it.size == profile.PortsLimitN) { "err36689" }
                 }
 
+            val pa = profile.portsSpan.first
+            val pb = profile.portsSpan.last
+
             println()
             println("Please enter the service port.")
-            println("Port range: 3000 - 65000. 系统中可用端口建议: ${ports.first()}")
+            println("Port range: $pa - $pb. 系统中可用端口建议: ${ports.first()}")
             print("Service port: ")
 
             val input = readLine()
@@ -146,12 +207,12 @@ object InstallerTools {
             val value = input.trim().toIntOrNull()
 
             if (value == null) {
-                println("Please enter a valid integer port.")
+                eprintln("Please enter a valid integer port.")
                 continue
             }
 
-            if (value !in 3000..65000) {
-                println("Port must be between 1 and 65000.")
+            if (value !in profile.portsSpan) {
+                eprintln("Port must be between $pa - $pb.")
                 continue
             }
 
@@ -161,7 +222,7 @@ object InstallerTools {
 //            val available = !isTcpPortOccupied(value)
 
             if (!available) {
-                println("Port $value is already in use or cannot be bound. Please try again.")
+                eprintln("Port $value is already in use or cannot be bound. Please try again.")
                 continue
             }
 
@@ -170,29 +231,99 @@ object InstallerTools {
         }
 
 
-        var httpproxy: String? = null
+        /*
+        语言
+         */
 
-        InputHttpProxy@ while (httpproxy == null) {
+        var language: LangItem? = null
+
+        while (language == null) {
+
+            val langStr = LangItem.values().mapIndexed { i, item -> "(${i + 1})${item.name}" }
+
+            println()
+            println("Please select the language.")
+            println("目前系统支持的语言有: ${langStr}")
+            print("language index: ")
+
+            val input = readLine()
+                ?: throw RuntimeException("Console input has ended.")
+
+            val value = input.trim().toIntOrNull()
+
+            if (value == null || value !in 1..LangItem.values().size) {
+                eprintln("Please enter a valid integer.")
+                continue
+            }
+
+            language = LangItem.values()[value - 1]
+            println("selection language  successful: $language")
+        }
+
+
+        /*
+        时区
+         */
+
+        var zoneId: String? = null
+
+        while (zoneId == null) {
+
+            val zoneDefault = ZoneId.systemDefault()
+                .NN("err42465")// LangItem.values().mapIndexed { i, item -> "(${i + 1})${item.name}" }
+
+
+            println()
+            println("Please select the timezone.")
+            println("目前系统支持常见的标准时区。 当前系统使用的时区是 ${zoneDefault.id}")
+            print("timezone: ")
+
+            val input = readLine()
+                ?: throw RuntimeException("err39616 Console input has ended.")
+
+            val value = input.trim()
+
+            val zid = runCatching {
+                TimeZoneUtils.normalize(value)
+            }.getOrElse { t ->
+                eprintln("err49029 timezone is bad. please input again. [${t.message}]")
+                continue
+            }
+
+            zoneId = zid
+            println("selection timezone  successful: $zoneId")
+        }
+
+
+        /*
+        网络代理
+         */
+        var httpProxy: String? = null
+
+        InputHttpProxy@ while (httpProxy == null) {
+
+            //todo 缺省的值 从环境变量中获取
+            val proxyDefault = findHttpProxy()?.let {
+                "当前系统设置的代理为 $it"
+            } ?: ""
 
             println()
             println("Please enter the http proxy.")
-            println("Example: http://192.168.0.66:2345 支持http 或者https协议")
             println(
-                "Requirements: 不支持socks proxy等。必须是http代理 or https代理。" +
-                        "如果不需要代理 不填写直接回车即可"
+                "Requirements: 必须是http代理 或者 https代理 格式类似 http://192.168.0.66:2345。不支持socks proxy等。" +
+                        "如果不需要代理 不填写直接回车即可. $proxyDefault"
             )
             print("http proxy: ")
 
             val input = readlnOrNull()?.trimToNull()
 
             checkUserinputHttpproxy(input)?.let {
-                System.err.println(it)
+                eprintln(it)
                 continue
             }
 
-            httpproxy = input ?: ""
-
-            println("http proxy validation successful: $httpproxy")
+            httpProxy = input ?: ""
+            println("http proxy validation successful: $httpProxy")
         }
 
 
@@ -200,11 +331,12 @@ object InstallerTools {
         // 3. Return configuration
         // =========================
 
-        return InstallConfig(
+        return InstallUserInput(
             homeDir = directory,
             port = port,
-            httpProxy = httpproxy,
-            zoneId = never(),
+            httpProxy = httpProxy,
+            lang = language,
+            zoneId = zoneId,
         )
     }
 

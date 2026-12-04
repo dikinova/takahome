@@ -82,6 +82,11 @@ fun mainInitPreparationCommon(para: InitCommonParaIfc) {
         IMyWrapper.Loge_Default_normal = appLogger.atInfo()
         IMyWrapper.Loge_Default_error = appLogger.atWarn()
 
+        CommonServiceIfc.current = CommonServiceImpl()
+        CommonServiceIfc.current_inited.set(true)
+
+        //--------------------------------
+
         appPara.check()
 
         appSetRunLevel(11)
@@ -131,8 +136,7 @@ fun mainInitPreparationCommon(para: InitCommonParaIfc) {
         appSetRunLevel(14)
 
 
-        CommonServiceIfc.current = CommonServiceImpl()
-        CommonServiceIfc.current_inited.set(true)
+
 
 
         appSetRunLevel(15)

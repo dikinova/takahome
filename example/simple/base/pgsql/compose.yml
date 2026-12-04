@@ -7,7 +7,8 @@ services:
     container_name: "${TKH_BASE_PROJ}-postgres"
     restart: unless-stopped
     env_file:
-      - database.env
+      #暂时不支持project-dir选项 这个路径只能相对compose文件
+      - ../database.env
     environment:
       POSTGRES_USER: takahome
       POSTGRES_PASSWORD: ${TKH_PASSWORD}

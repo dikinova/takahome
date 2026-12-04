@@ -1,9 +1,22 @@
 package com.takahome.server.p33download
 
-import java.util.concurrent.atomic.AtomicLong
+import kotlin.concurrent.atomics.AtomicLong
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
+
+//import java.util.concurrent.atomic.AtomicLong
+
+/*
+
+为什么使用java atomic?
+
+
+为什么使用kt atomic？
+
+
+ */
 
 //@Serializable AtomicLong在kt中不能缺省的序列化。
-class TakaAppState(
+class TakaAppState @OptIn(ExperimentalAtomicApi::class) constructor(
     val web_hit_before: AtomicLong = AtomicLong(0),
     val web_hit_after: AtomicLong = AtomicLong(0),
     val web_hit_except: AtomicLong = AtomicLong(0),

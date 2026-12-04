@@ -6,7 +6,7 @@ services:
     container_name: "${TKH_BASE_PROJ}-redis"
     restart: unless-stopped
     env_file:
-      - database.env
+      - ../database.env
     ports:
       - "${REDIS_SERVER_PORT}:6379"
     volumes:

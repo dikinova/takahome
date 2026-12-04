@@ -6,7 +6,7 @@ package com.takahome.server.p33download
 
 import com.dkn.common.acommon.EStartLevel
 import com.dkn.common.acommon.NN
-import com.dkn.common.acommon.log_warn
+import com.dkn.common.acommon.log_error
 import com.dkn.dkmp.ytb.ext_mp4
 import com.dkn.jvm.bcommon.app_is_prod
 import com.dkn.jvm.bcommon.file.deleteIgnoreError
@@ -292,9 +292,6 @@ class AppContext(
         lateinit var _current: AppContext
 
 
-
-
-
         @Volatile
         private var _app_para: AppConfigJson? = null
 
@@ -388,11 +385,11 @@ class AppContext(
 
             //注意必须是- 不能用下划线
             val enUS = "en-US"
+            // zh-CN
             val lang = System.getenv("TKH_LANG") ?: run {
-                log_warn("warn55684 should config env: TKH_LANG")
+                log_error("err55684 should config env: TKH_LANG")
                 enUS
             }
-            // zh-CN
             val locale: Locale = Locale.forLanguageTag(lang)
             val bundle = ResourceBundle.getBundle("i18n.messages", locale)
             return@lazy bundle

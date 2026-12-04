@@ -15,6 +15,7 @@ curl -X POST \
 or exit 11
 
 set solrSchema (cat ./solr/schema.json | string collect)
+or exit 18
 
 #schema
 curl -X POST \

@@ -20,67 +20,10 @@ end
 
 #----------------------------------------------------------
 
-# function hiddenSudoRefresh
-#     # 先验证 sudo 认证
-#     sudo -v
-#     or return 1
-#
-#     # 后台定期刷新
-#     while true
-#         sleep 60
-#         log "step53697 sudo delay"
-#         sudo -n -v
-#         or break
-#     end </dev/null >/dev/null 2>&1 &
-#
-#     # 保存后台进程 PID
-#     set -g sudo_refresh_pid $last_pid
-# end
-
-function hiddenSudoRefresh
-    # 先验证 sudo 认证
-    sudo -v
-    or return $status
-
-    # 避免重复启动
-    if set -q sudo_refresh_pid
-        kill $sudo_refresh_pid 2>/dev/null
-        set -e sudo_refresh_pid
-    end
-
-    # 后台定期刷新
-    begin
-        while true
-            sleep 60
-            sudo -n -v
-            or break
-        end
-    end </dev/null >/dev/null 2>&1 &
-
-    set -g sudo_refresh_pid $last_pid
-end
-
-
-
-function cleanupSudoRefresh --on-event fish_exit
-    log "step81722 cleanup"
-    if set -q sudo_refresh_pid
-        kill $sudo_refresh_pid 2>/dev/null
-        wait $sudo_refresh_pid 2>/dev/null
-        set -e sudo_refresh_pid
-    end
-end
-
-
-
 #---------------------------------------------------------
 
 function user_fetch_build_takahome_image
-
-    function __doc
-        todo 正式版本中 git clone这一行还需要修改。git proxy要修改。
-
-    end
+    #该函数已经不再使用
 
     #pushd popd是为了保证cd不会影响函数之外。其实在本脚本中没有必要。
 #     pushd . > /dev/null
@@ -119,21 +62,20 @@ function user_fetch_build_takahome_image
     sudo podman run --rm -it localhost/takahome:latest hello &&\
     rm -rf ./* &&\
     log "step12797 say hello ok"
-    or exit 102
+    or exit 63
 
 #     popd > /dev/null
 
 end
 
 function user_copy_simple_dir
-
 #     pushd . > /dev/null
 
     #复制内容到一个中间目录
     echo "tki_home_dir=$tki_home_dir"
     require_env tki_home_dir tki_user
     cd $tki_home_dir
-    or exit 104
+    or exit 77
 
     if true
         sudo podman create --name takahome_tmp localhost/takahome:latest &&\
@@ -142,7 +84,7 @@ function user_copy_simple_dir
         sudo podman rm takahome_tmp &&\
         sudo chown -R $tki_user . &&\
         ls ./
-        or exit 106
+        or exit 86
 
     end
 
@@ -154,18 +96,21 @@ function __main__
     log "step99957 script100 main start"
 
     sudo -n -v
-    or exit 131
+    or exit 98
 
     require_env tki_subcmd
 
     #这个函数在java中运行 不会正常返回。只能注释掉。
     #hiddenSudoRefresh
 
-    log step55201
+    log "step55201"
 
-    user_fetch_build_takahome_image
+    #已经在 downloader-fish中完成 不再需要。
+    if false
+        user_fetch_build_takahome_image
+    end
 
-    if test "$tki_subcmd" = "build"
+    if test "$tki_subcmd" = "build"; or test "$tki_subcmd" = "simple"
         echo "step87107 jump copy dir"
     else
         user_copy_simple_dir

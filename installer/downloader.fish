@@ -3,9 +3,11 @@ function __doc
     本脚本不会读写env文件 or json file.
     ~/.takahome/installer.env
     installer.jar会读取env文件。
+    建議： 自定義退出碼盡量使用 1～125，避免與 Shell 或系統常用退出碼衝突。
+
 end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
-export DLVersion=v0.1.18
+export DLVersion=v0.1.19
 
 #----------------------------------------------------------
 function log
@@ -80,6 +82,7 @@ function check_proxy
             set -gx https_proxy "$http_proxy"
         end
     end
+    log "step73136 https_proxy=$https_proxy"
 end
 #----------------------------------------------------------
 
@@ -91,7 +94,7 @@ function clean_files
 #     and rm -rf ./takahome
     and rm -f install.jar
 
-    or exit 147
+    or exit 95
 end
 
 function pull_images
@@ -99,7 +102,7 @@ function pull_images
     sudo -E podman pull docker.io/library/redis:8.2 &&\
     sudo -E podman pull docker.io/library/solr:9.11
     ## podman pull docker.io/library/postgres:17
-    or exit 144
+    or exit 3
 end
 
 function user_fetch_takahome
@@ -140,7 +143,7 @@ function user_fetch_takahome
         https_proxy="$gitProxy" http_proxy="$gitProxy" \
             git clone --depth 1 --single-branch --branch "$gitBranch" "$gitUrl" ./takahome &&\
         log "step61153 git clone ok" &&\
-        or exit 149
+        or exit 44
     end
 
     if true
@@ -149,7 +152,7 @@ function user_fetch_takahome
         cd ~/.install_takahome &&\
         mkdir -p ./takahome &&\
         cd ./takahome
-        or exit 173
+        or exit 53
 
         log "step69015 git clone start"
         if true
@@ -165,13 +168,13 @@ function user_fetch_takahome
             git fetch --all
             and break
         end
-        or exit 189
+        or exit 69
         # 如果当前已经在main branch 但是再次执行git checkout -B main origin/main 会发生什么
         # 也是合法的，不会因为已经在 main 而报错。
         git checkout -B "$gitBranch" "origin/$gitBranch" &&\
         log "step61153 git checkout $gitBranch ok" &&\
         git log -1 --format='%D %H'
-        or exit 149
+        or exit 75
 
         sleep 3
     end
@@ -212,8 +215,7 @@ function build_installer
     java -jar ./install.jar --version
 #     cp ./installer/installer.jar ../install.jar
 
-    or exit 133
-
+    or exit 16
     #Fish 函数默认返回最后一条命令的退出码。所以return不需要再写。
     #return $status
 end
@@ -223,7 +225,7 @@ function build_images
     fish ./podman-build.fish &&\
     log "step88163 build app images all ok"
 
-    or exit 177
+    or exit 27
 end
 
 
@@ -236,7 +238,7 @@ function __main__
 
     log "check sudo"
     and sudo -v
-    or exit 1
+    or exit 40
 
     # 启动
     hiddenSudoRefresh
@@ -246,13 +248,15 @@ function __main__
     and podman --version
     and podman compose version
     and log "step98331 all tools installed"
-    or exit 1
+    or exit 50
 
     check_proxy
     clean_files
 
     user_fetch_takahome
-    pull_images
+    if false
+        pull_images
+    end
     build_images
     build_installer
 
@@ -268,9 +272,9 @@ function __main__
 
             or exit 40
         else if set -q takaUrl
-            exit 168 #unimplemented
+            exit 74 #unimplemented
         else
-            exit 166
+            exit 76
         end
 
         #不能在此处执行 否则可能在java中无法获取console

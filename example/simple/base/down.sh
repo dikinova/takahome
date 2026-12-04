@@ -2,8 +2,15 @@ set -e
 
 cp ../database.env ./database.env
 
+set -a
+source database.env
+set +a
+
+
+
+# 因为podman-compose暂时不支持 project-directory的参数 需要将compose中的env相对路径改成相对compose文件的数值。
+#  --project-directory . \
 sudo podman compose --env-file ./database.env \
-  --project-directory . \
   -f pgsql/compose.yml \
   -f redis/compose.yml \
   -f solr/compose.yml \
@@ -13,3 +20,4 @@ sleep 3s
 
 #删除之 防止增加维护困难。
 rm -rf ./database.env
+

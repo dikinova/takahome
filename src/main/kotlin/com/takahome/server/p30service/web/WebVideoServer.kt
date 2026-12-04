@@ -14,6 +14,7 @@ import com.dkn.jvm.dcommon.listFilesAsList
 import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.takahome.server.jcommon.logging.ErrorCollector.Companion.getErrorCollector
 import com.takahome.server.p30service.CommonServiceIfc
+import com.takahome.server.p30service.YvTotalReport
 import com.takahome.server.p30service.etc.appEnvInstance
 import com.takahome.server.p30service.web.compo.general_bottom_links
 import com.takahome.server.p30service.web.etc.fdemo_main
@@ -75,6 +76,14 @@ object VideoServer : VideoServerRoutes() {
          */
         // 绑定接口与路由
 
+
+        app.getAndPost("$PRE/hello", Handler { ctx: Context ->
+            ctx.redirect("$PRE/public/hello")
+        })
+
+        app.getAndPost("$PRE/ping", Handler { ctx: Context ->
+            ctx.redirect("$PRE/public/api/ping")
+        })
 
         app.getAndPost("$PRE/public/hello", Handler { ctx: Context ->
             /*
@@ -184,8 +193,11 @@ object VideoServer : VideoServerRoutes() {
                 appLogger.error(msg)
             }.getOrNull()
 
+            val report: YvTotalReport = cserv.report()//.toJsonStringPretty_fastjson2()
+
             val resp = WebApiInfoResponse(
                 success = true,
+                ctimeStr = AT3.dt_str_simple_a,
                 message = "OK",
                 ms = AtSys_now_ms,
                 runLevel = appCtx.runLevel.load(),
@@ -194,6 +206,7 @@ object VideoServer : VideoServerRoutes() {
                 errCnt = getErrorCollector().getTotal(),
                 errLast = ec.getRecentErrorsLast(n = 5).map { it.formattedMessage },
                 errStatistics = ec.getStatistics(),
+                report = report,
                 appPara = para,
                 recordInfoStr = ReportState.curr.report_ctt.trim().lines(),
             )

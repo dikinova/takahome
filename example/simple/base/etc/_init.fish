@@ -47,7 +47,7 @@ if true
     # 3. 創建 configsets 目錄
     sudo podman exec "$SolrName" \
         mkdir -p /var/solr/data/configsets
-    or exit 1
+    or exit 50
 
     # 4. 複製默認 ConfigSet
     # 這是容器內部的目錄拷貝，不是創建 Core 的動作。
@@ -55,11 +55,11 @@ if true
         cp -a \
         /opt/solr/server/solr/configsets/_default \
         /var/solr/data/configsets/
-    or exit 1
+    or exit 58
 
     #判断conf目录是否正常存在 应该有某些配置文件存在
     set result (sudo podman exec $SolrName ls -lha /var/solr/data/configsets/_default/conf | string collect)
-    or exit 1
+    or exit 62
     if not str_contains "$result" '*stopwords.txt*'
         echo "$result" | head -111
         exit 92
@@ -74,13 +74,13 @@ if true
     # 6. 查看 Solr 系統信息
     echo "cmd: curl -s $solr_info"
     curl -s "$solr_info" | head -222
-    or exit 1
+    or exit 77
     echo
 
     # 7. 查看 Solr Core 信息
     echo "cmd: curl -s $solr_cores"
     curl -s "$solr_cores" | head -222
-    or exit 1
+    or exit 88
     echo
 
 end

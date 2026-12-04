@@ -6,7 +6,7 @@ services:
     container_name: "${TKH_BASE_PROJ}-solr"
     restart: unless-stopped
     env_file:
-      - database.env
+      - ../database.env
     environment:
       SOLR_HOST_BIND: "0.0.0.0"
     ports:

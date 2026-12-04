@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalAtomicApi::class)
+
 package com.takahome.server.p35parser.jobs
 
 import com.dkn.common.acommon.AtSys_now_ms
@@ -26,6 +28,7 @@ import com.takahome.server.p35parser.solr.SolrRepoIfc
 import com.takahome.server.p35parser.solr.insertSolrDocs
 import java.io.File
 import java.util.concurrent.TimeUnit
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
@@ -128,12 +131,12 @@ fun updateDocDB() {
             catchAllRunnable {
                 if (false) {
                     val serv = MeiliSearchServiceIfc.curr
-                    appCtx.state.meili_video_cnt.set(serv.video_index.stats.numberOfDocuments)
-                    appCtx.state.meili_plist_cnt.set(serv.plist_index.stats.numberOfDocuments)
+                    appCtx.state.meili_video_cnt.store(serv.video_index.stats.numberOfDocuments)
+                    appCtx.state.meili_plist_cnt.store(serv.plist_index.stats.numberOfDocuments)
                 }
 
                 val solrRepo = SolrRepoIfc.curr
-                appCtx.state.solr_videos_cnt.set(solrRepo.fetchVideoCount())
+                appCtx.state.solr_videos_cnt.store(solrRepo.fetchVideoCount())
             },
             5.seconds.inSeconds, period.inSeconds, TimeUnit.SECONDS
         )

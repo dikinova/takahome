@@ -86,8 +86,9 @@ interface CommonServiceIfc {
 }
 
 
-class CommonServiceImpl : CommonServiceIfc, IRunJob {
-    override fun <T> run_job(cb: () -> T): Future<Result<T>> {
+class CommonServiceImpl : CommonServiceIfc {
+
+    private fun <T> run_job(cb: () -> T): Future<Result<T>> {
         AT3.unsupported("err65560")
         // submit 会提交一个任务并返回 Future 对象
         return app_single_thread_scheduler.submit(Callable {

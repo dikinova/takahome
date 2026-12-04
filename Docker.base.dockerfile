@@ -115,6 +115,13 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 
+#RUN apt-get update && \
+#    apt-get install -y \
+#      pipx && \
+#    rm -rf /var/lib/apt/lists/*
+
+
+
 
 # 这是安装 amd intel集成显卡的驱动。不包括nvidia显卡 的驱动。暂时用不上。考虑到驱动可能存在bug 暂时关闭。
 #RUN apt-get update && \

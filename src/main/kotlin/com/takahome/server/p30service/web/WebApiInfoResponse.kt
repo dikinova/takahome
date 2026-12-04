@@ -1,9 +1,11 @@
 package com.takahome.server.p30service.web
 
+import com.takahome.server.p30service.YvTotalReport
 import com.takahome.server.p33download.config.AppConfigJson
 
 data class WebApiInfoResponse(
     val ms: Long,
+    val ctimeStr:String,
     val success: Boolean,
     val recordLogError: Long,
     val errCnt: Long,
@@ -11,6 +13,7 @@ data class WebApiInfoResponse(
     val errLast: List<String>,
     val message: String,
     val runLevel: Int,
+    val report: YvTotalReport,
     val env: Any? = null,
     val recordInfoStr: List<String>,
     val appPara: AppConfigJson? = null,

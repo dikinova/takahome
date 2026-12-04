@@ -1,5 +1,9 @@
 package com.takahome.installer.etc
 
+import com.takahome.installer.InstallAppIfc
+import com.takahome.installer.SubCmdType
+import com.takahome.installer.downloadInstallScripts
+import com.takahome.installer.mainRun
 import picocli.CommandLine
 
 /*
@@ -21,6 +25,13 @@ import picocli.CommandLine
 class SimpleCommand : Runnable {
 
     override fun run() {
-        CommandLine.usage(this, System.out)
+//        CommandLine.usage(this, System.out)
+
+
+//        downloadInstallScripts()
+
+        InstallAppIfc.curr = InstallAppIfc._prodProfile(subcmd= SubCmdType.simple)
+
+        mainRun()
     }
 }

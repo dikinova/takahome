@@ -9,7 +9,7 @@ import kotlin.system.exitProcess
     subcommands = [
         SimpleCommand::class,
         Demo10Command::class,
-        BuildCommand::class,
+//        BuildCommand::class,
         TestCommand::class
     ],
     mixinStandardHelpOptions = true,
@@ -29,6 +29,7 @@ class InstallerCommand : Callable<Int> {
 
 
 fun mainPicocli(args: Array<String>) {
+
 
     val exitCode = CommandLine(InstallerCommand()).execute(*args)
     exitProcess(exitCode)
