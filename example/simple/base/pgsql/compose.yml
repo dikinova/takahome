@@ -1,5 +1,6 @@
 name: "${TKH_BASE_PROJ}"
 
+#因为暂时不支持project-dir选项 故此处的路径都相对本yml文件
 services:
   postgres:
     image: postgres:17
@@ -18,7 +19,8 @@ services:
       - "${PGSQL_SERVER_PORT}:5432"
     volumes:
       - pgsql-data:/var/lib/postgresql/data
-      - ./pgsql/initdb:/docker-entrypoint-initdb.d
+      #因为暂时不支持project-dir选项 故此处的路径都相对本yml文件
+      - ./initdb:/docker-entrypoint-initdb.d
     networks:
       - shared
 

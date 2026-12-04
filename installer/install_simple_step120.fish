@@ -42,6 +42,8 @@ function user_start_database
             or exit 123
         end
 
+        #todo 检测容器是否已经运行 如果已经运行 在通过用户交互 等待确认删除之后进行删除。否则只能停止安装。
+
         if true
 
         end
