@@ -72,7 +72,7 @@ function user_copy_simple_dir
 #     pushd . > /dev/null
 
     #复制内容到一个中间目录
-    echo "tki_home_dir=$tki_home_dir"
+    log "tki_home_dir=$tki_home_dir"
     require_env tki_home_dir tki_user
     cd $tki_home_dir
     or exit 77
@@ -83,8 +83,8 @@ function user_copy_simple_dir
         sudo podman cp takahome_tmp:/app/example/simple/. . &&\
         sudo podman rm takahome_tmp &&\
         sudo chown -R $tki_user . &&\
-        ls ./
-        or exit 86
+        ls *.env
+        or exit 87
 
     end
 

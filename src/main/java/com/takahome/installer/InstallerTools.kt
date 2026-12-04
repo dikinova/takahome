@@ -32,7 +32,7 @@ data class LangItemObj(val code: String, val title: String) {
         val langs by lazy {
             listOf(
                 LangItemObj(code = "en-US", title = "English"),
-                LangItemObj(code = "zh-CNS", title = "Chinese Simplified"),
+                LangItemObj(code = "zh-CN", title = "Chinese Simplified"),
             )
         }
     }
@@ -240,8 +240,9 @@ object InstallerTools {
         while (language == null) {
 
             val langStr = LangItemObj.langs.mapIndexed { i, item ->
-                "(${i + 1})${item.code} ${item.title}"
-            }
+                "(${i + 1}) ${item.code} ${item.title}"
+            }.joinToString(", ")
+
 //                .values().mapIndexed { i, item -> "(${i + 1})${item.name}" }
 
             println()

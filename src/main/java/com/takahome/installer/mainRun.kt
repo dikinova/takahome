@@ -1,6 +1,5 @@
 package com.takahome.installer
 
-import com.takahome.installer.EtcUtils.NN
 import com.takahome.installer.EtcUtils.listFilesAsList
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
@@ -22,14 +21,15 @@ fun f_step100(envMap: Map<String, String>) {
 
     Thread.sleep(3.seconds.inWholeMilliseconds)
 
-    profile.stepScriptFile(step)?.let { file ->
-        val result = SysUtils.runFishFileSimple(file, env = envMap)
-        when {
-            result == 0 -> println("step31799 $stepName run script all ok")
+    profile.stepScriptFile(step)
+        ?.let { file ->
+            val result = SysUtils.runFishFileSimple(file, env = envMap)
+            when {
+                result == 0 -> println("step31799 $stepName run script all ok")
 
-            else -> error("step58048 ${stepName} run script exit error. code:${result}")
+                else -> error("step58048 ${stepName} run script exit error. code:${result}")
+            }
         }
-    }
 
 
 }
