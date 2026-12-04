@@ -82,8 +82,9 @@ function user_copy_simple_dir
         #cp命令是允许目标目录有数据的。此时仅仅会覆盖同名文件或者合并同名目录。
         sudo podman cp takahome_tmp:/app/example/simple/. . &&\
         sudo podman rm takahome_tmp &&\
-        sudo chown -R $tki_user . &&\
-        ls *.env
+        sudo chown -R $tki_user:$tki_user . &&\
+        ls *.env &&\
+        log "step50226 copy image simple dir. "
         or exit 87
 
     end
@@ -110,10 +111,12 @@ function __main__
         user_fetch_build_takahome_image
     end
 
+    user_copy_simple_dir
+
     if test "$tki_subcmd" = "build"; or test "$tki_subcmd" = "simple"
-        echo "step87107 jump copy dir"
+#         echo "step87107 jump copy dir"
     else
-        user_copy_simple_dir
+#         user_copy_simple_dir
     end
 
     log "step21830 fish step100 script end all ok."
