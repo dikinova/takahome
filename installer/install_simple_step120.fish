@@ -49,11 +49,12 @@ function user_start_database
         #这是bind mount中会使用到的目录结构。该结构目录如果不存在会被podman以root创建，就会导致权限问题
         #解决办法是提前手动创建 避免podman自动创建。
         mkdir -p ./container/work ./container/user ./container/share &&\
-        sudo chown $tkuser:$tkuser ./ &&\
+        sudo chown -R $tkuser:$tkuser ./ &&\
         sudo chmod -R o+rX ./ &&\
         #下面开始启动容器
-        fish -c 'cd ./base && bash ./restart.sh && fish ./init.fish' &&\
+        fish -c 'cd ./base && bash ./restart.sh && bash ./init.sh' &&\
         #等待db等容器运行一段时间 服务完全初始化和启动
+        log "step64061 base containers started end" &&\
         sleep 20s &&\
         fish -c 'bash ./restart.sh'
         or exit 124
