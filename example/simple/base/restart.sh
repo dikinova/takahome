@@ -12,8 +12,6 @@ set -a
 source database.env
 set +a
 
-bash ./down.sh
-
 #podman无法支持将env-file指向父目录之中的文件。只能手动拷贝到当前目录然后执行。
 #  --project-directory . \
 sudo podman compose \
