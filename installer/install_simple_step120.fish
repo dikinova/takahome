@@ -52,9 +52,10 @@ function user_start_database
         sudo chown -R $tkuser:$tkuser ./ &&\
         sudo chmod -R o+rX ./ &&\
         #下面开始启动容器
+        log "step64061 base containers start begin" &&\
         fish -c 'cd ./base && bash ./restart.sh && bash ./init.sh' &&\
         #等待db等容器运行一段时间 服务完全初始化和启动
-        log "step64061 base containers started end" &&\
+        log "step64061 base containers start end" &&\
         sleep 20s &&\
         fish -c 'bash ./restart.sh'
         or exit 124
