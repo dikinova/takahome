@@ -19,11 +19,11 @@ interface UserInputHandleIfc {
 
 }
 
-enum class LangItem {
-    English,
-    Chinese,
-    Japanese,
-}
+//enum class LangItem {
+//    English,
+//    Chinese,
+//    Japanese,
+//}
 
 data class LangItemObj(val code: String, val title: String) {
 
@@ -235,11 +235,14 @@ object InstallerTools {
         语言
          */
 
-        var language: LangItem? = null
+        var language: LangItemObj? = null
 
         while (language == null) {
 
-            val langStr = LangItem.values().mapIndexed { i, item -> "(${i + 1})${item.name}" }
+            val langStr = LangItemObj.langs.mapIndexed { i, item ->
+                "(${i + 1})${item.code} ${item.title}"
+            }
+//                .values().mapIndexed { i, item -> "(${i + 1})${item.name}" }
 
             println()
             println("Please select the language.")
@@ -251,12 +254,12 @@ object InstallerTools {
 
             val value = input.trim().toIntOrNull()
 
-            if (value == null || value !in 1..LangItem.values().size) {
+            if (value == null || value !in 1..LangItemObj.langs.size) {
                 eprintln("Please enter a valid integer.")
                 continue
             }
 
-            language = LangItem.values()[value - 1]
+            language = LangItemObj.langs[value - 1]
             println("selection language  successful: $language")
         }
 
