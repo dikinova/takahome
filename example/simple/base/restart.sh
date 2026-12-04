@@ -2,6 +2,10 @@
 
 set -euo pipefail
 
+
+#这个down-sh会删除env文件。所以只能放在第一行执行。
+bash ./down.sh
+
 cp ../database.env ./database.env
 
 set -a
