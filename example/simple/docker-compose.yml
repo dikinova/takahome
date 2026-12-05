@@ -63,7 +63,7 @@ services:
 
   # 统一的反向代理入口
   nginx-lan:
-    image: nginx/nginx-unprivileged:alpine3.24
+    image: docker.io/nginx/nginx-unprivileged:alpine3.24
     container_name: "${TKH_PROJ}-nginx-lan"
     user: "${TKH_USER}:${TKH_USER}"
     restart: "${RESTART}"
@@ -93,7 +93,8 @@ services:
 
   # 统一的反向代理入口 public访问的功能
   nginx-public:
-    image: nginx/nginx-unprivileged:alpine3.24
+#    image: nginx/nginx-unprivileged:alpine3.24
+    image: docker.io/nginx/nginx-unprivileged:alpine3.24
     container_name: "${TKH_PROJ}-nginx-public"
     user: "${TKH_USER}:${TKH_USER}"
     restart: "${RESTART}"

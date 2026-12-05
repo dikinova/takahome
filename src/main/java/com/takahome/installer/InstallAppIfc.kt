@@ -253,6 +253,8 @@ interface InstallAppIfc : UserInputHandleIfc {
             )
             if (!versionOk) {
                 error("err12624 podman version too low. $stdout ")
+            } else {
+                println("step44343 podman version check ok")
             }
 
         }
@@ -271,6 +273,9 @@ interface InstallAppIfc : UserInputHandleIfc {
             )
             if (!versionOk) {
                 error("err87990 podman-compose version too low. $stdout ")
+            } else {
+                println("step44343 podman-compose version check ok")
+
             }
 
         }
