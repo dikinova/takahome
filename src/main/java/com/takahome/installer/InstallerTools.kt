@@ -15,11 +15,6 @@ import kotlin.system.exitProcess
 import kotlin.time.Duration.Companion.seconds
 
 
-interface UserInputHandleIfc {
-    fun readInstallConfig(): InstallUserInputIfc
-
-}
-
 data class LangItemObj(val code: String, val title: String) {
 
     companion object {
@@ -141,7 +136,7 @@ object InstallerTools {
 
         while (directory == null) {
 
-            val optDir = findUserOptionDir()
+            val optDir: File = findUserOptionDir()
 
             val ma = "Please enter the installation directory."
             /*
@@ -163,6 +158,11 @@ object InstallerTools {
              */
             val input = readlnOrNull()?.trimToNull()
                 ?: throw RuntimeException("err13077 Console input has ended.")
+
+            if (input.equals("jj")) {
+                directory = optDir.toPath()
+                continue
+            }
 
             val path = try {
                 Paths.get(input.trim())
@@ -206,8 +206,8 @@ object InstallerTools {
             }
 
             directory = path
-            println("Directory validation successful: $directory")
         }
+        println("Directory validation successful: $directory")
 
         // =========================
         // 2. Input and validate port
@@ -234,6 +234,11 @@ object InstallerTools {
             val input = readLine()
                 ?: throw RuntimeException("Console input has ended.")
 
+            if (input.equals("jj")) {
+                port = ports.first()
+                continue
+            }
+
             val value = input.trim().toIntOrNull()
 
             if (value == null) {
@@ -257,8 +262,8 @@ object InstallerTools {
             }
 
             port = value
-            println("Port validation successful: $port")
         }
+        println("Port validation successful: $port")
 
 
         /*
@@ -303,7 +308,7 @@ object InstallerTools {
 
         while (zoneId == null) {
 
-            val zoneDefault = ZoneId.systemDefault()
+            val zoneDefault: ZoneId = ZoneId.systemDefault()
                 .NN2("err42465")// LangItem.values().mapIndexed { i, item -> "(${i + 1})${item.name}" }
 
 
@@ -315,6 +320,11 @@ object InstallerTools {
             val input = readLine()
                 ?: throw RuntimeException("err39616 Console input has ended.")
 
+            if (input.equals("jj")) {
+                zoneId = zoneDefault.id
+                continue
+            }
+
             val value = input.trim()
 
             val zid = runCatching {
@@ -325,8 +335,8 @@ object InstallerTools {
             }
 
             zoneId = zid
-            println("selection timezone  successful: $zoneId")
         }
+        println("selection timezone  successful: $zoneId")
 
 
         /*
@@ -351,14 +361,9 @@ object InstallerTools {
 
             var input = readlnOrNull()?.trimToNull()
 
-            when {
-                input == "1" -> {
-                    input = findHttpProxy() ?: ""
-                }
-
-                else -> {
-
-                }
+            if (input.equals("jj")) {
+                httpProxy = findHttpProxy() ?: ""
+                continue
             }
 
             checkUserinputHttpproxy(input)?.let {
@@ -367,8 +372,8 @@ object InstallerTools {
             }
 
             httpProxy = input ?: ""
-            println("http proxy validation successful: $httpProxy")
         }
+        println("http proxy validation successful: $httpProxy")
 
 
         // =========================

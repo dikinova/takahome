@@ -1,6 +1,5 @@
 package com.takahome.installer
 
-//import com.dkn.jvm.dcommon.AT3
 import com.takahome.installer.EtcUtils.never2
 import com.takahome.installer.EtcUtils.tmpScriptFile
 import com.takahome.installer.SysUtils.userHomeDir
