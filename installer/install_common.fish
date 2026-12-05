@@ -1,7 +1,5 @@
 
-
 set -g tkhBaseProj "dksedb"
-
 
 function log
     #使用INS前缀是方便过滤查看

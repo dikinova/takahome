@@ -336,8 +336,8 @@ object InstallerTools {
 
         InputHttpProxy@ while (httpProxy == null) {
 
-            //todo 缺省的值 从环境变量中获取
-            val proxyDefault = findHttpProxy()?.let {
+            //缺省的值 从环境变量中获取
+            val proxyDefaultStr = findHttpProxy()?.let {
                 "当前系统设置的代理为 $it"
             } ?: ""
 
@@ -345,7 +345,7 @@ object InstallerTools {
             println("Please enter the http proxy.")
             println(
                 "Requirements: 必须是http代理 或者 https代理 格式类似 http://192.168.0.66:2345。不支持socks proxy等。" +
-                        "如果不需要代理 不填写直接回车即可. $proxyDefault"
+                        "如果不需要代理 不填写直接回车即可. $proxyDefaultStr"
             )
             print("http proxy: ")
 
@@ -353,7 +353,7 @@ object InstallerTools {
 
             when {
                 input == "1" -> {
-                    input = proxyDefault
+                    input = findHttpProxy() ?: ""
                 }
 
                 else -> {
