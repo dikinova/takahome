@@ -4,13 +4,26 @@ import java.nio.file.Path
 
 /*
 
+
+密码问题 todo 是否一定需要输入密码？
+    如果是重新启动db volume 那么就会使用之前的密码 如此后续的就无法连接了。
+    因此 如果存在volume
+        提供直接删除的方法 （输入yes）
+        否则将停止 退出安装
+
+
 目录
 
 端口
 
+
+
+
 时区
 
 网络代理
+    输入1 则直接使用当前系统的https-proxy配置
+
 
  */
 interface InstallUserInputIfc {

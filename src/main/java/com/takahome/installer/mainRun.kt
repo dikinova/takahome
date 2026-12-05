@@ -184,6 +184,19 @@ fun mainRun() {
     //todo downloader.fish在末尾尝试直接运行jar 将该脚本保存到本地 然后再运行。最后运行jar。如此看是否能正常运行。
 
 
+    fun printInfo() {
+        val msg = """
+            
+takahome dir: ${envIfc.tki_home_dir}            
+password:${envIfc.tki_password}           
+
+open takahome: 
+http://localhost:${envIfc.tki_port}/takahome/public/hello
+            
+        """.trimIndent().trim()
+        println(msg)
+    }
+
     when {
         profile.subCmd == SubCmdType.build -> {
             val envMap = profile.envMap()
@@ -220,16 +233,7 @@ fun mainRun() {
             }
 
             run {
-                val msg = """
-            
-takahome dir: ${envIfc.tki_home_dir}            
-password:${envIfc.tki_password}           
-
-open takahome: 
-http://localhost:${envIfc.tki_port}/takahome/public/hello
-            
-        """.trimIndent().trim()
-                println(msg)
+                printInfo()
             }
         }
 
@@ -263,16 +267,7 @@ http://localhost:${envIfc.tki_port}/takahome/public/hello
             }
 
             run {
-                val msg = """
-            
-takahome dir: ${envIfc.tki_home_dir}            
-password:${envIfc.tki_password}           
-
-open takahome: 
-http://localhost:${envIfc.tki_port}/takahome/public/hello
-            
-        """.trimIndent().trim()
-                println(msg)
+                printInfo()
             }
         }
     }

@@ -93,8 +93,6 @@ function check_hello
 end
 
 
-
-
 function wait_takahome_ready
 
     function _doc
@@ -150,7 +148,6 @@ function __main__
     wait_takahome_ready
 
     echo "step67109 fish script end all ok."
-
 
 end
 

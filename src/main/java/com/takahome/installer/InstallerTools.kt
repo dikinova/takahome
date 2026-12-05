@@ -11,6 +11,8 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.time.ZoneId
+import kotlin.system.exitProcess
+import kotlin.time.Duration.Companion.seconds
 
 
 interface UserInputHandleIfc {
@@ -85,15 +87,55 @@ object InstallerTools {
 
 
         val profile = InstallAppIfc.curr
-
-        // =========================
-        // 1. Input and validate directory
-        // =========================
-
         fun eprintln(s: String) {
             err.println(s)
             Thread.sleep(1000)
         }
+
+
+        // =========================
+        // check volume
+        // =========================
+        if (profile.pmCheckVolume()) {
+
+            val ma = "发现已经存在podman volume"
+            val mb =
+                "发现存在podman volumes。如果要继续安装，则必须删除这些volumes然后重建。否则将退出安装程序。（如果你是专家用户，对数据库系统进行修改 请输入no。如果你是普通用户，删除volumes不会造成数据损失。）"
+
+            val inputKey = "确认是否删除 yes/no: "
+
+            println()
+            println(ma)
+            println(mb)
+
+            print(inputKey)
+
+            /*
+            能否输入中文？ 需要测试
+             */
+            val input = readlnOrNull()?.trimToNull()
+                ?: throw RuntimeException("err13077 Console input has ended.")
+
+            when {
+                input.equals("yes", ignoreCase = true) -> {
+                    profile.pmRemoveVolume()
+                    check(!profile.pmCheckVolume()) { "err35204 delete volumes failure" }
+                    println("step51334 remove volumes ok")
+                }
+
+                else -> {
+                    eprintln("step94645 用户选择no 将退出安装程序")
+                    Thread.sleep(5.seconds.inWholeMilliseconds)
+                    exitProcess(32)
+                }
+            }
+
+        }
+
+
+        // =========================
+        // 1. Input and validate directory
+        // =========================
 
 
         var directory: Path? = null

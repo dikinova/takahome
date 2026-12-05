@@ -138,7 +138,6 @@ interface InstallAppIfc : UserInputHandleIfc {
 //                TkiName.tki_git_branch to git_branch,
 //                TkiName.tki_git_proxy to git_proxy,
 
-
             ).associate { (k, v) -> k.name to v }
 
             val m = _envMap()
@@ -210,6 +209,53 @@ interface InstallAppIfc : UserInputHandleIfc {
         envMap().forEach { (k, v) ->
             println("step63609 $step env entry. $k: $v")
         }
+    }
+
+
+    fun pmCheckVolume(): Boolean {
+
+        val script = """
+
+source "${installTakaTakaDir}/installer/install_common.fish"
+
+pm_check_volume
+            
+            
+        """.trimIndent()
+        val sfile = tmpScriptFile(script = script)
+
+        SysUtils.runFishFileSimple(scriptFile = sfile)
+            .let { result ->
+                when {
+                    result == 1 -> return true//println("step31799 pmCheckVolume run script all ok")
+                    result == 0 -> return false
+                    else -> error("step58048 pmCheckVolume run script exit error. code:${result}")
+                }
+            }
+
+    }
+
+    fun pmRemoveVolume() {
+
+        val script = """
+
+source "${installTakaTakaDir}/installer/install_common.fish"
+
+pm_remove_volume
+            
+            
+        """.trimIndent()
+        val sfile = tmpScriptFile(script = script)
+
+        SysUtils.runFishFileSimple(scriptFile = sfile)
+            .let { result ->
+                when {
+//                    result == 1 -> return true//println("step31799 pmCheckVolume run script all ok")
+                    result == 0 -> {}
+                    else -> error("step58048 pmRemoveVolume run script exit error. code:${result}")
+                }
+            }
+
     }
 
     companion object {
