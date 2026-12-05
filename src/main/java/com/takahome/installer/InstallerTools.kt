@@ -100,7 +100,9 @@ object InstallerTools {
 
             val ma = "发现已经存在podman volume"
             val mb =
-                "发现存在podman volumes。如果要继续安装，则必须删除这些volumes然后重建。否则将退出安装程序。（如果你是专家用户，对数据库系统进行修改 请输入no。如果你是普通用户，删除volumes不会造成数据损失。）"
+                "发现存在podman volumes。如果要继续安装，则必须删除这些volumes然后重建。否则将退出安装程序。" +
+                        "\n" +
+                        "（如果你是专家用户，对数据库系统进行定制修改 请输入no。如果你是普通用户，删除volumes不会造成任何数据损失。）"
 
             val inputKey = "确认是否删除 yes/no: "
 
@@ -110,9 +112,6 @@ object InstallerTools {
 
             print(inputKey)
 
-            /*
-            能否输入中文？ 需要测试
-             */
             val input = readlnOrNull()?.trimToNull()
                 ?: throw RuntimeException("err13077 Console input has ended.")
 
@@ -350,7 +349,17 @@ object InstallerTools {
             )
             print("http proxy: ")
 
-            val input = readlnOrNull()?.trimToNull()
+            var input = readlnOrNull()?.trimToNull()
+
+            when {
+                input == "1" -> {
+                    input = proxyDefault
+                }
+
+                else -> {
+
+                }
+            }
 
             checkUserinputHttpproxy(input)?.let {
                 eprintln(it)

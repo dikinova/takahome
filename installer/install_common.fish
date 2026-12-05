@@ -55,6 +55,9 @@ function pm_remove_volume
 
     log "delete all base volumes"
 
+    log "rm containers "
+    sudo podman rm -f (sudo podman ps -aq --filter "name=^$tkhBaseProj")
+
     set -l volumes (sudo podman volume ls --format '{{.Name}}' | string match "$tkhBaseProj*")
 
     if test (count $volumes) -gt 0
