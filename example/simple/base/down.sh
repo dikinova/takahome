@@ -6,6 +6,9 @@ set -a
 source database.env
 set +a
 
+sudo() {
+    command sudo -E "$@"
+}
 
 
 # 因为podman-compose暂时不支持 project-directory的参数 需要将compose中的env相对路径改成相对compose文件的数值。

@@ -6,6 +6,10 @@ source common.env
 source takahome.env
 set +a
 
+sudo() {
+    command sudo -E "$@"
+}
+
 
 #  --project-directory . \
 sudo podman compose \
