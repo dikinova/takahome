@@ -372,20 +372,20 @@ pm_remove_volume
                 }
 
 
-                override fun stepScriptFile(step: StepType): File? {
-
-                    return when {
-                        step == StepType.s100_build_image ->
-                            tmpScriptFile(step100_script_build_image)
-
-                        step == StepType.s110_edit -> null
-
-                        step == StepType.s120_start_container ->
-                            tmpScriptFile(step120_script_start_container)
-
-                        else -> error("err71688")
-                    }
-                }
+//                override fun stepScriptFile(step: StepType): File? {
+//
+//                    return when {
+//                        step == StepType.s100_build_image ->
+//                            tmpScriptFile(step100_script_build_image)
+//
+//                        step == StepType.s110_edit -> null
+//
+//                        step == StepType.s120_start_container ->
+//                            tmpScriptFile(step120_script_start_container)
+//
+//                        else -> error("err71688")
+//                    }
+//                }
 
                 override val subCmd: SubCmdType
                     get() = subcmd
