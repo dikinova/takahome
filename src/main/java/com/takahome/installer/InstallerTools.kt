@@ -87,11 +87,15 @@ object InstallerTools {
             Thread.sleep(1000)
         }
 
+        val timeSpanA=2.seconds.inWholeMilliseconds
+
+        fun sleepSpanA() = Thread.sleep(timeSpanA)
+
 
         // =========================
         // check volume
         // =========================
-        if (profile.pmCheckVolume()) {
+        while (profile.pmCheckVolume()) {
 
             val ma = "发现已经存在podman volume"
             val mb =
@@ -115,15 +119,21 @@ object InstallerTools {
                     profile.pmRemoveVolume()
                     check(!profile.pmCheckVolume()) { "err35204 delete volumes failure" }
                     println("step51334 remove volumes ok")
+                    sleepSpanA()
+                }
+
+                input.equals("no", ignoreCase = true) -> {
+                    eprintln("step94645 用户选择no 将退出安装程序")
+                    sleepSpanA()
+                    exitProcess(32)
+
                 }
 
                 else -> {
-                    eprintln("step94645 用户选择no 将退出安装程序")
-                    Thread.sleep(5.seconds.inWholeMilliseconds)
-                    exitProcess(32)
+                    eprintln("step38031 请输入yes or no")
+                    continue
                 }
             }
-
         }
 
 

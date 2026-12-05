@@ -54,6 +54,7 @@ function user_start_database
         log "step64061 base containers start end" &&\
         sleep 20s &&\
         fish -c 'bash ./restart.sh'
+
         or exit 124
 
     end

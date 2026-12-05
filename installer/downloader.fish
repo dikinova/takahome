@@ -88,20 +88,33 @@ function check_proxy
     log "step73136 https_proxy=$https_proxy"
 end
 
+function check_podman_version
+
+    # 写fish脚本的函数 调用 podman --version 会打印出 podman version 4.9.3 之类 然后提取其版本内容 （三个整数）
+
+    set -l result (podman --version)
+    or eixt 94
+
+    echo $result | grep 'podman version'
+
+
+
+end
+
 #----------------------------------------------------------
+function pull_images
+    sudo -E podman pull docker.io/library/postgres:17 &&\
+    sudo -E podman pull docker.io/library/redis:8.2 &&\
+    sudo -E podman pull docker.io/library/solr:9.11
+    or exit 3
+end
+
 function clean_files
     #仅仅删除install.jar 保留gradle*zip文件 保留takahome目录
     mkdir -p ~/.install_takahome
     and cd ~/.install_takahome
     and rm -f install.jar
     or exit 95
-end
-
-function pull_images
-    sudo -E podman pull docker.io/library/postgres:17 &&\
-    sudo -E podman pull docker.io/library/redis:8.2 &&\
-    sudo -E podman pull docker.io/library/solr:9.11
-    or exit 3
 end
 
 function user_fetch_takahome
@@ -187,7 +200,7 @@ function user_fetch_takahome
         #奇怪的是 gradle网站似乎并不支持断线续传？！！！ 只能增加retry了
         #可能我看错了curl的输出 其实是支持的。
         export gradleUrl="https://services.gradle.org/distributions/$gradleFile" &&\
-        curl -fL --connect-timeout 33 --max-time 0 \
+        curl -fsSL --connect-timeout 33 --max-time 0 \
             --retry 44 --retry-delay 5 \
             -C - -o "$gradleFile" \
             "$gradleUrl" &&\
@@ -240,8 +253,8 @@ function __main__
 
     log "check tools: java,podman"
     and java --version
-    and podman --version
-    and podman compose version
+    and sudo podman --version
+    and sudo podman compose version
     and log "step98331 all tools installed"
     or exit 50
 
