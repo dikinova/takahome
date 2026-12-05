@@ -1,5 +1,8 @@
 set -euo pipefail
 
+bash ./down.sh
+
+
 set -a
 source database.env
 source common.env
@@ -8,8 +11,6 @@ set +a
 
 echo "TKH_HOME: $TKH_HOME"
 echo "TKH_LAN_PORT:$TKH_LAN_PORT"
-
-bash ./down.sh
 
 sudo mkdir -p \
   "$TKH_SAVE" \
@@ -20,8 +21,8 @@ sudo chown -R "$TKH_USER:$TKH_USER" \
   "$TKH_HOME" \
   "$TKH_SAVE"
 
+#  --project-directory . \
 sudo podman compose \
-  --project-directory . \
   --env-file database.env \
   --env-file common.env \
   --env-file takahome.env \

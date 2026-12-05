@@ -88,6 +88,18 @@ function check_proxy
     log "step73136 https_proxy=$https_proxy"
 end
 
+function check_software
+    log "check tools: java --version, sudo podman --version, sudo podman compose version"
+    and java --version
+    #这个程序可能给root安装的 所以必须使用sudo才能访问。
+    and sudo podman --version
+    and sudo podman compose version
+    and log "step98331 all tools installed"
+    and sleep 3
+    or exit 50
+
+end
+
 function check_podman_version
 
     # 写fish脚本的函数 调用 podman --version 会打印出 podman version 4.9.3 之类 然后提取其版本内容 （三个整数）
@@ -251,14 +263,7 @@ function __main__
     # 启动
     sudoHiddenRefresh
 
-    log "check tools: java --version, sudo podman --version, sudo podman compose version"
-    and java --version
-    #这个程序可能给root安装的 所以必须使用sudo才能访问。
-    and sudo podman --version
-    and sudo podman compose version
-    and log "step98331 all tools installed"
-    or exit 50
-
+    check_software
     check_proxy
     if true
         pull_images

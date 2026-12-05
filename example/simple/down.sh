@@ -1,5 +1,14 @@
+set -euo pipefail
+
+set -a
+source database.env
+source common.env
+source takahome.env
+set +a
+
+
+#  --project-directory . \
 sudo podman compose \
-  --project-directory . \
   --env-file database.env \
   --env-file common.env \
   --env-file takahome.env \
