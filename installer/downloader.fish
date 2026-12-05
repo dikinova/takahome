@@ -251,8 +251,9 @@ function __main__
     # 启动
     sudoHiddenRefresh
 
-    log "check tools: java,podman"
+    log "check tools: java --version, sudo podman --version, sudo podman compose version"
     and java --version
+    #这个程序可能给root安装的 所以必须使用sudo才能访问。
     and sudo podman --version
     and sudo podman compose version
     and log "step98331 all tools installed"
