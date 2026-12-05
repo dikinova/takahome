@@ -1,19 +1,11 @@
 #!/usr/bin/env fish
 # =============================================================
 
-function log
-    echo INS (date '+[%Y-%m-%d %H:%M:%S]') $argv
-end
+#获取当前执行的 Fish 脚本文件路径
+set -l script_dir (path dirname (status filename))
 
-function require_env
-    #用来确保环境变量存在并且不是空字符串
-    for name in $argv
-        if test -z "$$name"
-            echo "err57794: environment variable $name is not set"
-            exit 16
-        end
-    end
-end
+source "$script_dir/install_common.fish"
+or exit 6
 
 #-------------------------------------------------------
 

@@ -90,13 +90,6 @@ end
 
 
 
-
-
-
-
-
-
-
 function __doc__
 
 fish脚本中

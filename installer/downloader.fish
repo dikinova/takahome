@@ -6,8 +6,10 @@ function __doc
     建議： 自定義退出碼盡量使用 1～125，避免與 Shell 或系統常用退出碼衝突。
 
 end
-# 这个文件为了可靠性 不可太复杂。控制在300行之内。
-export DLVersion=v0.1.20
+# 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
+
+#----------------------------------------------------------
+export DLVersion=v0.1.21
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -35,7 +37,7 @@ function curl_download
     or return $status
 end
 
-function hiddenSudoRefresh
+function sudoHiddenRefresh
     # 先验证 sudo 认证
     sudo -v
     or return $status
@@ -44,7 +46,6 @@ function hiddenSudoRefresh
         kill $sudo_refresh_pid 2>/dev/null
         set -e sudo_refresh_pid
     end
-
     # 后台定期刷新
     # 直接写begin。。。end。。不会返回。必须启用子shell才能达到目的。
     #     begin
@@ -62,7 +63,7 @@ function hiddenSudoRefresh
     return 0
 end
 
-function cleanupSudoRefresh --on-event fish_exit
+function sudoCleanupRefresh --on-event fish_exit
     if false
         log "step81722 cleanup begin" #关闭是防止干扰视线
     end
@@ -88,15 +89,11 @@ function check_proxy
 end
 
 #----------------------------------------------------------
-
 function clean_files
-    #clean files
-    #仅仅删除两个目标。保留gradle*zip文件 保留takahome目录
+    #仅仅删除install.jar 保留gradle*zip文件 保留takahome目录
     mkdir -p ~/.install_takahome
     and cd ~/.install_takahome
-    #     and rm -rf ./takahome
     and rm -f install.jar
-
     or exit 95
 end
 
@@ -104,7 +101,6 @@ function pull_images
     sudo -E podman pull docker.io/library/postgres:17 &&\
     sudo -E podman pull docker.io/library/redis:8.2 &&\
     sudo -E podman pull docker.io/library/solr:9.11
-    ## podman pull docker.io/library/postgres:17
     or exit 3
 end
 
@@ -136,7 +132,7 @@ function user_fetch_takahome
     log "git proxy:$gitProxy url:$gitUrl branch:$gitBranch"
     # 开始正式下载和编译
     if false
-        #这个过程是没有问题的。只是git clone不能重复利用以前的下载。
+        #这个过程是没有问题的。只是git clone不能重复利用以前的下载。已经改成使用复杂的 git init+git fetch的方法。
         #此处是故意使用相对路径 让路径字符串问题更简单好处理
         cd ~/.install_takahome &&\
         rm -rf ./takahome &&\
@@ -145,7 +141,7 @@ function user_fetch_takahome
         # Git 提供了专门的方式：Shallow Clone（浅克隆）+ Single Branch（单分支克隆）。
         https_proxy="$gitProxy" http_proxy="$gitProxy" \
             git clone --depth 1 --single-branch --branch "$gitBranch" "$gitUrl" ./takahome &&\
-        log "step61153 git clone ok" &&\
+        log "step61153 git clone ok"
         or exit 44
     end
 
@@ -174,9 +170,9 @@ function user_fetch_takahome
         or exit 69
         # 如果当前已经在main branch 但是再次执行git checkout -B main origin/main 会发生什么
         # 也是合法的，不会因为已经在 main 而报错。
-        git checkout -B "$gitBranch" "origin/$gitBranch" &&\
-        log "step61153 git checkout $gitBranch ok" &&\
-        git log -1 --format='%D %H'
+        git checkout -B "$gitBranch" "origin/$gitBranch"
+        and log "step61153 git checkout $gitBranch ok"
+        and git log -1 --format='%D %H'
         or exit 75
 
         sleep 3
@@ -209,11 +205,11 @@ function user_fetch_takahome
 end
 
 function build_installer
-    cd ~/.install_takahome/takahome &&\
-    ./gradlew :installer:shadowJar &&\
-    cp -f ./installer/build/libs/installer-all.jar ../install.jar &&\
-    cd ~/.install_takahome &&\
-    ls -lh ./install.jar &&\
+    cd ~/.install_takahome/takahome
+    and ./gradlew :installer:shadowJar
+    and cp -f ./installer/build/libs/installer-all.jar ../install.jar
+    and cd ~/.install_takahome
+    and ls -lh ./install.jar
     java -jar ./install.jar --version
 
     or exit 16
@@ -230,9 +226,7 @@ function build_images
     or exit 27
 end
 
-
 function __main__
-
     log "=================================================="
     log "takahome downloader DLVersion $DLVersion";
     log "=================================================="
@@ -241,9 +235,8 @@ function __main__
     log "check sudo"
     and sudo -v
     or exit 40
-
     # 启动
-    hiddenSudoRefresh
+    sudoHiddenRefresh
 
     log "check tools: java,podman"
     and java --version
@@ -253,12 +246,11 @@ function __main__
     or exit 50
 
     check_proxy
-    if false
+    if true
         pull_images
     end
     clean_files
     user_fetch_takahome
-
     build_images
     build_installer
 
@@ -284,8 +276,7 @@ function __main__
 
     log "step87097 downloader all end"
     # 需要时主动停止
-    cleanupSudoRefresh
+    sudoCleanupRefresh
 end
 
 __main__
-

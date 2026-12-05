@@ -1,11 +1,7 @@
 function __doc
-
 运行
 cd ../takahome
 fish ./installer/install-run-demo.fish
-
-sudo apt install kotlin
-
 
 end
 
@@ -57,13 +53,6 @@ sudo -v && java -jar ./installer/installer.jar simple demo
 
 
 function __append
-
-
-
-
-
-
-
 
 
 end

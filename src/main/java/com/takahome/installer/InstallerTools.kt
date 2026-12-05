@@ -296,8 +296,8 @@ object InstallerTools {
             }
 
             language = LangItemObj.langs[value - 1]
-            println("selection language  successful: $language")
         }
+        println("selection language  successful: $language")
 
 
         /*
