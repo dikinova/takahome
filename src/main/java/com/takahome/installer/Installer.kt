@@ -1,6 +1,7 @@
 package com.takahome.installer
 
-import com.dkn.jvm.dcommon.AT3
+//import com.dkn.jvm.dcommon.AT3
+import com.takahome.installer.EtcUtils.never
 import com.takahome.installer.EtcUtils.tmpScriptFile
 import com.takahome.installer.SysUtils.userHomeDir
 import com.takahome.installer.etc.mainPicocli
@@ -71,7 +72,7 @@ or exit 56
 
     }
 
-    val downloadBaseUrl = AT3.never()// tp.downloadBaseUrl
+    val downloadBaseUrl = never()// tp.downloadBaseUrl
     val url100: String = "$downloadBaseUrl/${tp.fname_step100}"
     val url120: String = "$downloadBaseUrl/${tp.fname_step120}"
 
