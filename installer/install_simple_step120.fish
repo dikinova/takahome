@@ -69,24 +69,35 @@ function user_start_database
 #     popd > /dev/null
 end
 
+function print_info
+    #如果希望任意一条命令失败都退出：
+    begin
+        log "takahome dir: ${tki_home_dir}"
+        log "password: ${tki_password}"
+        log "open takahome: http://localhost:${tki_port}/takahome/public/hello"
+    end
+
+    or exit 90
+end
+
 function check_hello
     require_env tki_port tki_port
 
+    print_info
+
     sleep 20s
-    curl -fsSL "http://localhost:$tki_port/takahome/hello"
+    set -l result (curl -fsSL "http://localhost:$tki_port/takahome/hello")
     or exit 74
 
-
     log "step47838 curl check hello ok"
-
-
 end
+
+
 
 
 function wait_takahome_ready
 
     function _doc
-
         #不仅仅简单检测 还要检测api/info 返回的json的 runLevel errCnt的数值是否正常。60秒之内达到目标。
 
         写一个fish函数
@@ -100,10 +111,13 @@ function wait_takahome_ready
 
     require_env tki_port tki_port
 
+    print_info
+
     set -l elapsed 0
 
     while test $elapsed -lt 60
-        set -l result (curl -fsS "http://localhost:$tki_port/takahome/api/info?format=env" 2>/dev/null)
+        #result是一个数组。多行文本。
+        set -l result (curl -fsSL "http://localhost:$tki_port/takahome/api/info?format=env" 2>/dev/null)
 
         if test $status -eq 0
 
