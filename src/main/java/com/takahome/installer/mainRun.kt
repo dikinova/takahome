@@ -23,6 +23,7 @@ fun f_step100(envMap: Map<String, String>) {
     profile.stepScriptFile(step)
         ?.let { file ->
             //设置workingDir 如此 可以方便step100等脚本共享一些代码或者函数。
+            //但是 经过验证 这个workingDir似乎并没有起到预期的作用。因此目前在step100脚本中无法使用source
             val result = SysUtils.runFishFileSimple(
                 scriptFile = file,
                 workingDir = file.parentFile,

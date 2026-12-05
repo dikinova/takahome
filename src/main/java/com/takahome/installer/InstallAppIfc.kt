@@ -1,6 +1,6 @@
 package com.takahome.installer
 
-import com.takahome.installer.EtcUtils.never
+import com.takahome.installer.EtcUtils.never2
 import com.takahome.installer.EtcUtils.tmpScriptFile
 import com.takahome.installer.InstallerTools.findUserOptionDir
 import com.takahome.installer.SysUtils.userHomeDir
@@ -152,7 +152,7 @@ interface InstallAppIfc : UserInputHandleIfc {
 
             val r = when {
                 //dummyData可以直通
-                false -> never()//dummyData!!
+                false -> never2()//dummyData!!
                 else -> {
 
                     /*

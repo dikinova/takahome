@@ -1,6 +1,6 @@
 package com.takahome.installer
 
-import com.takahome.installer.EtcUtils.NN
+import com.takahome.installer.EtcUtils.NN2
 import com.takahome.installer.EtcUtils.listFilesAsList
 import com.takahome.installer.EtcUtils.trimToNull
 import java.io.File
@@ -164,7 +164,7 @@ interface EnvWrapperIfc {
                 override val tki_port: Int
                     get() {
                         return getProp("tki_port")
-                            .NN("err90257 must config tki_port").toInt()
+                            .NN2("err90257 must config tki_port").toInt()
                     }
                 override val tki_home_dir: File
                     get() {

@@ -6,11 +6,12 @@ import java.net.URI
 
 object EtcUtils {
 
-    fun never(s: String? = null): Nothing {
-        error("err87441 com.takahome.installer.never $s")
+    fun never2(s: String? = null): Nothing {
+        //使用never2 是避免跟外部的同名函数混淆 导致编译错误。
+        error("err87441 never $s")
     }
 
-    fun never_todo(): Nothing = never("todo81069")
+    fun never_todo(): Nothing = never2("todo81069")
 
 
     fun generatePassword(): String {
@@ -157,7 +158,7 @@ object EtcUtils {
 //    }
 
 
-    inline fun <T> T?.NN(msg: String? = null): T {
+    inline fun <T> T?.NN2(msg: String? = null): T {
         if (this == null) {
             error(msg ?: "err53871 NN ERROR")
         }

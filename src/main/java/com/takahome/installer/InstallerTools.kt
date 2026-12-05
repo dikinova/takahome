@@ -1,6 +1,6 @@
 package com.takahome.installer
 
-import com.takahome.installer.EtcUtils.NN
+import com.takahome.installer.EtcUtils.NN2
 import com.takahome.installer.EtcUtils.listFilesAsList
 import com.takahome.installer.EtcUtils.trimToNull
 import com.takahome.installer.SysUtils.userHomeDir
@@ -263,7 +263,7 @@ object InstallerTools {
         while (zoneId == null) {
 
             val zoneDefault = ZoneId.systemDefault()
-                .NN("err42465")// LangItem.values().mapIndexed { i, item -> "(${i + 1})${item.name}" }
+                .NN2("err42465")// LangItem.values().mapIndexed { i, item -> "(${i + 1})${item.name}" }
 
 
             println()
