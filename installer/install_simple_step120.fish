@@ -72,9 +72,9 @@ end
 function print_info
     #如果希望任意一条命令失败都退出：
     begin
-        log "takahome dir: ${tki_home_dir}"
-        log "password: ${tki_password}"
-        log "open takahome: http://localhost:${tki_port}/takahome/public/hello"
+        log "takahome dir: $tki_home_dir"
+        log "password: $tki_password"
+        log "open takahome: http://localhost:$tki_port/takahome/public/hello"
     end
 
     or exit 90
