@@ -173,6 +173,8 @@ fun mainRun() {
     println("takahome Installer Version:${profile.version}")
     println("args number: ${"xx"} version:${profile.version}")
 
+    profile.checkPodmanVersion()
+
     if (true) {
         SysUtils.hiddenSudoRefresh()
     }

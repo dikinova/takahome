@@ -9,7 +9,7 @@ end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 
 #----------------------------------------------------------
-export DLVersion=v0.1.23
+export DLVersion=v0.1.24
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -88,6 +88,59 @@ function check_proxy
     log "step73136 https_proxy=$https_proxy"
 end
 
+
+function version_at_least
+    # 参数：
+    # $argv[1]：字符串数组（Fish list）
+    # $argv[2]：最低 major
+    # $argv[3]：最低 minor
+    # $argv[4]：最低 patch
+
+    set -l matched $argv[1]
+    set -l req_ma $argv[2]
+    set -l req_mi $argv[3]
+    set -l req_pa $argv[4]
+
+    # 查找 abcdefg 开头的行
+#     set -l matched (string match -r '^abcdefg.*' -- $lines)
+
+    if test (count $matched) -eq 0
+        return 1
+    end
+
+    # 提取版本号
+    set -l version (string match -r '[0-9]+\.[0-9]+\.[0-9]+' -- $matched[1])
+
+    if test -z "$version"
+        return 15
+    end
+
+    set -l parts (string split '.' $version)
+
+    set -l ma $parts[1]
+    set -l mi $parts[2]
+    set -l pa $parts[3]
+
+    # 逐级比较
+    if test $ma -gt $req_ma
+        return 0
+    else if test $ma -lt $req_ma
+        return 1
+    end
+
+    if test $mi -gt $req_mi
+        return 0
+    else if test $mi -lt $req_mi
+        return 1
+    end
+
+    if test $pa -ge $req_pa
+        return 0
+    end
+
+    return 1
+end
+
 function check_software
     log "check tools: java --version, sudo podman --version, sudo podman compose version"
     and java --version
@@ -97,6 +150,31 @@ function check_software
     and log "step98331 all tools installed"
     and sleep 3
     or exit 50
+
+    if false
+        #这个函数和功能已经迁移到kt代码之中。
+        begin
+            set -g matched (sudo podman --version | string match -r '^podman version.*')
+            version_at_least matched 4 9 3
+        end
+        if test $status -ne 0
+            log "docker version too low. $matched "
+            exit 59
+        end
+
+        begin
+            set -g matched (sudo podman compose --version | string match -r '^podman-compose version.*')
+            version_at_least matched 1 6 0
+        end
+        if test $status -ne 0
+            log "docker-compose version too low. $matched "
+            exit 69
+        end
+    end
+
+    # fish实现一个函数。参数之一是（字符串）数组 获取其中的 abcdefg开头的行。从中解析 12.34.56 这样的类似版本号的整数数值 分别是 _ma _mi _pa。函数第二个参数是 ma 第三个参数是mi 分别跟三个整数比较。返回是否版本不低于参数指定的版本
+
+
 
 end
 

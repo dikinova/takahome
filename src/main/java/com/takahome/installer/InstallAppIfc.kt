@@ -5,8 +5,6 @@ import com.takahome.installer.EtcUtils.tmpScriptFile
 import com.takahome.installer.InstallerTools.findUserOptionDir
 import com.takahome.installer.SysUtils.userHomeDir
 import com.takahome.installer.etc.TimeZoneUtils
-import com.takahome.installer.install_scripts.step100_script_build_image
-import com.takahome.installer.install_scripts.step120_script_start_container
 import java.io.File
 import java.net.URI
 
@@ -209,6 +207,75 @@ interface InstallAppIfc : UserInputHandleIfc {
         envMap().forEach { (k, v) ->
             println("step63609 $step env entry. $k: $v")
         }
+    }
+
+
+    private fun versionAtLeast(
+        lines: List<String>,
+        key: String,
+        reqMa: Int,
+        reqMi: Int,
+        reqPa: Int
+    ): Boolean {
+        // 查找 abcdefg 開頭的行
+        val line = lines.firstOrNull { it.startsWith(key) }
+            ?: return false
+
+        // 提取版本號，例如 12.34.56
+        val match = Regex("""\d+\.\d+\.\d+""").find(line)
+            ?: return false
+
+        val parts = match.value.split(".").map { it.toIntOrNull() ?: return false }
+
+        val (ma, mi, pa) = parts
+
+        // 逐級比較版本
+        if (ma != reqMa) return ma > reqMa
+        if (mi != reqMi) return mi > reqMi
+
+        return pa >= reqPa
+    }
+
+    fun checkPodmanVersion() {
+
+
+        run {
+            val cmd = """
+                sudo podman --version
+            """.trimIndent()
+            val stdout = SysUtils.runFishFile(tmpScriptFile(cmd)).stdout
+            val versionOk = versionAtLeast(
+                lines = stdout.lines(),
+                key = "podman version",
+                reqMa = 4,
+                reqMi = 9,
+                reqPa = 3
+            )
+            if (!versionOk) {
+                error("err12624 podman version too low. $stdout ")
+            }
+
+        }
+
+        run {
+            val cmd = """
+                sudo podman-compose version
+            """.trimIndent()
+            val stdout = SysUtils.runFishFile(tmpScriptFile(cmd)).stdout
+            val versionOk = versionAtLeast(
+                lines = stdout.lines(),
+                key = "podman-compose version",
+                reqMa = 1,
+                reqMi = 6,
+                reqPa = 0,
+            )
+            if (!versionOk) {
+                error("err87990 podman-compose version too low. $stdout ")
+            }
+
+        }
+
+
     }
 
 

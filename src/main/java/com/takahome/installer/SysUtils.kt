@@ -73,8 +73,8 @@ object SysUtils {
     }
 
 
-    fun runFish(script: String): EtcUtils.ScriptResult {
-        val process = ProcessBuilder("fish", script).start()
+    fun runFishFile(scriptFile: File): EtcUtils.ScriptResult {
+        val process = ProcessBuilder("fish", scriptFile.absolutePath).start()
 
         // 同时读取 stdout / stderr，避免缓冲区塞满导致进程阻塞
         val stdoutFuture = CompletableFuture.supplyAsync {

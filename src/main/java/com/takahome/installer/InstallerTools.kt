@@ -30,6 +30,12 @@ data class LangItemObj(val code: String, val title: String) {
 
 object InstallerTools {
 
+
+    fun eprintln(s: String) {
+        err.println(s)
+        Thread.sleep(1000)
+    }
+
     fun checkUserinputHttpproxy(s: String?): String? {
 
         return null
@@ -82,10 +88,7 @@ object InstallerTools {
 
 
         val profile = InstallAppIfc.curr
-        fun eprintln(s: String) {
-            err.println(s)
-            Thread.sleep(1000)
-        }
+
 
         val timeSpanA=2.seconds.inWholeMilliseconds
 
