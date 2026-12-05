@@ -27,7 +27,7 @@ class BuildCommand : Runnable {
 
         downloadInstallScripts()
 
-        InstallAppIfc.curr = InstallAppIfc._prodProfile(subcmd= SubCmdType.build)
+        InstallAppIfc.curr = InstallAppIfc.prodProfile(subcmd= SubCmdType.build)
 
         mainRun()
 

@@ -9,6 +9,8 @@ end
 # 这个文件为了可靠性 不可太复杂。控制在300行之内。
 export DLVersion=v0.1.20
 
+set -g gradleFile "gradle-9.1.0-bin.zip"
+
 #----------------------------------------------------------
 function log
     #使用INS前缀是方便过滤查看
@@ -84,14 +86,15 @@ function check_proxy
     end
     log "step73136 https_proxy=$https_proxy"
 end
+
 #----------------------------------------------------------
 
 function clean_files
     #clean files
-    #仅仅删除两个目标。保留gradle*zip文件。
+    #仅仅删除两个目标。保留gradle*zip文件 保留takahome目录
     mkdir -p ~/.install_takahome
     and cd ~/.install_takahome
-#     and rm -rf ./takahome
+    #     and rm -rf ./takahome
     and rm -f install.jar
 
     or exit 95
@@ -107,12 +110,12 @@ end
 
 function user_fetch_takahome
     if set -q localUrl
-#     localUrl被定义
+        #     localUrl被定义
         set -g gitUrl "$localUrl.git"
         set -g gitProxy ""
         set -g gitBranch "dev"
     else if set -q takaUrl
-#     takaUrl被定义
+        #     takaUrl被定义
         set -q https_proxy; or set -gx https_proxy ""
         #git clone https://github.com/dikinova/takahome.git
         set -g gitUrl "https://github.com/$takaUrl.git"
@@ -182,8 +185,6 @@ function user_fetch_takahome
     if true
         #这个过程在实现上是没问题的。只是后来感觉不太需要这样的思路。暂时改变成最简单的下载方法。
         #但是！！ gradle下载zip文件的问题，不仅仅是速度的问题，而是需要设置properties否则无法连上。
-        set gradleFile "gradle-9.1.0-bin.zip"
-
         cd ~/.install_takahome &&\
         log "step61153 gradle.zip download begin" &&\
         #begin download gradle.zip 该文件不会删除 方便续传
@@ -195,6 +196,7 @@ function user_fetch_takahome
             -C - -o "$gradleFile" \
             "$gradleUrl" &&\
         cp ./gradle*zip ./takahome/gradle/wrapper/ &&\
+        #替换为相对路径 zip文件放在wrapper目录下即可
         #原来是如下的写法 是错误的 必须用双引号才能完成变量替换 分隔符改成|能避免/符号的错误
 #         sed -i 's/^distributionUrl=.*/distributionUrl=$gradleFile/' \
         sed -i "s|^distributionUrl=.*|distributionUrl=$gradleFile|" \
@@ -213,7 +215,6 @@ function build_installer
     cd ~/.install_takahome &&\
     ls -lh ./install.jar &&\
     java -jar ./install.jar --version
-#     cp ./installer/installer.jar ../install.jar
 
     or exit 16
     #Fish 函数默认返回最后一条命令的退出码。所以return不需要再写。
@@ -222,6 +223,7 @@ end
 
 function build_images
     cd ~/.install_takahome/takahome &&\
+    #这是一个外部脚本。
     fish ./podman-build.fish &&\
     log "step88163 build app images all ok"
 
@@ -251,12 +253,12 @@ function __main__
     or exit 50
 
     check_proxy
-    clean_files
-
-    user_fetch_takahome
     if false
         pull_images
     end
+    clean_files
+    user_fetch_takahome
+
     build_images
     build_installer
 
@@ -269,7 +271,6 @@ function __main__
                     curl_download "$localUrl/raw/branch/dev/installer/installer.jar" "install.jar"
             and ls -lh install.jar
             and echo "step37344 download install.jar"
-
             or exit 40
         else if set -q takaUrl
             exit 74 #unimplemented
@@ -282,10 +283,8 @@ function __main__
     end
 
     log "step87097 downloader all end"
-
     # 需要时主动停止
     cleanupSudoRefresh
-
 end
 
 __main__

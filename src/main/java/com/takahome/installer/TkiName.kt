@@ -28,9 +28,7 @@ enum class TkiName {
 
     tki_tz,
 
-    tki_git_branch,
-    tki_git_url,
-    tki_git_proxy,
+//    tki_git_branch, tki_git_url, tki_git_proxy,
 
     tki_subcmd,
 

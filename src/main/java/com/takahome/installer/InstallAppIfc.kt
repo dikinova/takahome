@@ -1,9 +1,7 @@
 package com.takahome.installer
 
-//import com.dkn.jvm.dcommon.AT3
 import com.takahome.installer.EtcUtils.never
 import com.takahome.installer.EtcUtils.tmpScriptFile
-//import com.takahome.installer.InstallerTools.InstallUserInput
 import com.takahome.installer.InstallerTools.findUserOptionDir
 import com.takahome.installer.SysUtils.userHomeDir
 import com.takahome.installer.etc.TimeZoneUtils
@@ -17,10 +15,10 @@ interface InstallAppIfc : UserInputHandleIfc {
 
     val version: String get() = "0.0.1"
 
-    val downloadBaseUrl: String
-        get() {
-            return "http://192.168.0.219:9450/dknova/takahome/raw/branch/dev/installer"
-        }
+//    val downloadBaseUrl: String
+//        get() {
+//            return "http://192.168.0.219:9450/dknova/takahome/raw/branch/dev/installer"
+//        }
 
     val PortsLimitN get() = 8
     val portsSpan: IntRange get() = 5000..65000
@@ -30,28 +28,27 @@ interface InstallAppIfc : UserInputHandleIfc {
     val fname_step120 get() = "install_simple_step120.fish"
 
 
-    val installDir: File
+    val installTakaTakaDir: File
         get() {
             val r = userHomeDir.resolve(".install_takahome/takahome")
             check(r.exists() && r.isDirectory) { "err95367" }
             return r
         }
-    val fishFileStep100: File get() = File(installDir, "installer/$fname_step100")
+    val fishFileStep100: File get() = File(installTakaTakaDir, "installer/$fname_step100")
 
-    val fishFileStep120: File get() = File(installDir, "installer/$fname_step120")
+    val fishFileStep120: File get() = File(installTakaTakaDir, "installer/$fname_step120")
 
-//    fun stepScriptFile(step: StepType): File?
 
     fun stepScriptFile(step: StepType): File? {
 
         return when {
             step == StepType.s100_build_image ->
-                tmpScriptFile(step100_script_build_image)
+                fishFileStep100
 
             step == StepType.s110_edit -> null
 
             step == StepType.s120_start_container ->
-                tmpScriptFile(step120_script_start_container)
+                fishFileStep120
 
             else -> error("err71688")
         }
@@ -59,15 +56,7 @@ interface InstallAppIfc : UserInputHandleIfc {
 
     val subCmd: SubCmdType
 
-
-//    val demoMode: Boolean get() = false//demoData != null
-
-
-//    val demoWorkDir: File? get() = null
-
     val ignoreSteps: Set<StepType> get() = emptySet()
-
-//    val dummyData: Map<String, String>? get() = null
 
 
     var userInput: InstallUserInputIfc? //get() = never("err17455")
@@ -75,9 +64,6 @@ interface InstallAppIfc : UserInputHandleIfc {
     fun inputProperties(config: InstallUserInputIfc, password: String) {
 
         /*
-            com.takahome.installer.TkiName.tki_home_dir to envWrapper.tki_home_dir.absolutePath,
-
-            com.takahome.installer.TkiName.tki_port to envWrapper.tki_port.toString(),
 
          */
         userInput = config
@@ -106,34 +92,38 @@ interface InstallAppIfc : UserInputHandleIfc {
         val envWrapper = EnvWrapperIfc.curr
 
 
-        //------About Git--------------------------------------
+        if (false) {
+            //------About Git--------------------------------------
 
-        val takaGit: String? = System.getenv("takaGit")
+            val takaGit: String? = System.getenv("takaGit")
 
-        val demoLanFile = File("/var/lib/lan_github.txt")
-        val demoLanGitUrl: String? = when {
-            demoLanFile.exists() -> {
-                demoLanFile.readText().trim()
+            val devMyLanFile = File("/var/lib/lan_github.txt")
+            val demoLanGitUrl: String? = when {
+                devMyLanFile.exists() -> {
+                    devMyLanFile.readText().trim()
+                }
+
+                else -> {
+                    println("file not found $devMyLanFile")
+                    null
+                }
+            }
+            val urlGithub = "https://github.com/docker/v1.2.34/hello.git"
+            val git_url = takaGit ?: demoLanGitUrl ?: urlGithub
+
+            val uri = URI(git_url)
+            val git_proxy = when {
+                //        println(uri.scheme)    // http
+                //        println(uri.host)      // 192.168.0.222
+                uri.host.startsWith("192.168.") -> ""
+                else -> envWrapper.tki_proxy
+            }
+            val git_branch = when {
+                uri.host.startsWith("192.168.") -> "dev"
+                else -> "main"
+
             }
 
-            else -> {
-                println("file not found $demoLanFile")
-                null
-            }
-        }
-        val urlGithub = "https://github.com/docker/v1.2.34/hello.git"
-        val git_url = takaGit ?: demoLanGitUrl ?: urlGithub
-
-        val uri = URI(git_url)
-        val git_proxy = when {
-            //        println(uri.scheme)    // http
-            //        println(uri.host)      // 192.168.0.222
-            uri.host.startsWith("192.168.") -> ""
-            else -> envWrapper.tki_proxy
-        }
-        val git_branch = when {
-            uri.host.startsWith("192.168.") -> "dev"
-            else -> "main"
 
         }
 
@@ -144,11 +134,9 @@ interface InstallAppIfc : UserInputHandleIfc {
             val r = listOf(
 
                 TkiName.tki_subcmd to subCmd.name,
-                TkiName.tki_git_url to git_url,
-                TkiName.tki_git_branch to git_branch,
-
-
-                TkiName.tki_git_proxy to git_proxy,
+//                TkiName.tki_git_url to git_url,
+//                TkiName.tki_git_branch to git_branch,
+//                TkiName.tki_git_proxy to git_proxy,
 
 
             ).associate { (k, v) -> k.name to v }
@@ -174,6 +162,8 @@ interface InstallAppIfc : UserInputHandleIfc {
                      */
 
                     listOf(
+                        TkiName.tki_subcmd to subCmd.name,
+
                         TkiName.tki_home_dir to envWrapper.tki_home_dir.absolutePath,
 
                         TkiName.tki_port to envWrapper.tki_port.toString(),
@@ -188,15 +178,11 @@ interface InstallAppIfc : UserInputHandleIfc {
 
                         TkiName.tki_user to tki_user.toString(),
 
-//                    com.takahome.installer.TkiName.tki_home_dir_tmp to envWrapper.tki_home_dir_tmp.absolutePath,
-
-                        TkiName.tki_git_branch to git_branch,
-
-                        TkiName.tki_git_url to git_url,
-
-                        TkiName.tki_git_proxy to git_proxy,
-
-                        TkiName.tki_subcmd to subCmd.name,
+//                        TkiName.tki_git_branch to git_branch,
+//
+//                        TkiName.tki_git_url to git_url,
+//
+//                        TkiName.tki_git_proxy to git_proxy,
 
 
                     ).associate { (k, v) -> k.name to v }
@@ -211,7 +197,6 @@ interface InstallAppIfc : UserInputHandleIfc {
 
             val m = _envMap()
             m.putAll(r)
-
             return m
         }
 
@@ -233,6 +218,11 @@ interface InstallAppIfc : UserInputHandleIfc {
         const val RunLevel49_InitCommonOK = 49
         const val RunLevel59_InitDownloaderOK = 59
         const val RunLevel69_InitParserOK = 69
+
+        /*
+        这个常量表示初始化完全成功的完成。脚本中会用到。永不改动。
+         */
+        const val RunLevel99_AllOK = 99
 
         fun demo10Profile(): InstallAppIfc {
 
@@ -259,8 +249,7 @@ interface InstallAppIfc : UserInputHandleIfc {
 //                .toMap()
 
 
-            val test = object : InstallAppIfc {
-
+            val demo = object : InstallAppIfc {
 
                 override fun readInstallConfig(): InstallUserInput {
 
@@ -318,18 +307,15 @@ interface InstallAppIfc : UserInputHandleIfc {
                 override val subCmd: SubCmdType
                     get() = SubCmdType.demo10
                 override var userInput: InstallUserInputIfc? = null
-//                    get() = TODO("Not yet implemented")
-//                    set(value) {}
-
 
                 val demoWorkDir: File
                     get() = File("/media/f/UDIKIB/takahome")
             }
 
-            return test
+            return demo
         }
 
-        fun _prodProfile(subcmd: SubCmdType): InstallAppIfc {
+        fun prodProfile(subcmd: SubCmdType): InstallAppIfc {
             return object : InstallAppIfc {
 
                 override var userInput: InstallUserInputIfc? = null

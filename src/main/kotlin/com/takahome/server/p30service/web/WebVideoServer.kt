@@ -78,12 +78,16 @@ object VideoServer : VideoServerRoutes() {
 
 
         app.getAndPost("$PRE/hello", Handler { ctx: Context ->
-            ctx.redirect("$PRE/public/hello")
+            if (false) {
+                //这是客户端重定向
+                ctx.redirect("$PRE/public/hello")
+            }
+            //这是服务端重定向
+            ctx.req().getRequestDispatcher("$PRE/public/hello")
+                .forward(ctx.req(), ctx.res())
         })
 
-        app.getAndPost("$PRE/ping", Handler { ctx: Context ->
-            ctx.redirect("$PRE/public/api/ping")
-        })
+
 
         app.getAndPost("$PRE/public/hello", Handler { ctx: Context ->
             /*
@@ -145,6 +149,11 @@ object VideoServer : VideoServerRoutes() {
 
         })
 
+        app.getAndPost("$PRE/ping", Handler { ctx: Context ->
+//            ctx.redirect("$PRE/public/api/ping")
+            ctx.req().getRequestDispatcher("$PRE/public/api/ping")
+                .forward(ctx.req(), ctx.res())
+        })
         app.getAndPost("$PRE/public/api/ping", Handler { ctx: Context ->
             /*
             要求非常轻量 可以频繁调用
@@ -180,18 +189,24 @@ object VideoServer : VideoServerRoutes() {
             这个接口也会有公开的版本。方便外部访问。
              */
 
+//            val qpm = ctx.queryParamMap()
+
+            val formatEnv = ctx.queryParam("format") == "env"
+
             val envMap = System.getenv().entries.asSequence()
                 .filter {
                     it.key.startsWith("TKH_")
                             && !it.key.contains("password", ignoreCase = true)
-                }.associate { it.key to it.value }
+                }
+                .associate { it.key to it.value }
 
             val ec = getErrorCollector()
 
-            val para: AppConfigJson? = runCatching { appPara }.onFailure { t ->
-                val msg = "err55449 read para error. ${t.localizedMessage}"
-                appLogger.error(msg)
-            }.getOrNull()
+            val para: AppConfigJson? = runCatching { appPara }
+                .onFailure { t ->
+                    val msg = "err55449 read para error. ${t.localizedMessage}"
+                    appLogger.error(msg)
+                }.getOrNull()
 
             val report: YvTotalReport = cserv.report()//.toJsonStringPretty_fastjson2()
 
@@ -203,14 +218,31 @@ object VideoServer : VideoServerRoutes() {
                 runLevel = appCtx.runLevel.load(),
                 env = envMap,
                 recordLogError = AT2.recordGetValue(AT2.RecordLogError),
-                errCnt = getErrorCollector().getTotal(),
+                errCnt = ec.getTotal(),
                 errLast = ec.getRecentErrorsLast(n = 5).map { it.formattedMessage },
                 errStatistics = ec.getStatistics(),
                 report = report,
                 appPara = para,
                 recordInfoStr = ReportState.curr.report_ctt.trim().lines(),
             )
-            ctx.json(resp)
+
+            when {
+                formatEnv -> {
+                    /*
+                    api/info?format=env 获取简单的键值对的文本。方便脚本解析和处理。
+                     */
+                    ctx.set_ContentType_txt_plain_utf8()
+                    val msg = """
+                    runLevel=${appCtx.runLevel.load()}
+                    ctimeStr=${AT3.dt_str_simple_a}
+                    errCnt=${ec.getTotal()}
+                    """.trimIndent().trim()
+                    ctx.result(msg)
+                }
+
+                else -> ctx.json(resp)
+            }
+
         })
 
 
@@ -260,12 +292,12 @@ fun Context.set_ContentType_txt_plain_utf8() {
 
 }
 
-private val app_nginx_ip_port by lazy {
-    AT3.unsupported()
-//    System.getenv("PORT")
-
-    "http://${appPara.nginx_ip()}:${appPara.nginx_port()}"
-}
+//private val app_nginx_ip_port by lazy {
+//    AT3.unsupported()
+////    System.getenv("PORT")
+//
+//    "http://${appPara.nginx_ip()}:${appPara.nginx_port()}"
+//}
 
 fun File.findSmallWebp(): File? {
     val webp = this.listFilesAsList()

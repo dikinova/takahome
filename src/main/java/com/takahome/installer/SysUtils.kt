@@ -94,10 +94,14 @@ object SysUtils {
         )
     }
 
-    fun runFishFileSimple(scriptFile: File, env: Map<String, String> = emptyMap()): Int {
-
+    fun runFishFileSimple(
+        scriptFile: File,
+        workingDir: File = scriptFile.parentFile,
+        env: Map<String, String> = emptyMap()
+    ): Int {
         val process = ProcessBuilder("fish", scriptFile.absolutePath)
             .apply {
+                directory(workingDir)
                 environment().putAll(env)
             }
             .inheritIO()
@@ -107,8 +111,22 @@ object SysUtils {
 
         println("step41167 exit code: $exitCode")
         return exitCode
-
     }
+
+//    fun runFishFileSimple(scriptFile: File, env: Map<String, String> = emptyMap()): Int {
+//
+//        val process = ProcessBuilder("fish", scriptFile.absolutePath)
+//            .apply {
+//                environment().putAll(env)
+//            }
+//            .inheritIO()
+//            .start()
+//
+//        val exitCode = process.waitFor()
+//
+//        println("step41167 exit code: $exitCode")
+//        return exitCode
+//    }
 
 
     /*

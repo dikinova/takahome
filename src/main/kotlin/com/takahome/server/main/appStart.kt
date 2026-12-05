@@ -17,6 +17,7 @@ import com.dkn.z_taka_etc1.TTSLib
 import com.dkn.z_taka_etc1.p42etc.WebClient
 import com.dkn.z_taka_etc1.p42etc.book.IDkSingleBookBuilder
 import com.dkn.z_taka_etc1.p80ui_kmp.main_init_kmp
+import com.takahome.installer.InstallAppIfc.Companion.RunLevel99_AllOK
 import com.takahome.server.APPTITLE
 import com.takahome.server.APPVERSION
 import com.takahome.server.jcommon.configureThreadExceptionHandling
@@ -31,7 +32,7 @@ import com.takahome.server.p33download.appPara
 import com.takahome.server.p33download.app_ctx_parse_repo_level
 import com.takahome.server.p33download.starter.mainInitDownloader
 import com.takahome.server.p33download.starter.main_download_longrun
-import com.takahome.server.p35parser.f_main_parser
+import com.takahome.server.p35parser.main_parser_longrun
 import com.takahome.server.p35parser.starter.mainInitParser
 import com.takahome.server.z_demo.App
 import com.takahome.server.z_demo.ftest100
@@ -221,8 +222,10 @@ fun startTakaServer(starterPara: AppStarterParaIfc) {
 
             mainInitPreparationCommon(buildInitCommonPara(startDownloader = true))
 
+            mainInitDownloader()
+            appSetRunLevel(RunLevel99_AllOK)
+
             val th = thread(start = true, isDaemon = true, name = "down") {
-                mainInitDownloader()
                 main_download_longrun()
             }
             th.join()
@@ -250,8 +253,11 @@ fun startTakaServer(starterPara: AppStarterParaIfc) {
 
                 mainInitParser()
 
+                appSetRunLevel(RunLevel99_AllOK)
+
+
                 thread(start = true, isDaemon = true) {
-                    f_main_parser()
+                    main_parser_longrun()
                 }.join()
             }
 

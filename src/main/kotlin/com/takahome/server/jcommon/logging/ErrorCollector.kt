@@ -1,6 +1,5 @@
 package com.takahome.server.jcommon.logging
 
-//import org.slf4j.event.Level
 import ch.qos.logback.classic.Level
 import ch.qos.logback.classic.LoggerContext
 import ch.qos.logback.classic.spi.ILoggingEvent
@@ -11,16 +10,6 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 
 class ErrorCollector : AppenderBase<ILoggingEvent>() {
-
-    private val total = AtomicLong()
-
-    // 最近 500 條錯誤
-    private val recentErrors =
-        ArrayBlockingQueue<ILoggingEvent>(100)
-
-    // 按 message 統計
-    private val counts =
-        ConcurrentHashMap<String, AtomicLong>()
 
     override fun append(event: ILoggingEvent) {
         if (event.level != Level.ERROR) return
@@ -52,16 +41,22 @@ class ErrorCollector : AppenderBase<ILoggingEvent>() {
     }
 
 
-    fun getStatistics(): Map<String, Long> =
-        counts.mapValues { it.value.get() }
+    fun getStatistics(): Map<String, Long> = counts.mapValues { it.value.get() }
 
 
     companion object {
 
-//        import ch.qos.logback.classic.LoggerContext
-//        import org.slf4j.LoggerFactory
-
         val AppenderName = "ERROR_COLLECTOR"
+
+        private val total = AtomicLong()
+
+        // 最近 500 條錯誤
+        private val recentErrors =
+            ArrayBlockingQueue<ILoggingEvent>(100)
+
+        // 按 message 統計
+        private val counts =
+            ConcurrentHashMap<String, AtomicLong>()
 
         fun getErrorCollector(): ErrorCollector {
             val context = LoggerFactory.getILoggerFactory()
@@ -71,8 +66,7 @@ class ErrorCollector : AppenderBase<ILoggingEvent>() {
                 org.slf4j.Logger.ROOT_LOGGER_NAME
             )
 
-            return rootLogger.getAppender(AppenderName)
-                    as ErrorCollector
+            return rootLogger.getAppender(AppenderName) as ErrorCollector
         }
 
 

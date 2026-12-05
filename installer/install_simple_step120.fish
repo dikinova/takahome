@@ -43,6 +43,8 @@ function user_start_database
         end
 
         #todo 检测容器是否已经运行 如果已经运行 在通过用户交互 等待确认删除之后进行删除。否则只能停止安装。
+        #可以加在 step100 脚本中。
+
 
         if true
 
@@ -65,7 +67,6 @@ function user_start_database
     end
 
 #     popd > /dev/null
-
 end
 
 function check_hello
@@ -75,9 +76,52 @@ function check_hello
     curl -fsSL "http://localhost:$tki_port/takahome/hello"
     or exit 74
 
+
     log "step47838 curl check hello ok"
 
 
+end
+
+
+function wait_takahome_ready
+
+    function _doc
+
+        #不仅仅简单检测 还要检测api/info 返回的json的 runLevel errCnt的数值是否正常。60秒之内达到目标。
+
+        写一个fish函数
+        获取 curl http://localhost:1234/takahome/api/info?format=env 的返回结果 （纯文本）
+        判断 返回的文本中 是否包含 abcdef的行
+        如果不存在 则等待 2s 循环调用 如果存在 则退出循环
+        累计调用超过 60秒
+        如果超时仍然没有满足条件 则exit 85
+
+    end
+
+    require_env tki_port tki_port
+
+    set -l elapsed 0
+
+    while test $elapsed -lt 60
+        set -l result (curl -fsS "http://localhost:$tki_port/takahome/api/info?format=env" 2>/dev/null)
+
+        if test $status -eq 0
+
+            if string match -q 'runLevel=99' -- $result; and \
+               string match -q 'runLevel=99' -- $result; and \
+               string match -q 'errCnt=0' -- $result
+                #成功返回 并完全匹配 则退出循环
+                log "Takahome is ready."
+                return 0
+            end
+        end
+
+        sleep 2
+        set elapsed (math $elapsed + 2)
+    end
+
+    log "Takahome startup timeout after 60 seconds." >&2
+    exit 85
 end
 
 
@@ -89,10 +133,11 @@ function __main__
 
     check_hello
 
+    wait_takahome_ready
+
     echo "step67109 fish script end all ok."
 
 
 end
-
 
 __main__

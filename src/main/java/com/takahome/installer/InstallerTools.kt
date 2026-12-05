@@ -1,6 +1,5 @@
 package com.takahome.installer
 
-//import com.dkn.jvm.dcommon.AT3
 import com.takahome.installer.EtcUtils.NN
 import com.takahome.installer.EtcUtils.listFilesAsList
 import com.takahome.installer.EtcUtils.trimToNull
@@ -18,12 +17,6 @@ interface UserInputHandleIfc {
     fun readInstallConfig(): InstallUserInputIfc
 
 }
-
-//enum class LangItem {
-//    English,
-//    Chinese,
-//    Japanese,
-//}
 
 data class LangItemObj(val code: String, val title: String) {
 
@@ -54,16 +47,11 @@ object InstallerTools {
         或者目录存在，但是空目录
 
          */
-//        val homeDir = File(System.getenv("HOME"))
         val homeDir = userHomeDir
         var n: Int = 10
         while (true) {
-//            Thread.sleep(50)
-//            val now = System.currentTimeMillis()
-//            val dayn: Long = now / 1.days.inWholeMilliseconds
             val dirName = "takahome_${n}"
             val dir = File(homeDir, dirName)
-
 
             val good = !dir.exists()
                     || (dir.exists() && dir.isDirectory && dir.canDoAll() && dir.listFilesAsList().isEmpty())
@@ -83,7 +71,8 @@ object InstallerTools {
                 ).trimToNull()
 
         return when {
-            r != null && (r.startsWith("http://") || r.startsWith("https://")) -> {
+            r != null && (r.startsWith("http://")
+                    || r.startsWith("https://")) -> {
                 r
             }
 

@@ -2,7 +2,6 @@ package com.takahome.installer.etc
 
 import com.takahome.installer.InstallAppIfc
 import com.takahome.installer.SubCmdType
-import com.takahome.installer.downloadInstallScripts
 import com.takahome.installer.mainRun
 import picocli.CommandLine
 
@@ -30,7 +29,7 @@ class SimpleCommand : Runnable {
 
 //        downloadInstallScripts()
 
-        InstallAppIfc.curr = InstallAppIfc._prodProfile(subcmd= SubCmdType.simple)
+        InstallAppIfc.curr = InstallAppIfc.prodProfile(subcmd= SubCmdType.simple)
 
         mainRun()
     }

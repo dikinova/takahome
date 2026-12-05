@@ -20,7 +20,7 @@ import kotlin.concurrent.atomics.incrementAndFetch
 import kotlin.time.Duration.Companion.hours
 
 
-fun f_main_parser() {
+fun main_parser_longrun() {
     log_info("step61221 parser-com.takahome.installer.main start")
 
 

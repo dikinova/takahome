@@ -15,7 +15,6 @@ fun f_step100(envMap: Map<String, String>) {
     val stepName = "install_simple_step100"
     val step = StepType.s100_build_image
     val profile = InstallAppIfc.curr
-    val demo_filename = "install_simple_step100.fish"
 
     profile.printEnv(StepType.s100_build_image)
 
@@ -23,7 +22,12 @@ fun f_step100(envMap: Map<String, String>) {
 
     profile.stepScriptFile(step)
         ?.let { file ->
-            val result = SysUtils.runFishFileSimple(file, env = envMap)
+            //设置workingDir 如此 可以方便step100等脚本共享一些代码或者函数。
+            val result = SysUtils.runFishFileSimple(
+                scriptFile = file,
+                workingDir = file.parentFile,
+                env = envMap
+            )
             when {
                 result == 0 -> println("step31799 $stepName run script all ok")
 
@@ -145,14 +149,18 @@ fun f_step120(envMap: Map<String, String>) {
 
     Thread.sleep(3.seconds.inWholeMilliseconds)
 
-    profile.stepScriptFile(step)?.let { file ->
-        val result = SysUtils.runFishFileSimple(file, env = envMap)
-        when {
-            result == 0 -> println("step31799 $stepName run script all ok")
-
-            else -> error("step58048 ${stepName} run script exit error. code:${result}")
+    profile.stepScriptFile(step)
+        ?.let { file ->
+            val result = SysUtils.runFishFileSimple(
+                scriptFile = file,
+                workingDir = file.parentFile,
+                env = envMap
+            )
+            when {
+                result == 0 -> println("step31799 $stepName run script all ok")
+                else -> error("step58048 ${stepName} run script exit error. code:${result}")
+            }
         }
-    }
 
 
 }

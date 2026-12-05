@@ -12,7 +12,6 @@ end
 # 千万不要随意改动proxy设置。该脚本是自动化过程的一部分。
 # source ./tetc/proxy_none.sh
 
-
 source ./tetc/utils.fish
 
 log "step11173 base image build begin"
