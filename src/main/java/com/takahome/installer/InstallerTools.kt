@@ -400,7 +400,7 @@ object InstallerTools {
                 "Requirements: Must be an HTTP or HTTPS proxy. The format should be similar to `http://192.168.0.66:2345`. " +
                         "SOCKS proxies and other proxy types are not supported." +
                         "\n" +
-                        "If no proxy is required, simply press Enter without entering anything."
+                        "If no proxy is required, simply press Enter without entering anything. " + proxyDefaultStr
 
             println()
             println("Please enter the HTTPS proxy.")
