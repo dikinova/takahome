@@ -14,7 +14,7 @@ end
 
 source ./tetc/utils.fish
 
-function sudo2
+function sudo
     # sudo 自身的選項，直接交給原生 sudo
     if contains -- "$argv[1]" -v -k -l
         command sudo $argv
@@ -41,7 +41,8 @@ log "step11173 base image build begin"
 source ./tetc/print_env.fish
 
 # build docker_base image
-sudo -E podman build \
+# sudo -E
+sudo podman build \
     --format docker \
     --network=host \
 #     --no-cache \
@@ -134,7 +135,7 @@ cat .dockerignore 2>/dev/null || echo ".dockerignore not exist"
 # 5. 构建镜像（显示详细信息）
 # DOCKER_BUILDKIT=0 \
 # sudo -E podman build \
-sudo -E podman build \
+sudo podman build \
     --format docker \
     --network=host \
 #     --network=none \
@@ -152,7 +153,7 @@ log "step40104 app image build end"
 sleep 3s
 
 
-sudo -E podman run --rm takahome:latest hello
+sudo podman run --rm takahome:latest hello
 or exit 34
 
 # sudo -E podman run --rm \
