@@ -10,9 +10,8 @@ function __doc
 
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
-
 #----------------------------------------------------------
-export DLVersion=v0.1.30
+export DLVersion=v0.1.31
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -187,10 +186,10 @@ function get_linux_distro
     #识别当前系统是否是快速安装脚本支持的系统
     set -l osversion "Supported OS: ubuntu24.04 ubuntu26.04 debian13"
     set -l id (string match -r '^ID="?([^"]+)' < /etc/os-release)[2]
-    set -l version (string match -r '^VERSION_ID="?([^"]+)' < /etc/os-release)[2]
-    log "step70124 os-release: $id:$version, $osversion"
+    set -l versionId (string match -r '^VERSION_ID="?([^"]+)' < /etc/os-release)[2]
+    log "step70124 os-release: $id:$versionId, $osversion"
     sleep 1
-    switch "$id:$version"
+    switch "$id:$versionId"
         case ubuntu:24.04
             echo ubuntu24
         case ubuntu:26.04
