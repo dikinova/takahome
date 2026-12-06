@@ -238,6 +238,14 @@ interface InstallAppIfc : UserInputHandleIfc {
 
     fun checkPodmanVersion() {
 
+        fun String.splitInt() = this.split(".").map { it.toInt() }
+
+        val podmanVersion = "4.9.0"
+        val podmanVerInts = podmanVersion.splitInt()
+
+        val podmanComposeVersion = "1.6.0"
+        val podmanComposeVerInts = podmanComposeVersion.splitInt()
+
 
         run {
             val cmd = """
@@ -247,12 +255,15 @@ interface InstallAppIfc : UserInputHandleIfc {
             val versionOk = versionAtLeast(
                 lines = stdout.lines(),
                 key = "podman version",
-                reqMa = 4,
-                reqMi = 9,
-                reqPa = 0
+                reqMa = podmanVerInts[0],
+                reqMi = podmanVerInts[1],
+                reqPa = podmanVerInts[2],
             )
             if (!versionOk) {
-                error("err12624 podman version too low. Podman v4.9.0 or later is required. $stdout ")
+                error(
+                    "err12624 podman version too low. " +
+                            "Podman version $podmanVersion or later is required. $stdout "
+                )
             } else {
                 println("step44343 podman version check ok")
             }
@@ -266,8 +277,6 @@ interface InstallAppIfc : UserInputHandleIfc {
                 podman version 5.4.2
                 podman-compose version 1.3.0
 
-
-
              */
             val cmd = """
                 sudo podman-compose version
@@ -276,12 +285,15 @@ interface InstallAppIfc : UserInputHandleIfc {
             val versionOk = versionAtLeast(
                 lines = stdout.lines(),
                 key = "podman-compose version",
-                reqMa = 1,
-                reqMi = 3,
-                reqPa = 0,
+                reqMa = podmanComposeVerInts[0],
+                reqMi = podmanComposeVerInts[1],
+                reqPa = podmanComposeVerInts[2],
             )
             if (!versionOk) {
-                error("err87990 podman-compose version too low. Podman-Compose v1.3.0 or later is required. $stdout ")
+                error(
+                    "err87990 podman-compose version too low. " +
+                            "Podman-Compose version $podmanComposeVersion or later is required. $stdout "
+                )
             } else {
                 println("step44343 podman-compose version check ok")
 

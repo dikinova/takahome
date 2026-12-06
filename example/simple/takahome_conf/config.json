@@ -26,12 +26,10 @@
   "loop_start": 7,
 
   // 每日总下载字节配额 这个变量名称 用英语怎么表达
-  "daily_download_quota": "300m",
-  "daily_download_quota": "500m",//不知道这样重复是否可行 json解析器是否接受。
+  "daily_download_quota": "200m",
 
   //100KB byte/s
-  "down_max_rate": "30k",
-  "down_max_rate": "50k",
+  "down_max_rate": "20k",
 
 
 }
