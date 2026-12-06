@@ -40,7 +40,7 @@ version = "1.0.20"
 
 
 kotlin {
-    jvmToolchain(21)
+//    jvmToolchain(21)
 }
 
 

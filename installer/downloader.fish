@@ -11,12 +11,11 @@ function __doc
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.40
+export DLVersion=v0.1.41
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
 #----------------------------------------------------------
-
 function sudo2
     #ubuntu26中使用rust-sudo 于是禁用-E选项。fuck。
     # sudo 自身的選項，直接交給原生 sudo
@@ -35,7 +34,6 @@ function sudo2
 
     command sudo env $env_args $argv
 end
-
 
 function log
     #使用INS前缀是方便过滤查看
