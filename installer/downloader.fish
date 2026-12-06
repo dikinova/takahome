@@ -11,7 +11,7 @@ function __doc
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.33
+export DLVersion=v0.1.34
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -187,18 +187,19 @@ function get_linux_distro
     set -l osversion "Supported OS: ubuntu24.04 ubuntu26.04 debian13"
     set -l id (string match -r '^ID="?([^"]+)' < /etc/os-release)[2]
     set -l versionId (string match -r '^VERSION_ID="?([^"]+)' < /etc/os-release)[2]
-    log "step70124 os-release: $id:$versionId, $osversion"
+    echo "os-release: $id:$versionId, $osversion"
     sleep 1
     switch "$id:$versionId"
         case ubuntu:24.04
-            echo ubuntu24
+#             echo ubuntu24
         case ubuntu:26.04
-            echo ubuntu26
+#             echo ubuntu26
         case debian:13
-            echo debian13
+#             echo debian13
         case fedora:44
-            echo fedora44
+#             echo fedora44
         case '*'
+            #函數的 return 不能用來返回字符串，只能返回退出狀態碼。
             return 1
     end
 end
@@ -360,8 +361,9 @@ function __main__
     sleep 1s
 
     if true
+        #distro 的值就是函數 get_linux_distro 的輸出結果（stdout）。
         set -l distro (get_linux_distro)
-        #log "step92999 Current distro: $distro"
+        log "step92999 Current distro: $distro"
         if test $status -ne 0
             log "Unsupported Linux distribution. "
             exit 60
