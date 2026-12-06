@@ -9,7 +9,7 @@ set -e
 echo step26539
 
 
-source tetc/java_version.sh
+#source tetc/java_version.sh
 
 # 设置 JAVA_HOME 为 JDK 17
 # 确保 PATH 也更新

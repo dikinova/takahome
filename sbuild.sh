@@ -10,7 +10,7 @@ fish ./tetc/check_home_lan.fish
 echo step26539
 
 
-source ./tetc/java_version.sh
+#source ./tetc/java_version.sh
 
 #./gradlew --stop
 
