@@ -14,6 +14,17 @@ end
 
 source ./tetc/utils.fish
 
+function sudo
+    command sudo \
+        http_proxy="$http_proxy" \
+        https_proxy="$https_proxy" \
+        HTTP_PROXY="$HTTP_PROXY" \
+        HTTPS_PROXY="$HTTPS_PROXY" \
+        ALL_PROXY="$ALL_PROXY" \
+        "$argv"
+end
+
+
 export LANG=C.UTF-8
 export LC_ALL=C.UTF-8
 
@@ -22,7 +33,7 @@ log "step11173 base image build begin"
 source ./tetc/print_env.fish
 
 # build docker_base image
-sudo -E podman build \
+sudo podman build \
     --format docker \
     --network=host \
 #     --no-cache \
@@ -116,7 +127,7 @@ cat .dockerignore 2>/dev/null || echo ".dockerignore not exist"
 # 5. 构建镜像（显示详细信息）
 # DOCKER_BUILDKIT=0 \
 # sudo -E podman build \
-sudo -E podman build \
+sudo podman build \
     --format docker \
     --network=host \
 #     --network=none \
@@ -134,7 +145,7 @@ log "step40104 app image build end"
 sleep 3s
 
 
-sudo -E podman run --rm takahome:latest hello
+sudo podman run --rm takahome:latest hello
 or exit 34
 
 # sudo -E podman run --rm \
