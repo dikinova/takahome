@@ -1,0 +1,13 @@
+= Takahome
+
+link:README.adoc[English] | link:README.zh-CN.adoc[简体中文]
+
+== Introduction
+
+Takahome is a media management application.
+
+== Features
+
+* Video management
+* Media parsing
+* Container deployment

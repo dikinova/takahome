@@ -146,6 +146,7 @@ function check_software
     and java --version
     #这个程序可能给root安装的 所以必须使用sudo才能访问。
     and sudo podman --version
+    #这里容易产生版本问题的是 podman-compose.这是python开发的，版本变化极快。也很不成熟。
     and sudo podman compose version
     and log "step98331 all tools installed"
     and sleep 3
@@ -178,6 +179,24 @@ function check_software
 
 end
 
+
+function get_linux_distro
+    #识别当前系统是否是快速安装脚本支持的系统
+    set -l id (string match -r '^ID="?([^"]+)' < /etc/os-release)[2]
+    set -l version (string match -r '^VERSION_ID="?([^"]+)' < /etc/os-release)[2]
+
+    switch "$id:$version"
+        case ubuntu:24.04
+            echo ubuntu24
+        case ubuntu:26.04
+            echo ubuntu26
+        case debian:13
+            echo debian13
+        case '*'
+            return 1
+    end
+end
+
 function check_podman_version
 
     # 写fish脚本的函数 调用 podman --version 会打印出 podman version 4.9.3 之类 然后提取其版本内容 （三个整数）
@@ -187,15 +206,14 @@ function check_podman_version
 
     echo $result | grep 'podman version'
 
-
-
 end
 
 #----------------------------------------------------------
 function pull_images
     sudo -E podman pull docker.io/library/postgres:17 &&\
     sudo -E podman pull docker.io/library/redis:8.2 &&\
-    sudo -E podman pull docker.io/library/solr:9.11
+    sudo -E podman pull docker.io/library/solr:9.11 &&\
+    sudo -E podman pull docker.io/nginx/nginx-unprivileged:alpine3.24
     or exit 3
 end
 
@@ -334,6 +352,15 @@ function __main__
     log "takahome downloader DLVersion $DLVersion";
     log "=================================================="
     sleep 1s
+
+    if true
+        set -l distro (get_linux_distro)
+        if test $status -ne 0
+            log "Unsupported Linux distribution. Installation Script only supports Ubuntu24.04 Ubuntu26.04 Debian13."
+            exit 60
+        end
+        log "Current distro: $distro"
+    end
 
     log "check sudo"
     and sudo -v

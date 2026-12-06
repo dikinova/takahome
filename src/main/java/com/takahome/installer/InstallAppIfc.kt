@@ -260,6 +260,15 @@ interface InstallAppIfc : UserInputHandleIfc {
         }
 
         run {
+            /*
+            debian13
+                apt install podman-compose,version 1.3.0
+                podman version 5.4.2
+                podman-compose version 1.3.0
+
+
+
+             */
             val cmd = """
                 sudo podman-compose version
             """.trimIndent()
@@ -268,7 +277,7 @@ interface InstallAppIfc : UserInputHandleIfc {
                 lines = stdout.lines(),
                 key = "podman-compose version",
                 reqMa = 1,
-                reqMi = 6,
+                reqMi = 3,
                 reqPa = 0,
             )
             if (!versionOk) {

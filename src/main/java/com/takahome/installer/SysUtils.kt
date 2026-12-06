@@ -1,5 +1,6 @@
 package com.takahome.installer
 
+import com.takahome.installer.EtcUtils.tmpScriptFile
 import java.io.File
 import java.net.BindException
 import java.net.ServerSocket
@@ -72,8 +73,15 @@ object SysUtils {
 
     }
 
+    fun runFishScript(script: String): EtcUtils.ScriptResult {
+        val file = tmpScriptFile(script)
+        return runFishFile(file)
+    }
 
-    fun runFishFile(scriptFile: File): EtcUtils.ScriptResult {
+
+    fun runFishFile(
+        scriptFile: File
+    ): EtcUtils.ScriptResult {
         val process = ProcessBuilder("fish", scriptFile.absolutePath).start()
 
         // 同时读取 stdout / stderr，避免缓冲区塞满导致进程阻塞
@@ -108,25 +116,11 @@ object SysUtils {
             .start()
 
         val exitCode = process.waitFor()
-
-        println("step41167 exit code: $exitCode")
+        if (exitCode != 0) {
+            println("step41167 exit code: $exitCode")
+        }
         return exitCode
     }
-
-//    fun runFishFileSimple(scriptFile: File, env: Map<String, String> = emptyMap()): Int {
-//
-//        val process = ProcessBuilder("fish", scriptFile.absolutePath)
-//            .apply {
-//                environment().putAll(env)
-//            }
-//            .inheritIO()
-//            .start()
-//
-//        val exitCode = process.waitFor()
-//
-//        println("step41167 exit code: $exitCode")
-//        return exitCode
-//    }
 
 
     /*

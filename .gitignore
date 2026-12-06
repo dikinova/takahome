@@ -138,6 +138,10 @@ error_*.txt
 #/zpython/
 /z*/
 
+/user_manual*
+
+
+
 
 
 

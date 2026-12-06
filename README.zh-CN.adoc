@@ -1,0 +1,15 @@
+= Takahome
+
+link:README.adoc[English] | link:README.zh-CN.adoc[简体中文]
+
+== 项目介绍
+
+Takahome 是一个媒体管理应用程序。
+
+== 功能特性
+
+* 视频管理
+* 媒体解析
+* 容器部署
+
+
