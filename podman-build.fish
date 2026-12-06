@@ -14,6 +14,9 @@ end
 
 source ./tetc/utils.fish
 
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
+
 log "step11173 base image build begin"
 
 source ./tetc/print_env.fish

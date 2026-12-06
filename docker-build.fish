@@ -10,6 +10,9 @@ end
 # status on-error
 
 
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
+
 # build docker_base image
 sudo docker build \
     --network=host \
