@@ -11,7 +11,7 @@ function __doc
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.41
+export DLVersion=v0.1.42
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 

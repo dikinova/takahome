@@ -1,4 +1,5 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("jvm")
@@ -10,17 +11,6 @@ plugins {
 
     kotlin("plugin.serialization") version "2.3.10"
 
-//    id("com.github.johnrengelman.shadow") version "8.1.1"  // 添加 shadow 插件
-
-
-    // 引入 atomicfu 插件
-//    id("org.jetbrains.kotlinx.atomicfu") version "0.23.2"
-
-//    id("io.ktor.plugin") version "3.0.0"
-
-//    alias(libs.plugins.kotlinJvm)
-//    alias(libs.plugins.ktor)
-//    application
 }
 
 val kt_version = "2.3.10"
@@ -41,6 +31,13 @@ version = "1.0.20"
 
 kotlin {
 //    jvmToolchain(21)
+
+    //这是固定kt代码编译为jdk21的目标产物
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_21)
+    }
+
+
 }
 
 
@@ -608,6 +605,11 @@ tasks.register<JavaExec>("runWithDevConfig") {
     //如果没有发现test 不报错
     tasks.withType<Test>().configureEach {
         failOnNoDiscoveredTests.set(false)
+    }
+
+    //java代码编译为jdk21的目标产物。
+    tasks.withType<JavaCompile>().configureEach {
+        options.release.set(21)
     }
 
 
