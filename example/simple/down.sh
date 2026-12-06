@@ -6,9 +6,9 @@ source common.env
 source takahome.env
 set +a
 
-sudo() {
-    command sudo -E "$@"
-}
+#sudo() {
+#    command sudo -E "$@"
+#}
 
 
 #  --project-directory . \

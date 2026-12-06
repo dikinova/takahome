@@ -6,9 +6,9 @@ set -a
 source database.env
 set +a
 
-sudo() {
-    command sudo -E "$@"
-}
+#sudo() {
+#    command sudo -E "$@"
+#}
 
 echo PWD:$PWD
 

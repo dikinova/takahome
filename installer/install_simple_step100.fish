@@ -30,7 +30,7 @@ function user_fetch_build_takahome_image
     #此处是故意使用相对路径 让路径字符串问题更简单好处理
     export tmpTakaDir="./tmp/takahome_tmp" &&\
     log "start fetch data $HOME/$tmpTakaDir" &&\
-    sudo -E date -Is &&\
+    sudo date -Is &&\
     sleep 3s &&\
     cd ~ &&\
     rm -rf $tmpTakaDir &&\
