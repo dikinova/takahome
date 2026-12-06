@@ -11,7 +11,7 @@ function __doc
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.31
+export DLVersion=v0.1.32
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -218,7 +218,7 @@ function pull_images
     sudo -E podman pull docker.io/library/redis:8.2 &&\
     sudo -E podman pull docker.io/library/solr:9.11 &&\
     sudo -E podman pull docker.io/nginx/nginx-unprivileged:alpine3.24
-    or exit 3
+    or exit 21
 end
 
 function clean_files
@@ -368,7 +368,7 @@ function __main__
     end
 
     log "check sudo"
-    and sudo -v
+    sudo -v
     or exit 40
     # 启动
     sudoHiddenRefresh

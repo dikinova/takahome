@@ -73,7 +73,9 @@ function user_copy_simple_dir
         sudo podman cp takahome_tmp:/app/example/simple/. . &&\
         sudo podman rm takahome_tmp &&\
         sudo chown -R $tki_user:$tki_user . &&\
+        sudo chmod -R o+rX ./ &&\
         ls *.env &&\
+        ls ./base/pgsql/*.yml &&\
         log "step50226 copy image simple dir. "
         or exit 87
 
