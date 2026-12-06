@@ -11,7 +11,7 @@ function __doc
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.38
+export DLVersion=v0.1.39
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -25,7 +25,25 @@ set -g gradleFile "gradle-9.1.0-bin.zip"
 #         ALL_PROXY="$ALL_PROXY" \
 #         "$argv"
 # end
+# function sudo
+#     set -l env_args
+#
+#     for name in http_proxy https_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY
+#         if set -q $name
+#             set -a env_args "$name=$$name"
+#         end
+#     end
+#
+#     command sudo env $env_args $argv
+# end
+
 function sudo
+    # sudo 自身的選項，直接交給原生 sudo
+    if contains -- "$argv[1]" -v -k -l
+        command sudo $argv
+        return $status
+    end
+
     set -l env_args
 
     for name in http_proxy https_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY
@@ -36,6 +54,8 @@ function sudo
 
     command sudo env $env_args $argv
 end
+
+
 function log
     #使用INS前缀是方便过滤查看
     echo INS (date '+[%Y-%m-%d %H:%M:%S]') $argv

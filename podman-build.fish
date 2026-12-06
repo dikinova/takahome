@@ -15,13 +15,21 @@ end
 source ./tetc/utils.fish
 
 function sudo
-    command sudo \
-        http_proxy="$http_proxy" \
-        https_proxy="$https_proxy" \
-        HTTP_PROXY="$HTTP_PROXY" \
-        HTTPS_PROXY="$HTTPS_PROXY" \
-        ALL_PROXY="$ALL_PROXY" \
-        "$argv"
+    # sudo 自身的選項，直接交給原生 sudo
+    if contains -- "$argv[1]" -v -k -l
+        command sudo $argv
+        return $status
+    end
+
+    set -l env_args
+
+    for name in http_proxy https_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY
+        if set -q $name
+            set -a env_args "$name=$$name"
+        end
+    end
+
+    command sudo env $env_args $argv
 end
 
 
