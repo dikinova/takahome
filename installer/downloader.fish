@@ -9,7 +9,7 @@ end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 
 #----------------------------------------------------------
-export DLVersion=v0.1.27
+export DLVersion=v0.1.28
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -184,7 +184,7 @@ function get_linux_distro
     #识别当前系统是否是快速安装脚本支持的系统
     set -l id (string match -r '^ID="?([^"]+)' < /etc/os-release)[2]
     set -l version (string match -r '^VERSION_ID="?([^"]+)' < /etc/os-release)[2]
-
+    log "distro: $id:$version"
     switch "$id:$version"
         case ubuntu:24.04
             echo ubuntu24
@@ -355,11 +355,12 @@ function __main__
 
     if true
         set -l distro (get_linux_distro)
+        log "Current distro: $distro"
         if test $status -ne 0
             log "Unsupported Linux distribution. Installation Script only supports Ubuntu24.04 Ubuntu26.04 Debian13."
             exit 60
         end
-        log "Current distro: $distro"
+
     end
 
     log "check sudo"
