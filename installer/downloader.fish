@@ -11,7 +11,7 @@ function __doc
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.43
+export DLVersion=v0.1.44
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -316,8 +316,8 @@ function user_fetch_takahome
         end
         or exit 69
         # 如果当前已经在main branch 但是再次执行git checkout -B main origin/main 会发生什么
-        # 也是合法的，不会因为已经在 main 而报错。
-        git checkout -B "$gitBranch" "origin/$gitBranch"
+        # 也是合法的，不会因为已经在 main 而报错。增加--force会覆盖working dir中的数据。
+        git checkout --force -B "$gitBranch" "origin/$gitBranch"
         and log "step61153 git checkout $gitBranch ok"
         and git log -1 --format='%D %H'
         or exit 75
