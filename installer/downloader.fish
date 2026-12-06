@@ -11,7 +11,7 @@ function __doc
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.32
+export DLVersion=v0.1.33
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -196,6 +196,8 @@ function get_linux_distro
             echo ubuntu26
         case debian:13
             echo debian13
+        case fedora:44
+            echo fedora44
         case '*'
             return 1
     end
