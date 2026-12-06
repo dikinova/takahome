@@ -249,10 +249,10 @@ interface InstallAppIfc : UserInputHandleIfc {
                 key = "podman version",
                 reqMa = 4,
                 reqMi = 9,
-                reqPa = 3
+                reqPa = 0
             )
             if (!versionOk) {
-                error("err12624 podman version too low. $stdout ")
+                error("err12624 podman version too low. Podman v4.9.0 or later is required. $stdout ")
             } else {
                 println("step44343 podman version check ok")
             }
@@ -281,7 +281,7 @@ interface InstallAppIfc : UserInputHandleIfc {
                 reqPa = 0,
             )
             if (!versionOk) {
-                error("err87990 podman-compose version too low. $stdout ")
+                error("err87990 podman-compose version too low. Podman-Compose v1.3.0 or later is required. $stdout ")
             } else {
                 println("step44343 podman-compose version check ok")
 

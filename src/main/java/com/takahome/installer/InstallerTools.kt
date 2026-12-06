@@ -90,7 +90,7 @@ object InstallerTools {
         val profile = InstallAppIfc.curr
 
 
-        val timeSpanA=2.seconds.inWholeMilliseconds
+        val timeSpanA = 2.seconds.inWholeMilliseconds
 
         fun sleepSpanA() = Thread.sleep(timeSpanA)
 
@@ -100,13 +100,22 @@ object InstallerTools {
         // =========================
         while (profile.pmCheckVolume()) {
 
-            val ma = "发现已经存在podman volume"
-            val mb =
-                "发现存在podman volumes。如果要继续安装，则必须删除这些volumes然后重建。否则将退出安装程序。" +
-                        "\n" +
-                        "（如果你是专家用户，对数据库系统进行定制修改 请输入no。如果你是普通用户，删除volumes不会造成任何数据损失。）"
+            val maZH = "疑似与项目相关的podman volume被发现"
+            val ma = "Potential Podman volumes related to the project have been detected."
 
-            val inputKey = "确认是否删除 yes/no: "
+            val mbZH =
+                "如果要继续使用本程序进行自动化的安装，则必须首先删除这些volumes。否则将退出安装程序。" +
+                        "\n" +
+                        "如果你是专家用户，并且已经对数据库系统进行定制修改 希望手动处理该问题，请输入no。" +
+                        "如果你是普通用户，删除volumes不会造成任何数据损失，请输入yes。）"
+            val mb =
+                "To continue using this script for automated installation, you must first delete these volumes. Otherwise, the installer will exit." +
+                        "\n" +
+                        "If you are an advanced user who has customized the database system and wish to handle this issue manually, please enter 'no'." +
+                        "\n" +
+                        "If you are a regular user, deleting these volumes will not result in any data loss. Please enter 'yes'.)"
+
+            val inputKey = "Confirm deletion? (yes/no): "
 
             println()
             println(ma)
@@ -126,14 +135,14 @@ object InstallerTools {
                 }
 
                 input.equals("no", ignoreCase = true) -> {
-                    eprintln("step94645 用户选择no 将退出安装程序")
+                    eprintln("step94645 user selected no, the installer will exit")
                     sleepSpanA()
                     exitProcess(32)
 
                 }
 
                 else -> {
-                    eprintln("step38031 请输入yes or no")
+                    eprintln("step38031 please input 'yes' or 'no'")
                     continue
                 }
             }
@@ -155,9 +164,16 @@ object InstallerTools {
             /*
             当前用户需要对该目录有完整的操作权限。目录如果已经存在，则必须是空目录。
              */
-            val mb =
+            val mbZH =
                 "Requirements: 当前用户需要对该目录有完整的操作权限。目录如果已经存在，则必须是空目录。当前系统的可用目录建议是 ${optDir}"
 
+            "你如果完全无法决定，那么在当前系统中你可以选择的目录可以是 /a/b/c/d"
+
+            val mb =
+                "Requirements: You can input any directory. But, the current user must have full access permissions to this directory. " +
+                        "If the directory already exists, it must be empty. " +
+                        "\n" +
+                        "If you are unable to decide, you can input '${optDir}' as the directory on the current system."
             val inputKey = "Installation directory: "
 
             println()
@@ -239,9 +255,14 @@ object InstallerTools {
             val pa = profile.portsSpan.first
             val pb = profile.portsSpan.last
 
+            val mbZH = "Port range: $pa - $pb. " +
+                    "\n" +
+                    "If you are unable to decide, you can input '${ports.first()}' as the port on the current system."
+            val mb = mbZH
+
             println()
-            println("Please enter the service port.")
-            println("Port range: $pa - $pb. 系统中可用端口建议: ${ports.first()}")
+            println("Please enter an integer as the service port.")
+            println(mb)
             print("Service port: ")
 
             val input = readLine()
@@ -295,8 +316,8 @@ object InstallerTools {
 
             println()
             println("Please select the language.")
-            println("目前系统支持的语言有: ${langStr}")
-            print("language index: ")
+            println("The languages currently supported by the system include: $langStr")
+            print("Input the language index: ")
 
             val input = readLine()
                 ?: throw RuntimeException("Console input has ended.")
@@ -327,7 +348,7 @@ object InstallerTools {
 
             println()
             println("Please select the timezone.")
-            println("目前系统支持常见的标准时区。 当前系统使用的时区是 ${zoneDefault.id}")
+            println("The system supports commonly used standard time zones. The current system time zone is '${zoneDefault.id}'.")
             print("timezone: ")
 
             val input = readLine()
@@ -361,16 +382,21 @@ object InstallerTools {
 
             //缺省的值 从环境变量中获取
             val proxyDefaultStr = findHttpProxy()?.let {
-                "当前系统设置的代理为 $it"
+                "The HTTPS proxy configured on the current system is `$it`."
             } ?: ""
 
-            println()
-            println("Please enter the http proxy.")
-            println(
-                "Requirements: 必须是http代理 或者 https代理 格式类似 http://192.168.0.66:2345。不支持socks proxy等。" +
+            val mbZH =
+                "Requirements: 必须是http代理 或者 https代理. 格式类似 http://192.168.0.66:2345。不支持socks proxy等。" +
                         "如果不需要代理 不填写直接回车即可. $proxyDefaultStr"
-            )
-            print("http proxy: ")
+
+            val mb = "Requirements: Must be an HTTP or HTTPS proxy. The format should be similar to `http://192.168.0.66:2345`. SOCKS proxies and other proxy types are not supported.\n" +
+                    "\n" +
+                    "If no proxy is required, simply press Enter without entering anything."
+
+            println()
+            println("Please enter the HTTPS proxy.")
+            println(mb)
+            print("HTTPS proxy: ")
 
             var input = readlnOrNull()?.trimToNull()
 

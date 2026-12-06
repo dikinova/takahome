@@ -185,12 +185,13 @@ fun mainRun() {
 
     //todo downloader.fish在末尾尝试直接运行jar 将该脚本保存到本地 然后再运行。最后运行jar。如此看是否能正常运行。
 
+    //todo 不要直接打印密码。包括downloader-fish脚本和本程序中。打印密码所在文件即可。
+    //password:${envIfc.tki_password}
 
     fun printInfo() {
         val msg = """
             
 takahome dir: ${envIfc.tki_home_dir}            
-password:${envIfc.tki_password}           
 
 open takahome: 
 http://localhost:${envIfc.tki_port}/takahome/public/hello

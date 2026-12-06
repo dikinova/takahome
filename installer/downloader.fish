@@ -5,11 +5,14 @@ function __doc
     installer.jar会读取env文件。
     建議： 自定義退出碼盡量使用 1～125，避免與 Shell 或系統常用退出碼衝突。
 
+    快速部署的整个过程中 仅仅使用英语 不要使用中文等语言。因为运行的操作系统可能不支持中文等locale。
+
+
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 
 #----------------------------------------------------------
-export DLVersion=v0.1.29
+export DLVersion=v0.1.30
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -182,9 +185,11 @@ end
 
 function get_linux_distro
     #识别当前系统是否是快速安装脚本支持的系统
+    set -l osversion "Supported OS: ubuntu24.04 ubuntu26.04 debian13"
     set -l id (string match -r '^ID="?([^"]+)' < /etc/os-release)[2]
     set -l version (string match -r '^VERSION_ID="?([^"]+)' < /etc/os-release)[2]
-    log "step70124 distro: $id:$version"
+    log "step70124 os-release: $id:$version, $osversion"
+    sleep 1
     switch "$id:$version"
         case ubuntu:24.04
             echo ubuntu24
@@ -355,9 +360,9 @@ function __main__
 
     if true
         set -l distro (get_linux_distro)
-        log "step92999 Current distro: $distro"
+        #log "step92999 Current distro: $distro"
         if test $status -ne 0
-            log "Unsupported Linux distribution. Installation Script only supports Ubuntu24.04 Ubuntu26.04 Debian13."
+            log "Unsupported Linux distribution. "
             exit 60
         end
 
