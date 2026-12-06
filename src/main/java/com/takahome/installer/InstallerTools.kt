@@ -86,6 +86,8 @@ object InstallerTools {
 
     fun readInstallConfig(): InstallUserInputIfc {
 
+        fun printLine() = println("=".repeat(30))
+
 
         val profile = InstallAppIfc.curr
 
@@ -101,7 +103,7 @@ object InstallerTools {
         while (profile.pmCheckVolume()) {
 
             val maZH = "疑似与项目相关的podman volume被发现"
-            val ma = "Potential Podman volumes related to the project have been detected."
+            val title = "Potential Podman volumes related to the project have been detected."
 
             val mbZH =
                 "如果要继续使用本程序进行自动化的安装，则必须首先删除这些volumes。否则将退出安装程序。" +
@@ -118,7 +120,8 @@ object InstallerTools {
             val inputKey = "Confirm deletion? (yes/no): "
 
             println()
-            println(ma)
+            println(title)
+            printLine()
             println(mb)
 
             print(inputKey)
@@ -160,7 +163,7 @@ object InstallerTools {
 
             val optDir: File = findUserOptionDir()
 
-            val ma = "Please enter the installation directory."
+            val title = "Please enter the installation directory."
             /*
             当前用户需要对该目录有完整的操作权限。目录如果已经存在，则必须是空目录。
              */
@@ -177,7 +180,8 @@ object InstallerTools {
             val inputKey = "Installation directory: "
 
             println()
-            println(ma)
+            println(title)
+            printLine()
             println(mb)
 
             print(inputKey)
@@ -262,6 +266,7 @@ object InstallerTools {
 
             println()
             println("Please enter an integer as the service port.")
+            printLine()
             println(mb)
             print("Service port: ")
 
@@ -316,6 +321,7 @@ object InstallerTools {
 
             println()
             println("Please select the language.")
+            printLine()
             println("The languages currently supported by the system include: $langStr")
             print("Input the language index: ")
 
@@ -348,6 +354,7 @@ object InstallerTools {
 
             println()
             println("Please select the timezone.")
+            printLine()
             println("The system supports commonly used standard time zones. The current system time zone is '${zoneDefault.id}'.")
             print("timezone: ")
 
@@ -389,13 +396,15 @@ object InstallerTools {
                 "Requirements: 必须是http代理 或者 https代理. 格式类似 http://192.168.0.66:2345。不支持socks proxy等。" +
                         "如果不需要代理 不填写直接回车即可. $proxyDefaultStr"
 
-            val mb = "Requirements: Must be an HTTP or HTTPS proxy. The format should be similar to `http://192.168.0.66:2345`. " +
-                    "SOCKS proxies and other proxy types are not supported." +
-                    "\n" +
-                    "If no proxy is required, simply press Enter without entering anything."
+            val mb =
+                "Requirements: Must be an HTTP or HTTPS proxy. The format should be similar to `http://192.168.0.66:2345`. " +
+                        "SOCKS proxies and other proxy types are not supported." +
+                        "\n" +
+                        "If no proxy is required, simply press Enter without entering anything."
 
             println()
             println("Please enter the HTTPS proxy.")
+            printLine()
             println(mb)
             print("HTTPS proxy: ")
 
