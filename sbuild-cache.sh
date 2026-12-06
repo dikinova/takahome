@@ -21,7 +21,7 @@ echo step95094
 #这是防止发生锁的冲突。因为gradle目录会共享给容器中使用。多个gradle进程会导致冲突。
 ./gradlew --stop
 
-rm ./build/compose/* -rf
+rm ./build/compose/* -rf || true
 
 #./gradlew build --info
 

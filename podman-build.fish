@@ -73,10 +73,9 @@ end
 
 if true
     for i in (seq 1 10)
-        sleep 5s
         log "build sbuild-cache attempt: $i"
+        sleep 5s
         source ./tetc/print_env.fish
-
         bash ./sbuild-cache.sh
         and break
     end
