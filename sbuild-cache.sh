@@ -18,10 +18,34 @@ echo step26539
 
 echo step95094
 
-#./gradlew --stop
+#这是防止发生锁的冲突。因为gradle目录会共享给容器中使用。多个gradle进程会导致冲突。
+./gradlew --stop
+
+rm ./build/compose/* -rf
 
 #./gradlew build --info
 
-./gradlew build createDistributable --info
+#原来是安装jdk进行编译。后来发现fedora44不再有jdk21只能安装jdk25 于是在编译上导致兼容问题。
+# 干脆使用容器来进行编译来避免版本问题。
+#这里不要使用sudo 这个仅仅是编译 用完就删除容器。
+podman run --rm -it \
+    --userns=keep-id \
+    -e HOME=/home/builder \
+    -e GRADLE_USER_HOME=/home/builder/.gradle \
+    -v "$PWD:/workspace:Z" \
+    -v "$HOME/.gradle:/home/builder/.gradle:Z" \
+    -w /workspace \
+    docker.io/library/eclipse-temurin:21-jdk \
+    ./gradlew build createDistributable --info
+
+#sudo -E podman run --rm -it \
+#    -v "$PWD:/workspace:Z" \
+#    -w /workspace \
+#    docker.io/library/eclipse-temurin:21-jdk \
+#    ./gradlew build createDistributable --info
+
+
+
+#./gradlew build createDistributable --info
 
 date
