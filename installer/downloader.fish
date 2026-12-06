@@ -353,7 +353,7 @@ end
 
 function __main__
     log "=================================================="
-    log "takahome downloader DLVersion $DLVersion";
+    log "Takahome downloader version $DLVersion";
     log "=================================================="
     sleep 1s
 
