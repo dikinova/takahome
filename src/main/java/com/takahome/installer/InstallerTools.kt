@@ -389,7 +389,8 @@ object InstallerTools {
                 "Requirements: 必须是http代理 或者 https代理. 格式类似 http://192.168.0.66:2345。不支持socks proxy等。" +
                         "如果不需要代理 不填写直接回车即可. $proxyDefaultStr"
 
-            val mb = "Requirements: Must be an HTTP or HTTPS proxy. The format should be similar to `http://192.168.0.66:2345`. SOCKS proxies and other proxy types are not supported.\n" +
+            val mb = "Requirements: Must be an HTTP or HTTPS proxy. The format should be similar to `http://192.168.0.66:2345`. " +
+                    "SOCKS proxies and other proxy types are not supported." +
                     "\n" +
                     "If no proxy is required, simply press Enter without entering anything."
 
