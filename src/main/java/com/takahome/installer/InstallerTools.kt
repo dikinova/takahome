@@ -86,11 +86,9 @@ object InstallerTools {
 
     fun readInstallConfig(): InstallUserInputIfc {
 
-        fun printLine() = println("=".repeat(30))
-
+        fun printLine() = println("=".repeat(60))
 
         val profile = InstallAppIfc.curr
-
 
         val timeSpanA = 2.seconds.inWholeMilliseconds
 

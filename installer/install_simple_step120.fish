@@ -19,19 +19,19 @@ function user_start_database
 
     cd $tki_home_dir &&\
     ls ./
-    or exit 121
+    or exit 22
 
     if true
         #将database.env拷贝 不需要 restart.sh中已经处理。
         #cp ./database.env ./base/database.env
 
         sudo podman --version
-        or exit 121
+        or exit 29
 
         if not sudo podman network exists dbsedb-net
             #如果不判断 而是简单的重复创建 将报告错误
             sudo podman network create dbsedb-net
-            or exit 123
+            or exit 34
         end
 
         #todo 检测容器是否已经运行 如果已经运行 在通过用户交互 等待确认删除之后进行删除。否则只能停止安装。
@@ -53,9 +53,11 @@ function user_start_database
         #等待db等容器运行一段时间 服务完全初始化和启动
         log "step64061 base containers start end" &&\
         sleep 20s &&\
-        fish -c 'bash ./restart.sh'
+        log "step64061 app containers start begin" &&\
+        fish -c 'bash ./restart.sh' &&\
+        log "step64061 app containers start end"
 
-        or exit 124
+        or exit 59
 
     end
 
@@ -70,17 +72,17 @@ function print_info
         log "open takahome: http://localhost:$tki_port/takahome/public/hello"
     end
 
-    or exit 90
+    or exit 74
 end
 
 function check_hello
     require_env tki_port tki_port
 
     print_info
-
+    log "wait 20s to check hello"
     sleep 20s
     set -l result (curl -fsSL "http://localhost:$tki_port/takahome/hello")
-    or exit 74
+    or exit 84
 
     log "step47838 curl check hello ok"
 end
@@ -126,7 +128,7 @@ function wait_takahome_ready
     end
 
     log "Takahome startup timeout after 60 seconds." >&2
-    exit 85
+    exit 30
 end
 
 
