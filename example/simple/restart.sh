@@ -25,11 +25,15 @@ sudo chown -R "$TKH_USER:$TKH_USER" \
   "$TKH_HOME" \
   "$TKH_SAVE"
 
+
+cat database.env common.env takahome.env > ./etc/all.env
+
 #  --project-directory . \
 sudo podman compose \
-  --env-file database.env \
-  --env-file common.env \
-  --env-file takahome.env \
+  --env-file ./etc/all.env \
+#  --env-file database.env \
+#  --env-file common.env \
+#  --env-file takahome.env \
   up -d
 
 echo "TKH_HOME: $TKH_HOME"
