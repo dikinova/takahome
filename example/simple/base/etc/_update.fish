@@ -14,8 +14,9 @@ curl -X POST \
 
 or exit 11
 
-set solrSchema (cat ./solr/schema.json | string collect)
+set response (cat ./solr/schema.json)
 or exit 18
+set solrSchema (string collect $response)
 
 #schema
 curl -X POST \
@@ -26,8 +27,9 @@ curl -X POST \
 or exit 23
 
 
-set result (curl -s "$solrUrl/$solrCore/schema?wt=json" | string collect)
+set response (curl -s "$solrUrl/$solrCore/schema?wt=json")
 or exit 28
+set result (string collect $response)
 if not str_contains $result "chanid"
     echo $result
     exit 32

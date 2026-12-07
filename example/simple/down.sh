@@ -10,7 +10,6 @@ set +a
 #    command sudo -E "$@"
 #}
 
-
 #  --project-directory . \
 sudo podman compose \
   --env-file database.env \

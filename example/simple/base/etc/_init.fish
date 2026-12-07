@@ -97,6 +97,9 @@ if true
 
 end
 
+
+#todo 应该有更明确和严格的校验solr初始化的手段？如果初始化失败 在安装脚本中是否后反映出来？
+
 echo "step66863 init-services end"
 
 
