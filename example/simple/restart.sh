@@ -26,6 +26,7 @@ sudo chown -R "$TKH_USER:$TKH_USER" \
   "$TKH_SAVE"
 
 
+#当前的podman-compose不支持多个env-file option
 cat database.env common.env takahome.env > ./etc/all.env
 
 #  --project-directory . \

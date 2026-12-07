@@ -11,7 +11,7 @@ function __doc
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.51
+export DLVersion=v0.1.52
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -224,14 +224,10 @@ function get_linux_distro
 end
 
 function check_podman_version
-
     # 写fish脚本的函数 调用 podman --version 会打印出 podman version 4.9.3 之类 然后提取其版本内容 （三个整数）
-
     set -l result (podman --version)
     or eixt 94
-
     echo $result | grep 'podman version'
-
 end
 
 #----------------------------------------------------------
@@ -335,9 +331,9 @@ function user_fetch_takahome
         #奇怪的是 gradle网站似乎并不支持断线续传？！！！ 只能增加retry了
         #可能我看错了curl的输出 其实是支持的。
         export gradleUrl="https://services.gradle.org/distributions/$gradleFile" &&\
-        curl -fsSL --connect-timeout 33 --max-time 0 \
+        curl -fSL --connect-timeout 33 --max-time 0 \
             --retry 44 --retry-delay 5 \
-            -C - -o "$gradleFile" \
+            -O -C - \
             "$gradleUrl" &&\
         cp ./gradle*zip ./takahome/gradle/wrapper/ &&\
         #替换为相对路径 zip文件放在wrapper目录下即可

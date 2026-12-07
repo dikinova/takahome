@@ -74,7 +74,7 @@ function user_copy_simple_dir
         sudo podman rm takahome_tmp &&\
         sudo chown -R $tki_user:$tki_user . &&\
         #tki-user是1000 可能并非当前用户。比如debian root。
-        sudo chmod -R o+rX ./ &&\
+        sudo chmod -R o+rwX ./ &&\
         ls *.env &&\
         ls ./base/pgsql/*.yml &&\
         log "step50226 copy image simple dir. "

@@ -46,7 +46,7 @@ function user_start_database
         #解决办法是提前手动创建 避免podman自动创建。
         mkdir -p ./container/work ./container/user ./container/share &&\
         sudo chown -R $tkuser:$tkuser ./ &&\
-        sudo chmod -R o+rX ./ &&\
+        sudo chmod -R o+rwX ./ &&\
         #下面开始启动容器
         log "step64061 base containers start begin" &&\
         fish -c 'cd ./base && bash ./restart.sh && bash ./init.sh' &&\

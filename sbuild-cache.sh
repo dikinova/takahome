@@ -27,7 +27,7 @@ rm ./build/compose/* -rf || true
 
 #原来是安装jdk进行编译。后来发现fedora44不再有jdk21只能安装jdk25 于是在编译上导致兼容问题。
 # 干脆使用容器来进行编译来避免版本问题。
-#这里不要使用sudo 这个仅仅是编译 用完就删除容器。
+#这里不要使用sudo 这个仅仅是编译 用完就删除容器。gradle使用的三方类库jar会在特定目录之中保存下来。
 podman run --rm -it \
     --userns=keep-id \
     -e HOME=/home/builder \
