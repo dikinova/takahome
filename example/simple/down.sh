@@ -15,6 +15,6 @@ cat database.env common.env takahome.env > ./etc/all.env
 #  --project-directory . \
 #  --env-file common.env \
 #  --env-file takahome.env \
-sudo podman compose \
+sudo /usr/local/bin/podman-compose \
   --env-file ./etc/all.env \
   down --remove-orphans

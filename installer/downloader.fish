@@ -11,7 +11,7 @@ function __doc
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.52
+export DLVersion=v0.1.53
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -168,7 +168,7 @@ function check_software
     #这个程序可能给root安装的 所以必须使用sudo才能访问。
     and sudo podman --version
     #这里容易产生版本问题的是 podman-compose.这是python开发的，版本变化极快。也很不成熟。
-    and sudo podman compose version
+    and sudo /usr/local/bin/podman-compose version
     and log "step98331 all tools installed"
     and sleep 3
     or exit 50
@@ -185,7 +185,7 @@ function check_software
         end
 
         begin
-            set -g matched (sudo podman compose --version | string match -r '^podman-compose version.*')
+            set -g matched (sudo /usr/local/bin/podman-compose --version | string match -r '^podman-compose version.*')
             version_at_least matched 1 6 0
         end
         if test $status -ne 0
@@ -375,6 +375,8 @@ function __main__
     log "Takahome downloader version $DLVersion";
     log "=================================================="
     sleep 1s
+
+    export PATH=/usr/local/bin:$PATH
 
     if true
         #distro 的值就是函數 get_linux_distro 的輸出結果（stdout）。

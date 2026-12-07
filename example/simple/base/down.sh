@@ -14,7 +14,7 @@ echo PWD:$PWD
 
 # 因为podman-compose暂时不支持 project-directory的参数 需要将compose中的env相对路径改成相对compose文件的数值。
 #  --project-directory . \
-sudo podman compose --env-file ./database.env \
+sudo /usr/local/bin/podman-compose --env-file ./database.env \
   -f pgsql/compose.yml \
   -f redis/compose.yml \
   -f solr/compose.yml \

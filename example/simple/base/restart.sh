@@ -21,7 +21,7 @@ echo PWD:$PWD
 #podman无法支持将env-file指向父目录之中的文件。只能手动拷贝到当前目录然后执行。
 #  --project-directory . \
 #sudo -E
-sudo podman compose \
+sudo /usr/local/bin/podman-compose \
   --env-file ./database.env \
   -f pgsql/compose.yml \
   -f redis/compose.yml \
