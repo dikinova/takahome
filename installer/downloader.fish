@@ -11,7 +11,7 @@ function __doc
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.53
+export DLVersion=v0.1.54
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -39,6 +39,7 @@ function log
     #使用INS前缀是方便过滤查看
     echo INS (date '+[%Y-%m-%d %H:%M:%S]') $argv
 end
+
 function require_env
     #用来确保环境变量存在并且不是空字符串
     for name in $argv
@@ -372,11 +373,11 @@ end
 
 function __main__
     log "=================================================="
-    log "Takahome downloader version $DLVersion";
+    log "Takahome downloader version $DLVersion"
     log "=================================================="
     sleep 1s
 
-    export PATH=/usr/local/bin:$PATH
+#     export PATH=/usr/local/bin:$PATH
 
     if true
         #distro 的值就是函數 get_linux_distro 的輸出結果（stdout）。
