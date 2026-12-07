@@ -279,7 +279,7 @@ interface InstallAppIfc : UserInputHandleIfc {
 
              */
             val cmd = """
-                sudo podman-compose version
+                sudo /usr/local/bin/podman-compose --version
             """.trimIndent()
             val stdout = SysUtils.runFishFile(tmpScriptFile(cmd)).stdout
             val versionOk = versionAtLeast(
