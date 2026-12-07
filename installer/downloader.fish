@@ -11,7 +11,7 @@ function __doc
 end
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.55
+export DLVersion=v0.1.56
 
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
@@ -169,7 +169,7 @@ function check_software
     #这个程序可能给root安装的 所以必须使用sudo才能访问。
     and sudo podman --version
     #这里容易产生版本问题的是 podman-compose.这是python开发的，版本变化极快。也很不成熟。
-    and sudo /usr/local/bin/podman-compose version
+    and sudo /usr/local/bin/podman-compose --version
     and log "step98331 all tools installed"
     and sleep 3
     or exit 50
@@ -214,10 +214,12 @@ function get_linux_distro
 #             echo ubuntu24
         case ubuntu:26.04
 #             echo ubuntu26
-        case debian:13
+        case 'debian:13'
 #             echo debian13
         case fedora:44
 #             echo fedora44
+        case 'rocky:10.*'
+              #echo rocky:10
         case '*'
             #函數的 return 不能用來返回字符串，只能返回退出狀態碼。
             return 1
@@ -373,7 +375,7 @@ end
 
 function __main__
     log "=================================================="
-    log "Takahome downloader version $DLVersion"
+    log "Takahome downloader script, version $DLVersion"
     log "=================================================="
     sleep 1s
 
@@ -382,12 +384,11 @@ function __main__
     if true
         #distro 的值就是函數 get_linux_distro 的輸出結果（stdout）。
         set -l distro (get_linux_distro)
-        log "step92999 Current distro: $distro"
         if test $status -ne 0
-            log "Unsupported Linux distribution. "
+            log "Unsupported Linux distribution. $distro"
             exit 60
         end
-
+        log "step92999 Current distro: $distro"
     end
 
     log "check sudo"
