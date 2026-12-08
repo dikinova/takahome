@@ -40,7 +40,7 @@ set solrCore "taka_video"
 set solr_info "$solrUrl/admin/info/system"
 set solr_cores "$solrUrl/admin/cores?action=STATUS&wt=json"
 
-echo "init solr config"
+echo "step11063 init solr config"
 
 if true
 
