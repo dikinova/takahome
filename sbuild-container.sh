@@ -8,6 +8,20 @@ set -e
 
 echo step26539
 
+if (( 1 == 1 )); then
+
+  sudo rm -rf out*.tmp || true
+
+  sudo rm -rf tmp/tmp* || true
+
+  sudo rm -rf ./installer/build/* || true
+
+  sudo rm -rf ./build/* || true
+
+  ./gradlew clean
+
+fi
+
 
 #source tetc/java_version.sh
 
@@ -43,8 +57,6 @@ podman run --rm -it \
 #    -w /workspace \
 #    docker.io/library/eclipse-temurin:21-jdk \
 #    ./gradlew build createDistributable --info
-
-
 
 #./gradlew build createDistributable --info
 

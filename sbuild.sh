@@ -11,12 +11,11 @@ if (( 1 == 1 )); then
 
   sudo rm -rf ./build/* || true
 
-#  fish ./tetc/cleanup.fish
-
   ./gradlew clean
 
-
 fi
+
+#  fish ./tetc/cleanup.fish
 
 fish ./tetc/check_home_lan.fish
 
@@ -33,11 +32,6 @@ echo step26539
 ./gradlew printKotlinVersion
 
 ./gradlew --version
-
-echo step32813
-
-
-
 
 # 设置 JAVA_HOME 为 JDK 17
 # 确保 PATH 也更新

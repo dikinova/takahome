@@ -148,6 +148,12 @@ object InstallerTools {
                 }
             }
 
+            if (input.equals("jj")) {
+                removeVolumes()
+                continue
+            }
+
+
             when {
                 input.equals("yes", ignoreCase = true) -> {
                     removeVolumes()
