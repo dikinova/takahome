@@ -5,7 +5,7 @@ function __doc
     快速部署的整个过程中 仅仅使用英语 不要使用中文等语言。因为运行的操作系统可能不支持中文等locale。
 end
 #----------------------------------------------------------
-export DLVersion=v0.1.64
+export DLVersion=v0.1.65
 
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 set -g gradleFile "gradle-9.1.0-bin.zip"

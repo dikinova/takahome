@@ -10,7 +10,7 @@ import java.io.File
 import java.net.URI
 
 
-interface InstallAppIfc : UserInputHandleIfc {
+interface InstallAppIfc : UserInputHandleIfc, UserInputParaIfc {
 
     val version: String get() = "0.0.1"
 
@@ -210,6 +210,17 @@ interface InstallAppIfc : UserInputHandleIfc {
         }
     }
 
+    override val allDefault: Boolean
+        get() {
+            return when {
+                SimpleCommand._curr != null -> {
+                    SimpleCommand._curr!!.allDefault
+                }
+
+                else -> false
+            }
+        }
+
 
     private fun versionAtLeast(
         lines: List<String>,
@@ -352,6 +363,18 @@ pm_remove_volume
 
     }
 
+
+    fun DLVersion(): String {
+        val downFish = installTakaTakaDir.resolve("installer/downloader.fish")
+        check(downFish.exists()) { "err48856" }
+        val r = downFish.readText()
+            .lines()
+            .first { it.contains("export DLVersion=") }
+            .drop("export".length)
+            .trim()
+        return r
+    }
+
     companion object {
 
         const val RunLevel10_INIT = 10
@@ -462,18 +485,7 @@ pm_remove_volume
 
 
                 override fun readInstallConfig(): InstallUserInputIfc {
-                    return InstallerTools.readInstallConfig(object : UserInputParaIfc {
-                        override val allDefault: Boolean
-                            get() {
-                                return when {
-                                    SimpleCommand._curr != null -> {
-                                        SimpleCommand._curr!!.allDefault
-                                    }
-
-                                    else -> false
-                                }
-                            }
-                    })
+                    return InstallerTools.readInstallConfig(this)
                 }
 
 

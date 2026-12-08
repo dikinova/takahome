@@ -191,8 +191,9 @@ fun mainRun() {
     fun printInfo() {
         val msg = """
             
+${profile.DLVersion()}
+all-default: ${profile.allDefault}
 takahome dir: ${envIfc.tki_home_dir}            
-
 open takahome: 
 http://localhost:${envIfc.tki_port}/takahome/public/hello
             
