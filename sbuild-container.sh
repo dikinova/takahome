@@ -3,8 +3,8 @@ set -e
 
 echo step26539
 
-if (( 1 == 1 )); then
-
+if (( 1 == 0 )); then
+  echo hello
 
 fi
 
