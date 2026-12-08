@@ -78,11 +78,16 @@ end
 function check_hello
     require_env tki_port tki_port
 
+    set wanPort (math $tki_port + 1)
+
     print_info
     log "wait 20s to check hello"
     sleep 20s
     set -l result (curl -fsSL "http://localhost:$tki_port/takahome/hello")
     or exit 84
+
+    set -l result (curl -fsSL "http://localhost:$wanPort/takahome/public/hello")
+    or exit 90
 
     log "step47838 curl check hello ok"
 end

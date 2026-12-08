@@ -39,7 +39,6 @@ services:
     networks:
       - shared
 
-
     healthcheck:
       # 1. 检查指令：在容器内部通过 curl 请求健康检查接口
       test: [ "CMD-SHELL", "curl -f http://localhost:8080/takahome/public/api/ping || exit 1" ]
