@@ -21,6 +21,8 @@ services:
       - pgsql-data:/var/lib/postgresql/data
       #因为暂时不支持project-dir选项 故此处的路径都相对本yml文件
       - ./initdb:/docker-entrypoint-initdb.d
+    security_opt:
+      - label=disable
     networks:
       - shared
 

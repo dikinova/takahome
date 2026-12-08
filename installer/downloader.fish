@@ -1,18 +1,13 @@
 #!/usr/bin/env fish
 function __doc
     本脚本不会读写env文件 or json file.
-    ~/.takahome/installer.env
-    installer.jar会读取env文件。
     建議： 自定義退出碼盡量使用 1～125，避免與 Shell 或系統常用退出碼衝突。
-
     快速部署的整个过程中 仅仅使用英语 不要使用中文等语言。因为运行的操作系统可能不支持中文等locale。
-
-
 end
-# 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 #----------------------------------------------------------
-export DLVersion=v0.1.56
+export DLVersion=v0.1.57
 
+# 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
 #----------------------------------------------------------

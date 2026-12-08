@@ -14,6 +14,8 @@ services:
       - "${SOLR_SERVER_PORT}:8983"
     volumes:
       - solr-data:/var/solr
+    security_opt:
+      - label=disable
     networks:
       - shared
 

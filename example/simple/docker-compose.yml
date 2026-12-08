@@ -30,7 +30,8 @@ services:
       - ${TKH_SAVE}:/takahome/work/save
       - ${TKH_HOME}/share:/takahome/index
       - ${TKH_USER_DATA}:/takahome/user/user_data:ro
-
+    security_opt:
+      - label=disable
     command:
       - --prod
       - parser
@@ -76,7 +77,8 @@ services:
     volumes:
       - ./etc/nginx_lan_conf/default.conf:/etc/nginx/conf.d/default.conf:ro
       - ${TKH_HOME}/share:/takahome/index:ro
-
+    security_opt:
+      - label=disable
     depends_on:
       - takahome-app
     networks:
@@ -106,6 +108,8 @@ services:
       - "${TKH_WAN_PORT}:8080"
     volumes:
       - ./etc/nginx_public_conf/default.conf:/etc/nginx/conf.d/default.conf:ro
+    security_opt:
+      - label=disable
     depends_on:
       - takahome-app
       - nginx-lan

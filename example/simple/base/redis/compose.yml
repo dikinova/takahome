@@ -11,6 +11,8 @@ services:
       - "${REDIS_SERVER_PORT}:6379"
     volumes:
       - redis-data:/data
+    security_opt:
+      - label=disable
     command: redis-server --appendonly yes --requirepass ${TKH_PASSWORD}
 
     networks:

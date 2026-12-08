@@ -33,7 +33,10 @@ cat database.env common.env takahome.env > ./etc/all.env
 #  --env-file database.env \
 #  --env-file common.env \
 #  --env-file takahome.env \
+
+#暂时打开 verbose开关
 sudo /usr/local/bin/podman-compose \
+  --verbose \
   --env-file ./etc/all.env \
   up -d
 

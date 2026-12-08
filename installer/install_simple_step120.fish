@@ -44,7 +44,7 @@ function user_start_database
 
         #这是bind mount中会使用到的目录结构。该结构目录如果不存在会被podman以root创建，就会导致权限问题
         #解决办法是提前手动创建 避免podman自动创建。
-        mkdir -p ./container/work ./container/user ./container/share &&\
+        mkdir -p ./container/{work,user,share,index} &&\
         sudo chown -R $tkuser:$tkuser ./ &&\
         sudo chmod -R o+rwX ./ &&\
         #下面开始启动容器
