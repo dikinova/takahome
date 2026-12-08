@@ -17,20 +17,33 @@ import picocli.CommandLine
 
 
  */
+
+
+/*
+为这个picocli subcmd增加一个 --abc 这样的选项 如何写
+ */
 @CommandLine.Command(
     name = "simple",
     description = ["simple management"]
 )
 class SimpleCommand : Runnable {
 
+    @CommandLine.Option(
+        names = ["--all-default"],
+        description = ["Enable abc option"]
+    )
+    var allDefault: Boolean = false
+
+
     override fun run() {
-//        CommandLine.usage(this, System.out)
+        _curr = this
 
-
-//        downloadInstallScripts()
-
-        InstallAppIfc.curr = InstallAppIfc.prodProfile(subcmd= SubCmdType.simple)
+        InstallAppIfc.curr = InstallAppIfc.prodProfile(subcmd = SubCmdType.simple)
 
         mainRun()
+    }
+
+    companion object {
+        lateinit var _curr: SimpleCommand
     }
 }
