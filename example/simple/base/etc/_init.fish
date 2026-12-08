@@ -74,12 +74,14 @@ if true
     # 6. 查看 Solr 系統信息
     echo "cmd: curl -s $solr_info"
     curl -s "$solr_info" | head -222
-    or exit 77
+    set response (curl -fsS "$solr_info")
+    or exit 78
     echo
 
     # 7. 查看 Solr Core 信息
     echo "cmd: curl -s $solr_cores"
     curl -s "$solr_cores" | head -222
+    set response (curl -fsS "$solr_cores")
     or exit 88
     echo
 
@@ -88,12 +90,14 @@ end
 if true
 
     source ./etc/_create_core.fish
+    or exit 91
 
 end
 
 if true
 
     source ./etc/_update.fish
+    or exit 98
 
 end
 

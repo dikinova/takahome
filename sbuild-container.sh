@@ -1,11 +1,6 @@
 #!/bin/bash
 set -e
 
-#rm -f out*.tmp
-#rm -f tmp/tmp*
-
-#fish tetc/check_home_lan.fish
-
 echo step26539
 
 if (( 1 == 1 )); then
@@ -35,9 +30,6 @@ echo step95094
 #这是防止发生锁的冲突。因为gradle目录会共享给容器中使用。多个gradle进程会导致冲突。
 ./gradlew --stop
 
-rm ./build/compose/* -rf || true
-
-#./gradlew build --info
 
 #原来是安装jdk进行编译。后来发现fedora44不再有jdk21只能安装jdk25 于是在编译上导致兼容问题。
 # 干脆使用容器来进行编译来避免版本问题。
@@ -52,11 +44,6 @@ podman run --rm -it \
     docker.io/library/eclipse-temurin:21-jdk \
     ./gradlew clean build createDistributable --info
 
-#sudo -E podman run --rm -it \
-#    -v "$PWD:/workspace:Z" \
-#    -w /workspace \
-#    docker.io/library/eclipse-temurin:21-jdk \
-#    ./gradlew build createDistributable --info
 
 #./gradlew build createDistributable --info
 
