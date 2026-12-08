@@ -30,7 +30,7 @@ or exit 23
 set response (curl -s "$solrUrl/$solrCore/schema?wt=json")
 or exit 28
 set result (string collect $response)
-if not str_contains $result "chanid"
+if not str_contains "$result" "chanid"
     echo $result
     exit 32
 end

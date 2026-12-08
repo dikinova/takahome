@@ -15,7 +15,7 @@ if not str_contains "$result" "$solrCore"
     or exit 15
     set result (string collect $response)
 
-    if not str_contains $result '"status":0'
+    if not str_contains "$result" '"status":0'
         echo "err95237 status bad"
         echo "$result" | head -111
         exit 11
