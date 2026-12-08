@@ -5,7 +5,7 @@ function __doc
     快速部署的整个过程中 仅仅使用英语 不要使用中文等语言。因为运行的操作系统可能不支持中文等locale。
 end
 #----------------------------------------------------------
-export DLVersion=v0.1.59
+export DLVersion=v0.1.60
 
 # 这个文件为了可靠性 不可太复杂。控制在 500行 之内。
 set -g gradleFile "gradle-9.1.0-bin.zip"
@@ -165,9 +165,9 @@ function check_software
     and sudo podman --version
     #这里容易产生版本问题的是 podman-compose.这是python开发的，版本变化极快。也很不成熟。
     and sudo /usr/local/bin/podman-compose --version
-    and log "step98331 all tools installed"
+    and log "step98331 java, podman, podman-compose installed"
     and sleep 3
-    or exit 50
+    or exit 70
 
     if false
         #这个函数和功能已经迁移到kt代码之中。
@@ -191,11 +191,7 @@ function check_software
     end
 
     # fish实现一个函数。参数之一是（字符串）数组 获取其中的 abcdefg开头的行。从中解析 12.34.56 这样的类似版本号的整数数值 分别是 _ma _mi _pa。函数第二个参数是 ma 第三个参数是mi 分别跟三个整数比较。返回是否版本不低于参数指定的版本
-
-
-
 end
-
 
 function get_linux_distro
     #识别当前系统是否是快速安装脚本支持的系统

@@ -8,7 +8,8 @@
 
 # 使用 Ubuntu LTS 基础镜像（更稳定）
 # 这个hash使用的是 amd64平台的版本。正式版本中应该去掉hash以适用不同的平台。这个版本大约是20260916发布的。
-FROM ubuntu:24.04@sha256:69cecf4bbf72d2d44a9eef1b71fb98c7fb973d78af11399deccef19beb008ad9
+#FROM ubuntu:24.04@sha256:69cecf4bbf72d2d44a9eef1b71fb98c7fb973d78af11399deccef19beb008ad9
+FROM ubuntu:24.04
 
 #docker run --rm <基础镜像名> whoami , docker run --rm ubuntu:24.04 whoami
 # 可以看到缺省用户是root
