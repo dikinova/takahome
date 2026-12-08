@@ -1,20 +1,34 @@
 #!/bin/bash
 set -e
 
-rm -f out*.tmp || true
+if (( 1 == 1 )); then
 
-rm -f tmp/tmp* || true
+  sudo rm -rf out*.tmp || true
+
+  sudo rm -rf tmp/tmp* || true
+
+  sudo rm -rf ./installer/build/* || true
+
+  sudo rm -rf ./build/* || true
+
+#  fish ./tetc/cleanup.fish
+
+  ./gradlew clean
+
+
+fi
 
 fish ./tetc/check_home_lan.fish
 
 echo step26539
 
-
 #source ./tetc/java_version.sh
 
 #./gradlew --stop
 
-fish ./tetc/cleanup.fish
+
+
+
 
 ./gradlew printKotlinVersion
 
@@ -33,6 +47,6 @@ echo step32813
 echo step95094
 
 
-./gradlew clean build createDistributable --info
+./gradlew build createDistributable --info
 
 date

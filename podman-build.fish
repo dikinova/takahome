@@ -77,7 +77,7 @@ if true
         log "build sbuild-cache attempt: $i"
         sleep 5s
         source ./tetc/print_env.fish
-        bash ./sbuild-cache.sh
+        bash ./sbuild-container.sh
         and break
     end
     or exit 61

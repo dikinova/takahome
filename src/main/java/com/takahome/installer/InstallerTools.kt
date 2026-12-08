@@ -84,7 +84,7 @@ object InstallerTools {
     }
 
 
-    fun readInstallConfig(para: IUserInputParaIfc): InstallUserInputIfc {
+    fun readInstallConfig(para: UserInputParaIfc): InstallUserInputIfc {
 
         fun printLine() = println("=".repeat(60))
 
@@ -506,6 +506,6 @@ object InstallerTools {
 
 }
 
-interface IUserInputParaIfc {
-    val allDefault: Boolean get() = false
+interface UserInputParaIfc {
+    val allDefault: Boolean
 }

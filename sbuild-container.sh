@@ -36,7 +36,7 @@ podman run --rm -it \
     -v "$HOME/.gradle:/home/builder/.gradle:Z" \
     -w /workspace \
     docker.io/library/eclipse-temurin:21-jdk \
-    ./gradlew build createDistributable --info
+    ./gradlew clean build createDistributable --info
 
 #sudo -E podman run --rm -it \
 #    -v "$PWD:/workspace:Z" \

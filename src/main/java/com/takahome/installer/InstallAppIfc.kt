@@ -4,6 +4,7 @@ import com.takahome.installer.EtcUtils.never2
 import com.takahome.installer.EtcUtils.tmpScriptFile
 import com.takahome.installer.InstallerTools.findUserOptionDir
 import com.takahome.installer.SysUtils.userHomeDir
+import com.takahome.installer.etc.SimpleCommand
 import com.takahome.installer.etc.TimeZoneUtils
 import java.io.File
 import java.net.URI
@@ -461,7 +462,18 @@ pm_remove_volume
 
 
                 override fun readInstallConfig(): InstallUserInputIfc {
-                    return InstallerTools.readInstallConfig()
+                    return InstallerTools.readInstallConfig(object : UserInputParaIfc {
+                        override val allDefault: Boolean
+                            get() {
+                                return when {
+                                    SimpleCommand._curr != null -> {
+                                        SimpleCommand._curr!!.allDefault
+                                    }
+
+                                    else -> false
+                                }
+                            }
+                    })
                 }
 
 

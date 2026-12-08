@@ -44,6 +44,6 @@ class SimpleCommand : Runnable {
     }
 
     companion object {
-        lateinit var _curr: SimpleCommand
+        var _curr: SimpleCommand? = null
     }
 }
