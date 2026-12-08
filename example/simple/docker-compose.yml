@@ -30,6 +30,7 @@ services:
       - ${TKH_SAVE}:/takahome/work/save
       - ${TKH_HOME}/share:/takahome/index
       - ${TKH_USER_DATA}:/takahome/user/user_data:ro
+    #某些系统比如rocky启用了selinux。该选项是关闭selinux对容器的控制。
     security_opt:
       - label=disable
     command:
@@ -75,10 +76,10 @@ services:
     ports:
       - "${TKH_LAN_PORT}:8080"
     volumes:
-      - ./etc/nginx_lan_conf/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - ${TKH_HOME}/share:/takahome/index:ro
-    security_opt:
-      - label=disable
+      - ./etc/nginx_lan_conf/default.conf:/etc/nginx/conf.d/default.conf:ro,z
+      - ${TKH_HOME}/share:/takahome/index:ro,z
+#    security_opt:
+#      - label=disable
     depends_on:
       - takahome-app
     networks:
@@ -107,9 +108,9 @@ services:
     ports:
       - "${TKH_WAN_PORT}:8080"
     volumes:
-      - ./etc/nginx_public_conf/default.conf:/etc/nginx/conf.d/default.conf:ro
-    security_opt:
-      - label=disable
+      - ./etc/nginx_public_conf/default.conf:/etc/nginx/conf.d/default.conf:ro,z
+#    security_opt:
+#      - label=disable
     depends_on:
       - takahome-app
       - nginx-lan

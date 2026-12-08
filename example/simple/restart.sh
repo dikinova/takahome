@@ -12,7 +12,6 @@ set +a
 #    command sudo -E "$@"
 #}
 
-
 echo "TKH_HOME: $TKH_HOME"
 echo "TKH_LAN_PORT:$TKH_LAN_PORT"
 
@@ -35,8 +34,9 @@ cat database.env common.env takahome.env > ./etc/all.env
 #  --env-file takahome.env \
 
 #暂时打开 verbose开关
+#  --verbose \
+
 sudo /usr/local/bin/podman-compose \
-  --verbose \
   --env-file ./etc/all.env \
   up -d
 

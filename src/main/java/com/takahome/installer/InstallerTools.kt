@@ -113,7 +113,7 @@ object InstallerTools {
                         "\n" +
                         "If you are an advanced user who has customized the database system and wish to handle this issue manually, please enter 'no'." +
                         "\n" +
-                        "If you are a regular user, deleting these volumes will not result in any data loss. Please enter 'yes'.)"
+                        "If you are a regular user, deleting these volumes will not result in any data loss. Please enter 'yes'."
 
             val inputKey = "Confirm deletion? (yes/no): "
 
@@ -325,6 +325,11 @@ object InstallerTools {
 
             val input = readLine()
                 ?: throw RuntimeException("Console input has ended.")
+
+            if (input.equals("jj")) {
+                language = LangItemObj.langs[1 - 1]
+                continue
+            }
 
             val value = input.trim().toIntOrNull()
 
