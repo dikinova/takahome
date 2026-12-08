@@ -51,10 +51,10 @@ function user_start_database
         log "step64061 base containers start begin" &&\
         #sudo 的認證有效期不是保存在 fish 進程內，而是由 sudo 的 timestamp 機制管理，通常以用戶和終端（TTY）等因素區分。
         #子shell也在sudo有效期内。
-        fish -c 'cd ./base && bash ./restart.sh && bash ./init.sh' &&\
+        fish -c 'cd ./base && bash ./restart.sh && sleep 10s && bash ./init.sh' &&\
         #等待db等容器运行一段时间 服务完全初始化和启动
         log "step64061 base containers start end" &&\
-        sleep 20s &&\
+        sleep 30s &&\
         log "step64061 app containers start begin" &&\
         fish -c 'bash ./restart.sh' &&\
         log "step64061 app containers start end"

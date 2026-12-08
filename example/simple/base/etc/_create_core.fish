@@ -14,7 +14,7 @@ if not str_contains "$result" "$solrCore"
     set response (curl -fsSL "$solrUrl/admin/cores?action=CREATE&name=$solrCore&instanceDir=$solrCore&configSet=_default")
     or exit 15
     set result (string collect $response)
-
+    #注意变量的传递 一定用双引号。否则可能被空格分割成多个变量。
     if not str_contains "$result" '"status":0'
         echo "err95237 status bad"
         echo "$result" | head -111

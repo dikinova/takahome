@@ -67,12 +67,9 @@ if false
     or exit 45
 end
 
-# if true
-#     bash ./sbuild-cache.sh
-#     or exit 49
-# end
-
 if true
+    source ./tetc/cleanup2.fish
+
     for i in (seq 1 10)
         log "build sbuild-container attempt: $i"
         sleep 5s

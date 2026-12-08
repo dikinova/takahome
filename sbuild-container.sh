@@ -5,15 +5,6 @@ echo step26539
 
 if (( 1 == 1 )); then
 
-  sudo rm -rf out*.tmp || true
-
-  sudo rm -rf tmp/tmp* || true
-
-  sudo rm -rf ./installer/build/* || true
-
-  sudo rm -rf ./build/* || true
-
-  ./gradlew clean
 
 fi
 
@@ -42,9 +33,9 @@ podman run --rm -it \
     -v "$HOME/.gradle:/home/builder/.gradle:Z" \
     -w /workspace \
     docker.io/library/eclipse-temurin:21-jdk \
-    ./gradlew clean build createDistributable --info
+    ./gradlew build createDistributable --info
 
 
 #./gradlew build createDistributable --info
 
-date
+#date

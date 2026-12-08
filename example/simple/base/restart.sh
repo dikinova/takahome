@@ -28,7 +28,7 @@ sudo /usr/local/bin/podman-compose \
   -f solr/compose.yml \
   up -d
 
-sleep 10s
+sleep 1s
 
 if (( 1 == 0 )); then
 
@@ -40,7 +40,7 @@ if (( 1 == 0 )); then
 fi
 
 
-sleep 3s
+sleep 5s
 
 #删除之 防止增加维护困难。
 rm -rf ./database.env
