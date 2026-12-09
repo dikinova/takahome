@@ -14,10 +14,10 @@ import com.takahome.server.main.startTakaServer
 import com.takahome.server.p30service.etc.app_work_tmp_dir
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.appPara
-import com.takahome.server.p33download.user_data.zqd.app_ssh_params
+import com.takahome.server.p33download.user_data.zdkn.appSshParams
 //import com.takahome.server.p33download.user_data.zqd.app_ssh_params_NN
-import com.takahome.server.p33download.user_data.zqd.app_ssh_params_NN_
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
+import com.takahome.server.p33download.user_data.zdkn.app_ssh_params_NN_
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.channel.channelListVideos
 import com.takahome.server.p33download.ytdlp.list.plistListVideos
 import com.takahome.server.p33download.ytdlp.video.ssh_simple_run
@@ -117,7 +117,7 @@ suspend fun testRunTestCheckers(
         when {
             tc.cmd != null -> {
                 val ssr = when {
-                    app_ssh_params != null -> {
+                    appSshParams != null -> {
                         val ssr = ssh_simple_run(cmd = tc.cmd!!, params = app_ssh_params_NN_)
                         ssr
                     }
@@ -182,7 +182,7 @@ object TestUtils {
     fun download_yvid_json(yvid: String): ITestChecker {
         return object : ITestChecker {
             override fun run(): String? {
-                val dr = IYtdlpDownloader.default().videoDownloadSingleJson(
+                val dr = YtdlpDownloaderIfc.default().videoDownloadSingleJson(
                     yvid = yvid
                 )
 
@@ -198,7 +198,7 @@ object TestUtils {
     fun download_video_simple_a(yvid: String): ITestChecker {
         return object : ITestChecker {
             override fun run(): String? {
-                val dr = IYtdlpDownloader.default().videoDownloadSingleSimpleA(
+                val dr = YtdlpDownloaderIfc.default().videoDownloadSingleSimpleA(
                     yvid = yvid
                 )
 
@@ -215,7 +215,7 @@ object TestUtils {
     fun download_channel(chanId: String): ITestChecker {
         return object : ITestChecker {
             override fun run(): String? {
-                val res = IYtdlpDownloader.default().channelListVideos(
+                val res = YtdlpDownloaderIfc.default().channelListVideos(
                     object : ChannelVideoReqIfc {
                         override val channel_id: String
                             get() = chanId
@@ -235,7 +235,7 @@ object TestUtils {
     fun download_plist(plistId: String): ITestChecker {
         return object : ITestChecker {
             override fun run(): String? {
-                val res = IYtdlpDownloader.default().plistListVideos(
+                val res = YtdlpDownloaderIfc.default().plistListVideos(
                     PListParaIfc.simpleA(plistId = plistId)
                 )
 

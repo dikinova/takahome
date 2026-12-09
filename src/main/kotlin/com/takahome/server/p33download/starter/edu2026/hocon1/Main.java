@@ -19,8 +19,6 @@ public class Main {
 
         ConfigObject plugins = config.getObject("plugins");
 
-//        plugins.forEach((k,v)=>{});
-
         plugins.forEach((k, v) -> {
             String pluginName = k;// entry.getKey();
 

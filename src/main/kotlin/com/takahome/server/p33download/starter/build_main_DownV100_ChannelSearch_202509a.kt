@@ -3,22 +3,22 @@ package com.takahome.server.p33download.starter
 import com.dkn.jvm.bcommon.app_is_prod
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p30service.etc.app_work_save_dir
-import com.takahome.server.p33download.ISearchDownV100VideoPara
-import com.takahome.server.p33download.app_user_para
+import com.takahome.server.p33download.SearchDownV100VideoParaIfc
+import com.takahome.server.p33download.appUserPara
 import com.takahome.server.p33download.pojo.ChanId
 import java.io.File
 import java.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.toJavaDuration
 
-fun search_chanel_频道内视频搜索_2025L(jobpara: IJobPara?): ISearchDownV100VideoPara {
+fun search_chanel_频道内视频搜索_2025L(jobPara: IJobPara?): SearchDownV100VideoParaIfc {
 
     val N = if (app_is_prod) Int.MAX_VALUE else 2
     val cidsa: List<ChanId> = emptyList()
 
-    val phraseL = app_user_para.downloadPhrases.first { it.name == "L" }
+    val phraseL = appUserPara.downloadPhrases.first { it.name == "L" }
 
-    return object : ISearchDownV100VideoPara {
+    return object : SearchDownV100VideoParaIfc {
         override val max_recent_videos_cnt: Int = phraseL.v_count!!
         override val dateafter_days: Int = phraseL.v_date_after!!
 
@@ -27,8 +27,8 @@ fun search_chanel_频道内视频搜索_2025L(jobpara: IJobPara?): ISearchDownV1
          */
 
         override val job_v下载时间限制: Duration =
-            if (jobpara != null) {
-                jobpara.v下载总时间限制毫秒.milliseconds.toJavaDuration()
+            if (jobPara != null) {
+                jobPara.v下载总时间限制毫秒.milliseconds.toJavaDuration()
             } else {
                 Duration.ZERO
             }
@@ -40,7 +40,7 @@ fun search_chanel_频道内视频搜索_2025L(jobpara: IJobPara?): ISearchDownV1
         似乎应该改成用户级别的配置？
          */
         override val job_search_download_video_bytes: Long? =
-            jobpara?.v下载总字节限制// app_cfg_search_download_video_bytes_PhraseL()
+            jobPara?.v下载总字节限制// app_cfg_search_download_video_bytes_PhraseL()
         override val destdir_jobv100: File = app_work_save_dir()
 
     }

@@ -12,8 +12,8 @@ import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p30service.etc.app_plist_dir
 import com.takahome.server.p33download.PListLine
-import com.takahome.server.p33download.user_data.zac.plist_load_all_PListMeta
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
+import com.takahome.server.p33download.user_data.zxxx.plist_load_all_PListMeta
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.list.plistListVideos
 import com.takahome.server.p33download.zetc.channel_tool.rate_limit_default_500KB
 import java.io.File
@@ -50,7 +50,7 @@ fun fdown_plist(file: File, res: Int, limit: Int = Int.MAX_VALUE) {
     val plists: List<PListLine> = parse_PListMD_file(file, downloaded_plmeta.keys, limit)
 
     plists.forEach { plist ->
-        val vps: List<PQueryListItem> = IYtdlpDownloader.default().plistListVideos(
+        val vps: List<PQueryListItem> = YtdlpDownloaderIfc.default().plistListVideos(
             object : PListParaIfc {
             override val max_downloads: Int = 100
             override val plist_id: String = plist.ypid

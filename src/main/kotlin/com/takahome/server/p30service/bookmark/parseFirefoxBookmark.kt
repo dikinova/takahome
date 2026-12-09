@@ -13,10 +13,10 @@ import com.dkn.jvm.dcommon.AT2
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.dcommon.ATAssert
 import com.dkn.jvm.ytbtool.*
-import com.takahome.server.p33download.app_user_para
+import com.takahome.server.p33download.appUserPara
 import com.takahome.server.p33download.user_data.bookmark.FFBKData
-import com.takahome.server.p33download.user_data.zqd.VideoResolution
-import com.takahome.server.p33download.user_data.zqd.VideoResolution.Companion.toVideoRes
+import com.takahome.server.p33download.user_data.zdkn.VideoResolution
+import com.takahome.server.p33download.user_data.zdkn.VideoResolution.Companion.toVideoRes
 import kotlinx.serialization.json.decodeFromStream
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
@@ -293,7 +293,7 @@ c-2024_ytb_r-1080
 
     }
 
-    val userAudioTags = app_user_para.firefox_audio_tags
+    val userAudioTags = appUserPara.firefox_audio_tags
     ytbIdMap.forEach { id: YtbIdJava, item: FFBookMarkItem ->
         val _tks = item.split_tag_tokens()
         id.tmpTagStar = item.tag_star()

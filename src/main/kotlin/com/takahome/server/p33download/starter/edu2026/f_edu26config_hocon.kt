@@ -8,7 +8,7 @@ import com.takahome.server.p33download.DownloadPhraseConfig
 import com.takahome.server.p33download.DownloadPhraseType
 import com.takahome.server.p33download.f_DownVideo_200
 import com.takahome.server.p33download.user_data.parser.parse_VListMd_ctt_toYtbUrlItem
-import com.takahome.server.p33download.user_data.zqd.VideoResolution
+import com.takahome.server.p33download.user_data.zdkn.VideoResolution
 import com.typesafe.config.ConfigFactory
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.hocon.Hocon

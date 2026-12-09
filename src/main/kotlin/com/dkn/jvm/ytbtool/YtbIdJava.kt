@@ -8,7 +8,7 @@ import com.dkn.common.acommon.ytb.to_yid_original
 import com.dkn.dkmp.ytb.YvidLen
 import com.dkn.dkmp.ytb.www_youtube_com_watch
 import com.takahome.server.p33download.user_data.bookmark.IYtbIdFFBKMeta
-import com.takahome.server.p33download.user_data.zqd.VideoResolution
+import com.takahome.server.p33download.user_data.zdkn.VideoResolution
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 

@@ -7,15 +7,15 @@ import com.dkn.common.acommon.size_1MB
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p33download.*
 import com.takahome.server.p33download.pojo.ChanId
-import com.takahome.server.p33download.user_data.zac.UserDataServiceImplA
-import com.takahome.server.p33download.user_data.zac.load_job_chans
-import com.takahome.server.p33download.user_data.zqd.VideoResolution.Companion.toVideoRes
+import com.takahome.server.p33download.user_data.zxxx.UserDataServiceImplA
+import com.takahome.server.p33download.user_data.zxxx.load_job_chans
+import com.takahome.server.p33download.user_data.zdkn.VideoResolution.Companion.toVideoRes
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.toJavaDuration
 
 
-fun fulldownload_build_para_2025PhraseChan(jpara: IJobPara?): ISearchDownV100VideoPara {
+fun fulldownload_build_para_2025PhraseChan(jpara: IJobPara?): SearchDownV100VideoParaIfc {
     /*
     这是一个示例 可以将指定的一些频道的大量的视频都下载下来。
     每个月流量用不完的时候 可以用这个方法下载较多的数据。

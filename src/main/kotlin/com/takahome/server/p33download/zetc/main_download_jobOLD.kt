@@ -12,11 +12,11 @@ import com.dkn.jvm.dcommon.AT3
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.app_run_autotest
-import com.takahome.server.p33download.f_autotest_simple_testurl
+import com.takahome.server.p33download.autotestSimpleTestUrl
 import com.takahome.server.p33download.starter.fulldownload_build_para_2025PhraseChan
 import com.takahome.server.p33download.starter.search_chanel_频道内视频搜索_2025L
 import com.takahome.server.p33download.user_data.app_video_bytes_OneDayDownloadLimit
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.channel.ytb_search_channel_自动根据频道列表搜索下载_策略V100
 import com.takahome.server.p33download.ytdlp.list.ytb_down_PListMeta
 import com.takahome.server.p33download.zetc.channel_tool.f_DemoChannelTool_run
@@ -36,14 +36,14 @@ fun main_download_jobOLD() {
             logDownPhrase("AutoTest") {
                 checkSiteOverseaConnection()
 
-                f_autotest_simple_testurl()
+                autotestSimpleTestUrl()
 
                 f_DemoChannelTool_run()
             }
 
             if (true) {
                 logDownPhrase("DownPLists") {
-                    IYtdlpDownloader.default().ytb_down_PListMeta()
+                    YtdlpDownloaderIfc.default().ytb_down_PListMeta()
                 }
             }
 

@@ -13,12 +13,10 @@ import com.takahome.server.p33download.starter.app_timer_scheduler_fast
 import com.takahome.server.p33download.starter.app_timer_scheduler_slow
 import com.takahome.server.p33download.starter.app_timer_scheduler_veryslow
 import com.takahome.server.p33download.ytdlp.video.fgen_small_mp4
-import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration.Companion.minutes
 
-fun main_downloader_jobs(
-) {
+fun main_downloader_jobs() {
 
     /*
     ScheduledExecutorService中 scheduleAtFixedRate其中的任务 如何统一记录其中抛出的异常到日志中
@@ -28,7 +26,7 @@ If any execution of the task encounters an exception, subsequent executions are 
 
 一旦任务抛出异常，后续的执行会被抑制（停止）。
      */
-    val fast= app_timer_scheduler_fast
+    val fast = app_timer_scheduler_fast
 
     f_L_Database()
 

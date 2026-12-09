@@ -278,40 +278,14 @@ fun startTakaServer(starterPara: AppStarterParaIfc) {
                         run3 -> {
 
 
-                            //                            _app_ctx_run_level = EStartLevel.level100_fast
-
-                            //                            MyAppContext._app_ctx = MyAppContext(
-                            //                                fetch_files_url = WebClient.demo_35_fileurl,
-                            //                            )
-
                             L必要的初始化检查@ run {
-                                //检查 piper是否正确安装
-                                //                                val f =
-                                //                                    TTSLib.gen_tts_m4a_audio_file(IDkSingleBookBuilder.dkbm_TheLittlePrince.book_tts_title!!)
-                                //                                f.delete()
 
-                                //检查 jkj是否正确mount
-                                //                                assert(app_jkj_target_dir().exists()) { "err41273" }
-
-                                //初始化para数据
-                                //                                assert(app_para.downMaxRate >= 0) { "err15301" }
-
-                                //提前将全局变量初始化。防止并发的方式进行初始化。
-                                //                                assert(app_ctx.repo_service.core_FGoodmp4.isNotEmpty()) { "err29000" }
 
                             }
 
-                            //                            run {
-                            ////                                fgen_books_202501()
-                            ////                                AT.fail()
-                            //                            }
 
                             main_init_kmp()
 
-
-                            //                            main_gui_app()
-
-                            //                            mybeep()
                         }
 
                         else -> {
@@ -415,9 +389,6 @@ private fun buildInitCommonPara(startDownloader: Boolean): InitCommonParaIfc {
     }
 }
 
-//kotlin如何獲取當前user id
-
-
 fun getCurrentUserId(): Int {
     val process = ProcessBuilder("id", "-u")
         .redirectErrorStream(true)
@@ -430,10 +401,6 @@ fun getCurrentUserId(): Int {
 
     return output.toInt()
 }
-
-//fun com.takahome.installer.main() {
-//    println("UID = ${getCurrentUserId()}")
-//}
 
 
 fun writeStampFile() {

@@ -12,7 +12,7 @@ import com.takahome.server.p30service.pgsql.JdbcPara
 import com.takahome.server.p30service.redis.AppRedisConfig
 import com.takahome.server.p33download.starter.v元数据查询损耗
 import com.takahome.server.p33download.user_data.config.UserConfigJson
-import com.takahome.server.p33download.user_data.zqd.VideoResolution.Companion.toVideoRes
+import com.takahome.server.p33download.user_data.zdkn.VideoResolution.Companion.toVideoRes
 import com.takahome.server.p35parser.meili.MeiliParaIfc
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -121,6 +121,10 @@ class AppConfigJson(
      */
     val url_public_prefix: String = "",
 
+    /*
+    这是什么作用？
+
+     */
     val url_lan_prefix: String = "",
 
     /*
@@ -195,9 +199,13 @@ class AppConfigJson(
         "https://9.9.9.9",
         "https://94.140.14.14",
         "https://185.222.222.222",
+        "https://www.youtube.com",
+        "https://www.google.com",
+        "https://www.bing.com",
+        "https://www.baidu.com",
     ),
 
-    val sys_para_ytdlp_verbose: Boolean = false,
+    val sys_para_ytdlp_verbose: Boolean = true,
 
     //span下载时间的开始时刻 小时
     val sys_para_span_star_default: Int = 3,

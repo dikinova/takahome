@@ -7,24 +7,24 @@
 
 
 {
-  "version": "0.5",
+  "version": "0.1",
 
   "database": {
     "jdbcUrl": "jdbc:postgresql://localhost:5432/takahome_app_prod",
-    "username": "takahome",
-    "password": "HelloHarry123"
+//    "username": "takahome",
+//    "password": "HelloHarry123"
   },
 
   "redis": {
-    "address": "redis://localhost:5433",
-    "password": "HelloHarry123"
+    "url": "redis://localhost:5433",
+//    "password": "HelloHarry123"
   },
   "solr_url": "http://127.0.0.1:5434/solr",
 
 
   "http_proxy": {
-    "host": "192.168.8.80",
-    "port": 7894
+    "url": "http://192.168.8.80:7894",
+//    "port": 7894
   },
 
 //    "ssh": [
@@ -47,15 +47,17 @@
 
 
 
-  "resolution": 480,
-  "videoSizeLimit": "200M",
+//  "resolution": 480,
+  "video_size_limit": "200M",
 
-  "loopStart": 20,
-  "v每日总下载字节配额": 140018240,
-  "downMaxRate": 300000,//1M速度
-  "downMinRate": 300000,
-  "url_public_prefix": "http://192.168.8.3:8080",
-  "http_transfer_encoded": true,
+  "loop_start": 20,
+
+  "daily_download_quota": "200m",
+//  "v每日总下载字节配额": 140018240,
+  "down_max_rate": "30k",//1M速度
+//  "downMinRate": 300000,
+//  "url_public_prefix": "http://192.168.8.3:8080",
+//  "http_transfer_encoded": true,
 
 
 //  "dev_run_parser": true,

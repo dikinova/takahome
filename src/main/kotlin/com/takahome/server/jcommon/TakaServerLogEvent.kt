@@ -26,6 +26,9 @@ enum class TakaServerLogEvent {
     v2030_StateWriteBegin,
     v2030_StateWriteEnd,
 
+
+    v2120_CheckProxy,
+
     v2121_JobVideoChannelSearchBegin,
     v2124_DirectURLDownloadBegin,
     v2125_JobVideoSampleDownloadBegin,

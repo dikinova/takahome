@@ -56,6 +56,12 @@ fun main_common_jobs() {
     fc_L_ytdlp_version()
 
 
+    fun fcheckHttpProxy(){
+        //    curl --connect-timeout 10 --max-time 60 https://example.com
+
+    }
+
+
 }
 
 

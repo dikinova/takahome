@@ -17,8 +17,9 @@ val cache30_file_version: String
     }
 
 
-val _tmp_bad_keywords by lazy {
-    """
+val _dev_tmp_bad_keywords by lazy {
+    return@lazy emptyList<String>()
+    val r = """
 
 TXCaOWI
 wB2YdQAxRNpJ
@@ -33,10 +34,11 @@ Q2Lx6Xt17l2aE
 
     """.trimIndent().trim().lines()
         .mapNotNull { it.trimToNull() }
-        .filter { !it.isBlank() }
+        .filter { it.isNotBlank() }
         .filter { !it.startsWith("#") && !it.startsWith("//") }
         .take(0)
         .toList()
+
 }
 
 

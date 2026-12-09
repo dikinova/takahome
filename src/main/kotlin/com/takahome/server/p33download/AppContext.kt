@@ -37,7 +37,7 @@ import com.takahome.server.p33download.starter.app_timer_scheduler_fast
 import com.takahome.server.p33download.starter.app_timer_scheduler_slow
 import com.takahome.server.p33download.starter.app_timer_scheduler_veryslow
 import com.takahome.server.p33download.user_data.config.UserConfigJson
-import com.takahome.server.p33download.user_data.zqd.app_ssh_params
+import com.takahome.server.p33download.user_data.zdkn.appSshParams
 import com.takahome.server.p33download.zetc.IRepoServiceOLD
 import generated.jooq.tables.references.FSITEM
 import io.github.reactivecircus.cache4k.Cache
@@ -221,7 +221,7 @@ class AppContext(
     val redisHostKey: String
         get() {
             val pa = appPara.redis.url
-            val pb = app_ssh_params?.host ?: appEnvInstance
+            val pb = appSshParams?.host ?: appEnvInstance
             return "$pa-$pb"
         }
 
@@ -405,7 +405,7 @@ var app_ctx_parse_repo_level: EStartLevel = EStartLevel.level200_normal
 
 val appCtx get() = AppContext._current
 val appPara get() = appCtx.appPara
-val app_user_para get() = appCtx.user_para
+val appUserPara get() = appCtx.user_para
 
 val appBundle get() = AppContext.resourceBundle
 fun appBundleMsg(k: String): String = appBundle.getString(k).NN("err26704 $k")

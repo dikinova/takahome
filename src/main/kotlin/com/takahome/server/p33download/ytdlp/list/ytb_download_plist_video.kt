@@ -16,12 +16,12 @@ import com.dkn.jvm.ytbtool.download.PListParaIfc
 import com.dkn.jvm.ytbtool.download.PQueryListItem
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.service.YtdlpService
-import com.takahome.server.p33download.user_data.zqd.app_ssh_params
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
+import com.takahome.server.p33download.user_data.zdkn.appSshParams
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.video.f_trim_NoNeedHeadLines
 import com.takahome.server.p33download.ytdlp.video.toProcessResult
 
-fun IYtdlpDownloader.plistListVideos(
+fun YtdlpDownloaderIfc.plistListVideos(
     freq: PListParaIfc
 ): Result<List<PQueryListItem>> {
     /*
@@ -45,7 +45,7 @@ fun IYtdlpDownloader.plistListVideos(
 //        hostKey = appCtx.redisHostKey,
         info = ""
     ) {
-        val sshParams = app_ssh_params
+        val sshParams = appSshParams
         when {
             sshParams != null -> {
                 SSHExecutor.execute(

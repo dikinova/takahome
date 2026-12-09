@@ -14,7 +14,7 @@ import com.dkn.jvm.ytbtool.parse_map_from_dirlike_name
 import com.takahome.server.p30service.etc.AppDirLayout
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.etc.DownloadMessage
-import com.takahome.server.p33download.user_data.zac.asFilenameDropLastNExts
+import com.takahome.server.p33download.user_data.zxxx.asFilenameDropLastNExts
 import java.io.File
 import kotlin.time.Duration.Companion.hours
 

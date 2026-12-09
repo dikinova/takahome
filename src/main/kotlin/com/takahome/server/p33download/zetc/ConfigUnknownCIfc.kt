@@ -4,7 +4,7 @@ import com.dkn.dkmp.etc.IHasNMaxProperty
 import com.dkn.dkmp.ytb.YvidLen
 import com.takahome.server.APPVERSION
 import com.takahome.server.p30service.etc.work_dir
-import com.takahome.server.p33download.starter._tmp_bad_keywords
+import com.takahome.server.p33download.starter._dev_tmp_bad_keywords
 import java.io.File
 import kotlin.math.pow
 
@@ -49,7 +49,7 @@ interface ConfigUnknownCIfc : IConfigUknownB, IHasNMaxProperty {
     往往是重复的数据。
      */
     val tmp_bad_keywords
-        get() = _tmp_bad_keywords
+        get() = _dev_tmp_bad_keywords
 
 
     val dev_写入真实数据 get() = true

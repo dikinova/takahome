@@ -13,3 +13,23 @@ Takahome 是一个媒体管理应用程序。
 * 容器部署
 
 
+运行如下命令，安装基础软件。（适用于在Ubuntu/Debian等系统中运行的命令。）
+
+-----
+
+sudo apt update &&\
+	sudo apt install -y curl sudo git nano tmux fish jq pipx &&\
+	sudo apt install -y default-jdk &&\
+	sudo apt install -y podman &&\
+	# don't use apt repo to install podman-compose. it's out-dated.
+	(sudo pipx uninstall podman-compose || true) && sudo pipx install podman-compose &&\
+	sudo ln -sf /root/.local/bin/podman-compose /usr/local/bin/podman-compose &&\
+	sudo podman --version && sudo /usr/local/bin/podman-compose --version &&\
+	echo "all tools installed ok"
+
+
+-----
+
+
+
+

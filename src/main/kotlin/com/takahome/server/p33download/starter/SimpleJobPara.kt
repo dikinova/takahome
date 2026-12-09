@@ -23,6 +23,7 @@ class SimpleJobPara(
     val sizeLmt: Long,
     override val phConfig: DownloadPhraseConfig,
 ) : IJobPara, IToSimpleStr {
+
     override val v下载总时间限制毫秒: Long = timeLmt
     override val v下载总字节限制: Long = sizeLmt
 

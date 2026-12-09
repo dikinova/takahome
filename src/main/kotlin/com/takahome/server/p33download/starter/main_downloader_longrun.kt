@@ -24,7 +24,7 @@ import com.takahome.server.p33download.service.toLockName
 import com.takahome.server.p33download.service.app_main_job_duration_循环等待时间
 import com.takahome.server.p33download.starter.edu2026.f_edu26_PhraseConfig
 import com.takahome.server.p33download.starter.edu2026.f_用户配置中是否开启_vphrase_edu2026
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.channel.ytb_search_channel_自动根据频道列表搜索下载_策略V100
 import com.takahome.server.p33download.ytdlp.list.ytb_down_PListMeta
 import com.takahome.server.p33download.ytdlp.video.appState_download_video_total_bytes
@@ -50,11 +50,11 @@ fun daySpanPrepare() {
             appCtx.redisClient,
             key = toLockName(appCtx.redisHostKey)
         ) {
-            f_autotest_simple_testurl()
+            autotestSimpleTestUrl()
 
             f_DemoChannelTool_run()
 
-            IYtdlpDownloader.default().ytb_down_PListMeta()
+            YtdlpDownloaderIfc.default().ytb_down_PListMeta()
         }
 
     }

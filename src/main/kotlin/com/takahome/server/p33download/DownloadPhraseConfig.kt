@@ -21,8 +21,7 @@ class DownloadPhraseConfig(
     var once: Boolean = true,
     val file: String? = null,
     val enabled: Boolean = true,
-
-    ) {
+) {
 
     var tmpIndex: Int = -1
 

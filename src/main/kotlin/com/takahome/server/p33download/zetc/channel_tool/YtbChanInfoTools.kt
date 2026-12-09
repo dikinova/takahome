@@ -10,7 +10,7 @@ import com.dkn.jvm.ytbtool.download.DownResult
 import com.dkn.jvm.ytbtool.download.ChannelVideoReqIfc
 import com.dkn.jvm.ytbtool.parseYtbItemFromStrLine
 import com.takahome.server.p33download.AppContext
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.channel.channelListVideos
 import com.takahome.server.p33download.ytdlp.video.videoDownloadSingleJson
 
@@ -112,7 +112,7 @@ fun f_DemoChannelTool_run() {
             when (cmd) {
                 is VideoCmd -> {
                     runCatching {
-                        val dr = IYtdlpDownloader.default().videoDownloadSingleJson(cmd.yvid)!!
+                        val dr = YtdlpDownloaderIfc.default().videoDownloadSingleJson(cmd.yvid)!!
                         Pair(cmd, dr)
                     }.getOrNull()
                 }
@@ -142,7 +142,7 @@ fun f_DemoChannelTool_run() {
 
 fun f_test_download_channel_video_json_data(channel_AtId: String): DownResult {
     assert(channel_AtId.startsWith("@"))
-    val dr = IYtdlpDownloader.default().channelListVideos(
+    val dr = YtdlpDownloaderIfc.default().channelListVideos(
         object : ChannelVideoReqIfc {
             override val channel_id: String
                 get() = channel_AtId
@@ -161,7 +161,7 @@ fun f_test_download_channel_video_json_data(channel_AtId: String): DownResult {
                     if (ok) {
                         return@mapNotNull null
                     }
-                    val dr = IYtdlpDownloader.default().videoDownloadSingleJson(pit.id)!!
+                    val dr = YtdlpDownloaderIfc.default().videoDownloadSingleJson(pit.id)!!
                     if (dr.ytb_channel_id != null) {
                         ok = true
                     }

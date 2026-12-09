@@ -5,13 +5,13 @@ import com.dkn.common.acommon.log_info
 import com.dkn.common.acommon.size_1MB
 import com.dkn.jvm.ccommon.WTS_
 import com.dkn.jvm.dcommon.AT3
-import com.takahome.server.p33download.user_data.zqd.app_ssh_params
+import com.takahome.server.p33download.user_data.zdkn.appSshParams
 import java.io.File
 import java.util.function.Consumer
 import kotlin.math.pow
 
 fun f检查RemoteDirSize() {
-    val sshParams = app_ssh_params
+    val sshParams = appSshParams
     if (sshParams == null) {
         return
     }

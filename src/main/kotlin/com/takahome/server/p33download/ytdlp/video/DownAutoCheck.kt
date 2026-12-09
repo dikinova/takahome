@@ -13,10 +13,10 @@ import com.dkn.jvm.ytbtool.download.VideoParaIfc
 import com.dkn.jvm.ytbtool.download.VideoParaSimpleA
 import com.dkn.jvm.ytbtool.parseYtbItemFromStrLine
 import com.takahome.server.p30service.etc.app_work_save_dir
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import java.io.File
 
-fun IYtdlpDownloader.videoDownloadSingleSimpleA(
+fun YtdlpDownloaderIfc.videoDownloadSingleSimpleA(
     yvid: String,
     ytb_resolution: String = "480",
     dest_dir: File = app_work_save_dir(),
@@ -35,7 +35,7 @@ fun IYtdlpDownloader.videoDownloadSingleSimpleA(
     )
     log_info("step23297 testurl download start. url:${sap.url}")
 
-    val dres: DownResult = IYtdlpDownloader.default().videoDownloadBatch(
+    val dres: DownResult = YtdlpDownloaderIfc.default().downloadVideoBatch(
         paras = sap.wrapAsList(),
         v下载总字节额度 = size_1GB,
 //        _autoCleanAfterDownloaded = autoCleanDownloadedAfter,

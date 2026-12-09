@@ -2,7 +2,6 @@
 
 package com.takahome.server.p33download.ytdlp.video
 
-//import com.takahome.server.p33download.user_data.zqd.app_ssh_params_NN
 import com.alibaba.fastjson2.JSON
 import com.dkn.common.acommon.*
 import com.dkn.jvm.bcommon.app_is_prod
@@ -23,8 +22,8 @@ import com.dkn.jvm.ytbtool.YtbInfoJsonJava
 import com.dkn.jvm.ytbtool.download.*
 import com.dkn.jvm.ytbtool.to_normalized_filename_v2026
 import com.takahome.server.jcommon.TakaServerLogEvent
-import com.takahome.server.p33download.user_data.zqd.app_ssh_params
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
+import com.takahome.server.p33download.user_data.zdkn.appSshParams
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import kotlinx.coroutines.runBlocking
 import java.io.File
 import java.lang.ref.WeakReference
@@ -36,13 +35,12 @@ import kotlin.concurrent.thread
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
-fun IYtdlpDownloader.thread_周期统计检查打印目录大小(
+fun YtdlpDownloaderIfc.thread_周期统计检查打印目录大小(
     para: VideoParaIfc,
     downResult: DownResult,
     running_wref: WeakReference<AtomicBoolean>,
     call_back: (VideoParaIfc) -> Long
 ) {
-    //    val logger_a = logger_a
     fun iprint_debug(s: String) = downResult.print_debug!!(s)
     fun String.also_append_dva_log(): String {
         iprint_debug(this)
@@ -68,31 +66,30 @@ fun IYtdlpDownloader.thread_周期统计检查打印目录大小(
             if (!f_continue()) {
                 break
             }
-//            if (f_continue()) {
             thread_sleep(if (app_is_prod) 60.seconds else 20.seconds)
             val nowms = AtSys.fepochMS()
-            val dir_size = call_back(para)
-            ATAssert(dir_size >= 0) { "err72848" }
-            if (dir_size < 1024 * 10 && nowms - start_ms > 60.seconds.inWholeMilliseconds) {
+            val dirSize = call_back(para)
+            ATAssert(dirSize >= 0) { "err72848" }
+            if (dirSize < 1024 * 10 && nowms - start_ms > 60.seconds.inWholeMilliseconds) {
                 logger_a.log("step45719 very small dir. ${para._remote_dir}".also_append_dva_log())
             }
-            val netrate = ((dir_size - last_size).toDouble() / ((AT3.fepochMS() - last_time + 1).toDouble() / 1000))
+            val netRate = ((dirSize - last_size).toDouble() / ((AT3.fepochMS() - last_time + 1).toDouble() / 1000))
                 .toLong().coerceAtLeast(0)
             logger_a.log(
                 ("step50851 " +
                         "th_cnt:${_th_print_cnt.get()}, " +
                         "loop:${id}, " +
-                        "dirsize:${dir_size.WTS_}, " +
-                        "netrate:${netrate.WTS_} byte/s, ").also_append_dva_log()
+                        "dirsize:${dirSize.WTS_}, " +
+                        "netrate:${netRate.WTS_} byte/s, ").also_append_dva_log()
             )
-            last_size = dir_size
+            last_size = dirSize
             last_time = AT3.fepochMS()
             id += 1
 
             if (true) {
                 val span = 5.minutes
                 val now = AtSys.fepochMS()
-                items.add(Item(time = now, dir_size = dir_size))
+                items.add(Item(time = now, dir_size = dirSize))
                 while (true) {
                     if (items.size <= 3 || items.first().time > now - span.inWholeMilliseconds * 2) {
                         break
@@ -192,7 +189,7 @@ fun print_ssh_remotedir_size(dir: String): Long {
         711124  .
 
          */
-        val sshParams = app_ssh_params
+        val sshParams = appSshParams
         when {
             sshParams != null -> {
                 SSHExecutor.execute(object : SSHCommandParamsIfc by sshParams {
@@ -228,13 +225,13 @@ suspend fun ssh_simple_run(cmd: String, params: SSHCommandParamsIfc): SSHExecute
 private val report_last = AtomicLong(0)
 
 
-val Mp4HeaderSizeLmt: Int
+private val Mp4HeaderSizeLmt: Int
     get() {
         //用于截取mp4文件的头部字节 用来简单验算数据的准确性
         return 1024 * 2
     }
 
-val _th_print_cnt = AtomicInteger()//记录线程数量。核查是否存在bug。
+private val _th_print_cnt = AtomicInteger()//记录线程数量。核查是否存在bug。
 
 
 fun prt_localdir(para: VideoParaIfc): Long {

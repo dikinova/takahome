@@ -20,7 +20,9 @@ import java.io.File
 import java.time.LocalDate
 
 
-val ATassert_NoLog by lazy { createATassert(logErr = false) }
+val ATassert_NoLog: (Boolean, (() -> Any)?) -> Unit by lazy {
+    createATassert(logErr = false)
+}
 
 
 enum class CheckErrors {

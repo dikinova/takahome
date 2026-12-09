@@ -4,7 +4,7 @@ import com.dkn.common.acommon.trimToNull
 import com.dkn.dkmp.ytb.YtbUrlItem
 import com.dkn.jvm.dcommon.AT2
 import com.dkn.jvm.ytbtool.parseYtbItemFromStrLine
-import com.takahome.server.p33download.user_data.zqd.VideoResolution
+import com.takahome.server.p33download.user_data.zdkn.VideoResolution
 
 fun parse_VListMd_ctt_toYtbUrlItem(ctt: String, res: VideoResolution?, log_msg: String? = ""): List<YtbUrlItem> {
     /*

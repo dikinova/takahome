@@ -9,6 +9,16 @@ import kotlin.system.exitProcess
 import kotlin.time.Duration.Companion.seconds
 
 
+
+/*
+可以直接在idea IDE中启动。
+
+启动之前 如何准备基础环境？
+
+
+
+
+ */
 suspend fun main() {
 
 
@@ -32,7 +42,6 @@ suspend fun main() {
 
 
     try {
-
 
         app_prepare_for_test()
         thread_sleep(3.seconds)

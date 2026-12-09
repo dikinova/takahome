@@ -16,16 +16,16 @@ import com.dkn.jvm.ccommon.etc.IShuffle
 import com.dkn.jvm.ccommon.etc.IShuffle.Companion.shuffle_weighted_zqd
 import com.dkn.jvm.dcommon.AT2.Companion.log_error
 import com.dkn.jvm.ytbtool.download.*
-import com.takahome.server.p33download.ISearchDownV100VideoPara
+import com.takahome.server.p33download.SearchDownV100VideoParaIfc
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.pojo.ChanId.Companion.toChanId
 import com.takahome.server.p33download.user_data.app_video_bytes_OneDayDownloadLimit
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.list.plistListVideos
-import com.takahome.server.p33download.ytdlp.video.videoDownloadBatch
+import com.takahome.server.p33download.ytdlp.video.downloadVideoBatch
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
-fun ytb_search_channel_自动根据频道列表搜索下载_策略V100(dpara: ISearchDownV100VideoPara): List<DownResult> {
+fun ytb_search_channel_自动根据频道列表搜索下载_策略V100(dpara: SearchDownV100VideoParaIfc): List<DownResult> {
 
     fun fjob(): List<DownResult> {
         log2_info("step68812 start download v100.")
@@ -56,7 +56,7 @@ fun ytb_search_channel_自动根据频道列表搜索下载_策略V100(dpara: IS
         val pitsa = chanIds.flatMap { chanId ->
             sleep_milliseconds(1000 * 3)
             runCatching {
-                IYtdlpDownloader.default().channelListVideos(req = object : ChannelVideoReqIfc {
+                YtdlpDownloaderIfc.default().channelListVideos(req = object : ChannelVideoReqIfc {
                     override val max_downloads: Int
                         get() = dpara.max_recent_videos_cnt
                     override val channel_id: String
@@ -77,7 +77,7 @@ fun ytb_search_channel_自动根据频道列表搜索下载_策略V100(dpara: IS
         val pitsb = plistIds.flatMap { plistid ->
             sleep_milliseconds(1000 * 3)
             runCatching {
-                IYtdlpDownloader.default().plistListVideos(object : PListParaIfc {
+                YtdlpDownloaderIfc.default().plistListVideos(object : PListParaIfc {
                     override val max_downloads: Int
                         get() = dpara.max_recent_videos_cnt
                     override val plist_id: String
@@ -192,12 +192,11 @@ fun ytb_search_channel_自动根据频道列表搜索下载_策略V100(dpara: IS
         }
 
 
-        val drs: List<DownResult> = IYtdlpDownloader.default().videoDownloadBatch(
+        val drs: List<DownResult> = YtdlpDownloaderIfc.default().downloadVideoBatch(
             paras = vps,
             vOkRecordKey = dpara.vOkRecordKey,// MyLogEvent.v1166_DownChannelSearchVideoOk.name,
             v下载总字节额度 = v本次循环估算视频bytes,
             v下载时间限制 = dpara.job_v下载时间限制,// java.time.Duration.ofHours(12),
-//            nhandler = IVNameHandler._default,
         )
 
         return drs

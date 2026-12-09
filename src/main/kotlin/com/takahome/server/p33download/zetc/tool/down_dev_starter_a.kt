@@ -6,7 +6,7 @@ import com.dkn.z_taka_etc.p42etc.WebServer
 import com.takahome.server.jcommon.ffmpeg.FFMpegUtils
 import com.takahome.server.main.mainInitPreparationCommon
 import com.takahome.server.p30service.pgsql.InitCommonParaIfc
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.video.videoDownloadSingleSimpleA
 import com.takahome.server.p33download.zetc.channel_tool.app_prepare_for_test
 import java.io.File
@@ -24,7 +24,7 @@ suspend fun main() {
 
 //        prepare_for_main_demo()
 
-        IYtdlpDownloader.default().videoDownloadSingleSimpleA(
+        YtdlpDownloaderIfc.default().videoDownloadSingleSimpleA(
             yvid = "ARSyVU345Rs",
             ytb_resolution = "1080",
 //            autoCleanDownloadedAfter = false,

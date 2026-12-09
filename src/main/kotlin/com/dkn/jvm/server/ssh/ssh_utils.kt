@@ -7,7 +7,7 @@ import com.dkn.common.acommon.trimToNull
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.dcommon.build_atsys_demo1
 import com.dkn.jvm.server.process.CmdRunnerIfc
-import com.takahome.server.p33download.user_data.zqd.app_ssh_params
+import com.takahome.server.p33download.user_data.zdkn.appSshParams
 import java.io.File
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
@@ -71,10 +71,10 @@ fun app_next_ssh_cmd_id(): Long {
 }
 
 
-suspend fun ssh_exec_cmd(cmd: String, params: SSHCommandParamsIfc): SSHExecuteResult {
+suspend fun sshExecCmd(cmd: String, params: SSHCommandParamsIfc): SSHExecuteResult {
 //        val cmdid = _ssh_cmdid.fetchAndIncrement()
-    val nowms = System.currentTimeMillis()
-    val cmdid = "${_ssh_cmdid.fetchAndIncrement()}_$nowms"
+    val now = System.currentTimeMillis()
+    val cmdid = "${_ssh_cmdid.fetchAndIncrement()}_$now"
 
     val result = SSHExecutor.execute(object : SSHCommandParamsIfc by params {
         override val command: String = cmd
@@ -90,15 +90,17 @@ suspend fun ssh_exec_cmd(cmd: String, params: SSHCommandParamsIfc): SSHExecuteRe
 
 }
 
-fun bashScriptSshCheckServerOversea(proxy: String?, URL: String): String {
+fun bashScriptUrlConnect(httpsProxy: String?, url: String): String {
 
     /*
 
 https_proxy=socks5://192.168.8.30:1080 curl -fsSL https://www.google.com
 上面是不可行的 因为dns没有走代理，必然连不上。只有http-proxy才能支持dns查询走代理。
 
+curl --connect-timeout 10 --max-time 60 https://example.com
+
      */
-    val proxy = proxy?.trimToNull() ?: ""
+    val proxy = httpsProxy?.trimToNull() ?: ""
 
     return $$"""
 
@@ -106,13 +108,13 @@ https_proxy=socks5://192.168.8.30:1080 curl -fsSL https://www.google.com
 
 # 探测URL
 #URL="https://www.google.com"
-URL="$$URL"
+URL="$$url"
 proxy="$$proxy"
-timeout=15
+timeout=30
 
 # 执行curl请求 限制最大执行时间为 15 秒
 #all_proxy=$proxy curl -s -f -o /dev/null "$URL"
-https_proxy=$proxy curl -fsSL -m $timeout "$URL"
+https_proxy=$proxy curl -fsSL --connect-timeout 11 --max-time $timeout "$URL"
 
 
 # 检查curl退出码
@@ -367,7 +369,7 @@ find "$dir" -type f -mtime +$n -delete || true
 
 val bashScriptSshKillProcess: String
     get() {
-        val uOpt = app_ssh_params?.username?.let { " -u $it " } ?: ""
+        val uOpt = appSshParams?.username?.let { " -u $it " } ?: ""
         return """
 echo            
 pkill $uOpt -f yt-dlp 1>/dev/null 2>/dev/null || true 

@@ -2,13 +2,15 @@ package com.takahome.server.p33download.zetc
 
 import com.dkn.common.acommon.log_info
 import com.dkn.common.acommon.log_warn
+import com.dkn.jvm.dcommon.AT2
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.jvm.server.ssh.bashScriptSshCheckServerOversea
-import com.dkn.jvm.server.ssh.ssh_exec_cmd
+import com.dkn.jvm.server.ssh.ProcessResultIfc
+import com.dkn.jvm.server.ssh.bashScriptUrlConnect
+import com.dkn.jvm.server.ssh.sshExecCmd
+import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.config.ProxyConfig.Companion.appNetworkHttpProxy
-//import com.takahome.server.p33download.user_data.appNetworkHttpProxy
-import com.takahome.server.p33download.user_data.zqd.app_ssh_params
+import com.takahome.server.p33download.user_data.zdkn.appSshParams
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
@@ -21,40 +23,51 @@ fun checkSiteOverseaConnection() {
     runBlocking {
 
         AT3.corIoScope.async {
-
             appCtx.appPara.sys_para_check_oversea_urls.shuffled()
                 .take(4)
                 .forEach { url ->
                     val proxy = appNetworkHttpProxy()
-                    val msg = "curl check oversea-site proxy:$proxy url:$url"
-                    log_info("step37675 start $msg")
+                    val pr = checkUrlByProxy(proxy, url)
+                    val suffix = if (pr.success) "Ok" else "Err"
+                    AT2.recordCnt(
+                        TakaServerLogEvent.v2120_CheckProxy + suffix,
+                        t = true,
+                        msg = "check proxy:$proxy url:$url"
+                    )
 
-                    val script = bashScriptSshCheckServerOversea(proxy = proxy, URL = url)
-
-                    val sshParams = app_ssh_params
-                    val pr = when {
-                        sshParams != null -> {
-                            val pr = ssh_exec_cmd(
-                                cmd = script,
-                                params = sshParams
-                            )
-                            pr
-                        }
-
-                        else -> {
-                            val pr = appCtx.cmdRunner.run_process_b(cmd = script, verbose = false)
-                            pr
-                        }
-                    }
-
-                    if (pr.success) {
-                        log_info("step37675 check ok. $msg")
-                    } else {
-                        log_warn("step37675 check error. $msg")
-                    }
                     delay(1000.milliseconds)
                 }
 
         }.await()
     }
+}
+
+suspend fun checkUrlByProxy(proxy: String?, url: String): ProcessResultIfc {
+    val msg = "curl check proxy:$proxy url:$url"
+    log_info("step37675 start $msg")
+
+    val script = bashScriptUrlConnect(httpsProxy = proxy, url = url)
+
+    val sshParams = appSshParams
+    val pr: ProcessResultIfc = when {
+        sshParams != null -> {
+            val pr = sshExecCmd(
+                cmd = script,
+                params = sshParams
+            )
+            pr
+        }
+
+        else -> {
+            val pr = appCtx.cmdRunner.run_process_b(cmd = script, verbose = false)
+            pr
+        }
+    }
+
+    if (pr.success) {
+        log_info("step37675 check ok. $msg")
+    } else {
+        log_warn("step37675 check error. $msg")
+    }
+    return pr
 }

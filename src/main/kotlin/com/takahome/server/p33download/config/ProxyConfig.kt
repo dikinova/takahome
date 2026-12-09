@@ -17,8 +17,8 @@ class ProxyConfig(
 
         @Suppress("HttpUrlsUsage")
         fun appNetworkHttpProxy(): String? {
-            val pinfo = appPara.http_proxy?.urlReplaceEnv()
-            return pinfo
+            val info = appPara.http_proxy?.urlReplaceEnv()
+            return info
         }
     }
 

@@ -24,10 +24,10 @@ import com.takahome.server.p33download.starter.IJobPara
 import com.takahome.server.p33download.starter.SimpleJobPara
 import com.takahome.server.p33download.user_data.app_video_bytes_OneDayDownloadLimit
 import com.takahome.server.p33download.user_data.parser.parse_VListMd_ctt_toYtbUrlItem
-import com.takahome.server.p33download.user_data.zac.f_list_DownUrlsRes
-import com.takahome.server.p33download.user_data.zqd.VideoResolution.Companion.toVideoRes
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
-import com.takahome.server.p33download.ytdlp.video.videoDownloadBatch
+import com.takahome.server.p33download.user_data.zxxx.f_list_DownUrlsRes
+import com.takahome.server.p33download.user_data.zdkn.VideoResolution.Companion.toVideoRes
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
+import com.takahome.server.p33download.ytdlp.video.downloadVideoBatch
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.toJavaDuration
@@ -183,7 +183,7 @@ fun f_cmdlabel_down001(cmdLabel: ICmdLabel, maxsize: String, _mkk2: List<VFileIt
 
     if (v今日剩余下载配额 > 0) {
         log2_info("step36393 start urlsjob. v今日剩余下载配额:${v今日剩余下载配额.WTS_}")
-        val drs = IYtdlpDownloader.default().videoDownloadBatch(
+        val drs = YtdlpDownloaderIfc.default().downloadVideoBatch(
             paras = vps,
             vOkRecordKey = TakaServerLogEvent.v2161_DownDirectUrlVideoOk.name,
             v下载总字节额度 = v今日剩余下载配额,// Long.MAX_VALUE,

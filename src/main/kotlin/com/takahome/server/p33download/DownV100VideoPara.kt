@@ -4,12 +4,12 @@ import com.dkn.jvm.ytbtool.download.VideoParaIfc
 import com.takahome.server.p30service.etc.app_work_save_dir
 import com.takahome.server.p33download.pojo.ChanId
 import com.takahome.server.p33download.pojo.ChanId.Companion.toChanId
-import com.takahome.server.p33download.user_data.zqd.VideoResolution
+import com.takahome.server.p33download.user_data.zdkn.VideoResolution
 import java.io.File
 import java.time.Duration
 
 
-interface ISearchDownV100VideoPara {
+interface SearchDownV100VideoParaIfc {
 
     val channel_ids: List<ChanId>
 
@@ -59,7 +59,7 @@ class SimpleSearchDownV100VideoPara(
     override val job_v下载时间限制: Duration,
     override val vOkRecordKey: String,
     val cb_res: (ChanId) -> VideoResolution,
-) : ISearchDownV100VideoPara {
+) : SearchDownV100VideoParaIfc {
 
     override fun get_res(cid: String): String? {
         return cb_res(cid.toChanId()).res.toString()

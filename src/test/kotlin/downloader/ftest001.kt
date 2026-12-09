@@ -7,7 +7,7 @@ import com.dkn.dkmp.ytb.https_youtube_com_watch
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.ytbtool.download.DownResult
 import com.dkn.jvm.ytbtool.parseYtbItemFromStrLine
-import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
+import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.video.videoDownloadSingleJson
 import com.takahome.server.p33download.zetc.channel_tool.AtIdCmd
 import com.takahome.server.p33download.zetc.channel_tool.InfoCmd
@@ -72,7 +72,7 @@ https://www.youtube.com/watch?v=kTcVDOV3iV8
             when (cmd) {
                 is VideoCmd -> {
                     runCatching {
-                        val dr = IYtdlpDownloader.default().videoDownloadSingleJson(cmd.yvid)
+                        val dr = YtdlpDownloaderIfc.default().videoDownloadSingleJson(cmd.yvid)
                         Pair(cmd, dr)
                     }.getOrNull()
                 }

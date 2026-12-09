@@ -1,7 +1,7 @@
 package com.dkn.dkmp.ytb
 
 import com.dkn.dkmp.etc.FFBookMarkItem
-import com.takahome.server.p33download.user_data.zqd.VideoResolution
+import com.takahome.server.p33download.user_data.zdkn.VideoResolution
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 
