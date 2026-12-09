@@ -8,9 +8,7 @@ source common.env
 source takahome.env
 set +a
 
-#sudo() {
-#    command sudo -E "$@"
-#}
+
 
 echo "TKH_HOME: $TKH_HOME"
 echo "TKH_LAN_PORT:$TKH_LAN_PORT"
