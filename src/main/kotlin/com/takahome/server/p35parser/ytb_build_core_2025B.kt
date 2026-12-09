@@ -24,7 +24,7 @@ import com.takahome.server.jcommon.FnPD.PD15_目录路径中不存在_tmp_之类
 import com.takahome.server.jcommon.pd_文件扩展名是infojson
 import com.takahome.server.jcommon.pd_文件扩展名是mp4
 import com.takahome.server.p33download.service.is_ytb_repo_meta_info_json
-import com.takahome.server.z_taka_etc3.deprecated.*
+import com.takahome.server.z_taka_etc.deprecated.*
 import org.apache.commons.io.FileUtils
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger

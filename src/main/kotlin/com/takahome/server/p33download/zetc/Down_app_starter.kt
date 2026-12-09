@@ -15,8 +15,8 @@ import com.dkn.jvm.bcommon.old.logOLD
 import com.dkn.jvm.dcommon.AT2.Companion.recordCnt
 import com.dkn.jvm.dcommon.AT3
 import com.takahome.server.jcommon.TakaServerLogEvent
-import com.takahome.server.z_taka_etc3.p44jkj.app_jkj_rsync_to_phuser
-import com.takahome.server.z_taka_etc3.p44jkj.app_jkj_target_dir
+import com.takahome.server.z_taka_etc.p44jkj.app_jkj_rsync_to_phuser
+import com.takahome.server.z_taka_etc.p44jkj.app_jkj_target_dir
 import org.quartz.DisallowConcurrentExecution
 import org.quartz.Job
 import org.quartz.JobExecutionContext

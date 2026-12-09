@@ -6,7 +6,7 @@ import androidx.compose.material.Button
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.*
-import com.takahome.server.z_taka_etc3.deprecated.f_app_main
+import com.takahome.server.z_taka_etc.deprecated.f_app_main
 import org.example.project.etc.HelloJava
 
 @Composable

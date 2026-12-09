@@ -36,7 +36,7 @@ import com.takahome.server.p35parser.main_parser_longrun
 import com.takahome.server.p35parser.starter.mainInitParser
 import com.takahome.server.z_demo.App
 import com.takahome.server.z_demo.ftest100
-import com.takahome.server.z_taka_etc3.p44jkj.app_jkj_target_dir
+import com.takahome.server.z_taka_etc.p44jkj.app_jkj_target_dir
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
