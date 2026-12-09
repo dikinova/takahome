@@ -189,7 +189,7 @@ fun insertSolrDocs(scanType: ScanDocDBType) {
 
     AT2.recordCallback(TakaServerLogEvent.v2217_UpdateSolrVideo) {
 
-        val yids = when (scanType) {
+        val yids: List<YtbIdSimple> = when (scanType) {
             ScanDocDBType.eUpdate -> {
                 val span = 6.hours.inMillis
                 f_db_query_fsctt(COL_ytbid, utime = _last_run - span)

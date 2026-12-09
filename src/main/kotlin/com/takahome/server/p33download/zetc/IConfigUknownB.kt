@@ -1,7 +1,7 @@
 package com.takahome.server.p33download.zetc
 
 import com.dkn.common.acommon.EStartLevel
-import com.dkn.z_taka_etc1.p42etc.old._dir_s_ytbscan
+import com.dkn.z_taka_etc.p42etc.old._dir_s_ytbscan
 
 interface IConfigUknownB {
     val dev_cachefile_force_update get() = false

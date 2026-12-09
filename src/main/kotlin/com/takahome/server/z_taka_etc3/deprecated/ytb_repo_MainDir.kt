@@ -8,7 +8,7 @@ import com.dkn.jvm.bcommon.log2_debug
 import com.dkn.jvm.bcommon.log2_trace
 import com.dkn.jvm.server.process.CmdRunnerIfc
 import com.dkn.jvm.ytbtool.YtbRepoDItem
-import com.dkn.z_taka_etc1.p42etc.YtbRepoBag
+import com.dkn.z_taka_etc.p42etc.YtbRepoBag
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger

@@ -1,4 +1,4 @@
-package com.dkn.z_taka_etc1.p37download.learnjava;
+package com.dkn.z_taka_etc.p37download.learnjava;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.json5.JSON5Factory;

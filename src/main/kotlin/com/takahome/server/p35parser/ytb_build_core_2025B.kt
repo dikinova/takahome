@@ -16,10 +16,10 @@ import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.dcommon.listFilesAsList
 import com.dkn.jvm.ytbtool.*
 import com.dkn.jvm.ytbtool.YtbMetaJson.Companion.fname_match_MetaInfoJsonFile_olda
-import com.dkn.z_taka_etc1.p42etc.SFIMap
-import com.dkn.z_taka_etc1.p42etc.YtbRepoBag
-import com.dkn.z_taka_etc1.p42etc.fetch_prent_item
-import com.dkn.z_taka_etc1.p42etc.writeToTmpFile
+import com.dkn.z_taka_etc.p42etc.SFIMap
+import com.dkn.z_taka_etc.p42etc.YtbRepoBag
+import com.dkn.z_taka_etc.p42etc.fetch_prent_item
+import com.dkn.z_taka_etc.p42etc.writeToTmpFile
 import com.takahome.server.jcommon.FnPD.PD15_目录路径中不存在_tmp_之类的目录
 import com.takahome.server.jcommon.pd_文件扩展名是infojson
 import com.takahome.server.jcommon.pd_文件扩展名是mp4

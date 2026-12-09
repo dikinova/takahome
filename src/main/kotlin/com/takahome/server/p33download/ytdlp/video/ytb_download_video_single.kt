@@ -2,6 +2,7 @@
 
 package com.takahome.server.p33download.ytdlp.video
 
+//import com.takahome.server.p33download.user_data.zqd.app_ssh_params_NN
 import com.alibaba.fastjson2.JSON
 import com.alibaba.fastjson2.JSONWriter
 import com.dkn.common.acommon.AtSys_now_ms
@@ -17,10 +18,7 @@ import com.dkn.jvm.bcommon.file.delete_directory_quietyly
 import com.dkn.jvm.bcommon.file.f_my_cleandir
 import com.dkn.jvm.ccommon.WTS_
 import com.dkn.jvm.ccommon.padZeroStr
-import com.dkn.jvm.dcommon.AT2
-import com.dkn.jvm.dcommon.AT3
-import com.dkn.jvm.dcommon.ATAssert
-import com.dkn.jvm.dcommon.epoch_mills_to_str
+import com.dkn.jvm.dcommon.*
 import com.dkn.jvm.server.ssh.ProcessResultIfc
 import com.dkn.jvm.server.ssh.SSHCommandParamsIfc
 import com.dkn.jvm.server.ssh.SSHCommandParamsIfc.Companion.remoteSubDirLastPart
@@ -37,6 +35,7 @@ import com.takahome.server.p30service.etc.appDirLayout
 import com.takahome.server.p33download.DLItemType
 import com.takahome.server.p33download.DownloadItem
 import com.takahome.server.p33download.appCtx
+import com.takahome.server.p33download.appPara
 import com.takahome.server.p33download.jobs.inMillis
 import com.takahome.server.p33download.msg.f_msg_check_other
 import com.takahome.server.p33download.msg.f_msg_start_writefile
@@ -45,7 +44,6 @@ import com.takahome.server.p33download.starter.app_timer_scheduler_veryslow
 import com.takahome.server.p33download.user_data.f_app_cal_download_video_ratelimit_now_此时下载速度限制
 import com.takahome.server.p33download.user_data.zqd.app_ssh_params
 import com.takahome.server.p33download.user_data.zqd.app_ssh_params_NN_
-//import com.takahome.server.p33download.user_data.zqd.app_ssh_params_NN
 import com.takahome.server.p33download.ytdlp.IYtdlpDownloader
 import org.apache.commons.io.FileUtils
 import java.io.File
@@ -130,7 +128,7 @@ fun IYtdlpDownloader.f_download_video_single(
          */
     val _yidstr = para.yvid.to_normalized_filename_v2026()
     val dlog_file = File(
-        appDirLayout.work_log_dva_dir,
+        appDirLayout.app_index_etc_dlog_dir,
         "_dlog_${dr.run_start}_runid-${dr.run_id}_[${_yidstr}].dlog.txt"
     )
     val _consumer_msg = f_dlog_file(dlog_file)
@@ -508,14 +506,14 @@ fun IYtdlpDownloader.f_download_video_single(
 
                      */
                 val dest_dir = para.dest_dir
-                assert(dest_dir.exists() && dest_dir.isDirectory)
+                check(dest_dir.exists() && dest_dir.isDirectory) { "err85818" }
 
                 val ddir = File(
                     dest_dir,
                     "${ctday.take("2025-09".length)}/$ddirname"
                 )
                 ddir.parentFile.mkdirs()
-                assert(!(ddir.exists())) { "err85725 $ddir" }
+                check(!(ddir.exists())) { "err85725 $ddir" }
 
                 val ddir_tmp: File = run {
                     //在名字前方附加前缀_ 进行区分
@@ -544,6 +542,10 @@ fun IYtdlpDownloader.f_download_video_single(
 
                     appCtx.repo_service_base.refresh_save_sync()
 //                        app_ctx.repo_service_old.refresh_save_sync()
+
+                    //将ddir的内容复制到另外目录中。
+                    copyDdirToVideoRecent(ddir = ddir)
+
                 }
 
                 if (msg != null) {
@@ -633,6 +635,44 @@ fun IYtdlpDownloader.f_download_video_single(
 
     return downResult
 }
+
+
+fun copyDdirToVideoRecent(ddir: File) {
+
+    val fromDir = ddir
+    val vrd = appDirLayout.app_index_etc_RecentVideos_dir
+    val toDir = vrd.resolve(ddir.name)
+
+    runCatching {
+        val N = appPara.sys_recent_video_keep_number
+        FileUtils.copyDirectory(fromDir, toDir)
+        vrd.listFilesAsList()
+            .filter { it.isDirectory }
+            .sortedBy { it.name }
+            .reversed()
+            .drop(N)
+            .forEach {
+                FileUtils.deleteDirectory(it)
+            }
+
+        val NF = 100*3
+        val aFile = ddir.listFilesAsList()
+            .filter { it.name.startsWith("_dlog_") }
+            .first()
+        val bFile = appDirLayout.app_index_etc_dlog_dir.resolve(aFile.name)
+//        FileUtils.copyFile(aFile, bFile)
+        appDirLayout.app_index_etc_dlog_dir.listFilesAsList()
+            .sortedBy { it.name }
+            .reversed()
+            .drop(NF)
+            .forEach { it.deleteIgnoreError() }
+
+    }.onFailure { t ->
+        appLogger.error(null, t)
+    }
+
+}
+
 
 fun f_trim_NoNeedHeadLines(procs: ProcessResultIfc): String {
     // stdout中 前面有一些多余的打印行需要删除。剩余部分才是 ytdlp打印的json字符串。

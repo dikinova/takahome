@@ -22,7 +22,7 @@ import com.dkn.jvm.ytbtool.f_cal_trim_计算最大左侧子串
 import com.dkn.jvm.ytbtool.normalize_fname_规范化文件名称中的字符_2025
 import com.dkn.jvm.ytbtool.parse_mp4_fname_yvid
 import com.dkn.jvm.ytbtool.parse_yid_from_filename_by_最后一个正则匹配区域
-import com.dkn.z_taka_etc1.p42etc.old.chalib_2025
+import com.dkn.z_taka_etc.p42etc.old.chalib_2025
 import com.takahome.server.p30service.etc.app_work_data_dir
 import com.takahome.server.p33download.appCtx
 import java.io.File
@@ -99,7 +99,7 @@ fun demo_05_JKJ规则202509a_拷贝数据到局域网JKJ目录V11(mpara: IJkjPar
                 min_duration_secs = 60 * 2,
                 max_duration_secs = run {
                     val m = mpara.lmt_cat_dur_minutes(cat)
-                    val v时间倍数 = appCtx.appPara._i_jkj视频选择的时间倍数
+                    val v时间倍数 = appCtx.appPara._i_jkj_videoRatio
                     val v播放倍速 = 1.5
                     (m * 60 * v时间倍数 * v播放倍速).toInt()
                 },

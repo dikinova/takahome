@@ -6,7 +6,7 @@ import com.dkn.jvm.bcommon.app_is_prod
 import com.dkn.jvm.bcommon.file.scan.SimpleFileItemJava
 import com.dkn.jvm.ccommon.learn_java.KryoFileItemListExample
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.z_taka_etc1.p42etc.WebClient
+import com.dkn.z_taka_etc.p42etc.WebClient
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.takahome.server.p30service.etc.work_cache_dir
 import com.takahome.server.p33download.app_ctx_parse_repo_level

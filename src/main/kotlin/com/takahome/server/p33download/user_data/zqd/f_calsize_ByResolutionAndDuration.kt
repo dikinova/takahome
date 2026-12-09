@@ -1,10 +1,10 @@
 package com.takahome.server.p33download.user_data.zqd
 
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.z_taka_etc1.p42etc.old.Res1080
-import com.dkn.z_taka_etc1.p42etc.old.Res360
-import com.dkn.z_taka_etc1.p42etc.old.Res480
-import com.dkn.z_taka_etc1.p42etc.old.Res720
+import com.dkn.z_taka_etc.p42etc.old.Res1080
+import com.dkn.z_taka_etc.p42etc.old.Res360
+import com.dkn.z_taka_etc.p42etc.old.Res480
+import com.dkn.z_taka_etc.p42etc.old.Res720
 
 fun f_calsize_通过分辨率和时间长度进行估算(res: Int, secs: Int): Long {
     /*

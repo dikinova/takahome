@@ -16,7 +16,7 @@ import com.dkn.jvm.ccommon.etc.f_linux_7zcmd
 import com.dkn.jvm.ccommon.etc.f_maybe_仅仅touch文件
 import com.dkn.jvm.server.process.CmdRunnerIfc
 import com.dkn.jvm.ytbtool.YtbRepoDItem
-import com.dkn.z_taka_etc1.p42etc.YtbRepoBag
+import com.dkn.z_taka_etc.p42etc.YtbRepoBag
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc
 import org.apache.commons.io.FileUtils
 import java.io.File

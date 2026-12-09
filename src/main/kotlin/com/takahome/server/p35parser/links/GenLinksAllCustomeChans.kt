@@ -4,7 +4,7 @@ import com.dkn.common.acommon.NN
 import com.dkn.jvm.bcommon.assure_dir_exists
 import com.dkn.jvm.bcommon.assure_file_exists
 import com.dkn.jvm.ytbtool.to_normalized_filename_v2026
-import com.dkn.z_taka_etc1.p42etc.old.ChanMap
+import com.dkn.z_taka_etc.p42etc.old.ChanMap
 import com.takahome.server.p30service.etc.AppDirLayout
 import com.takahome.server.p33download.pojo.ChanId.Companion.toChanId
 import com.takahome.server.p33download.user_data.parser.parse_CListMD_file

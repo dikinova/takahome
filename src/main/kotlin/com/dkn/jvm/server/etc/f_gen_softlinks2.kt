@@ -4,7 +4,7 @@ import androidx.compose.ui.util.fastJoinToString
 import com.dkn.dkmp.ytb.UserResItem
 import com.dkn.jvm.bcommon.toFile
 import com.dkn.jvm.ytbtool.YtbRepoDItem
-import com.dkn.z_taka_etc1.p42etc.filemp4_to_userresitem
+import com.dkn.z_taka_etc.p42etc.filemp4_to_userresitem
 import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId

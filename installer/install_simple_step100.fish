@@ -30,7 +30,7 @@ function user_fetch_build_takahome_image
     #此处是故意使用相对路径 让路径字符串问题更简单好处理
     export tmpTakaDir="./tmp/takahome_tmp" &&\
     log "start fetch data $HOME/$tmpTakaDir" &&\
-    sudo date -Is &&\
+    sudo -n -v &&\
     sleep 3s &&\
     cd ~ &&\
     rm -rf $tmpTakaDir &&\
@@ -83,7 +83,6 @@ function user_copy_simple_dir
     end
 
 #     popd > /dev/null
-
 end
 
 function __main__
@@ -98,7 +97,6 @@ function __main__
     #hiddenSudoRefresh
 
     log "step55201"
-
     #已经在 downloader-fish中完成 不再需要。
     if false
         user_fetch_build_takahome_image

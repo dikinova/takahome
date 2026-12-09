@@ -6,8 +6,8 @@ import com.dkn.dkmp.etc.check_websites_chinamainland
 import com.dkn.dkmp.ytb.YtbUrlItem
 import com.dkn.jvm.bcommon.log2_trace
 import com.dkn.jvm.ccommon.mybeep
-import com.dkn.z_taka_etc1.p42etc.from_clipboard_ctt_coldflow
-import com.dkn.z_taka_etc1.p42etc.ytb_network_check_coldflow
+import com.dkn.z_taka_etc.p42etc.from_clipboard_ctt_coldflow
+import com.dkn.z_taka_etc.p42etc.ytb_network_check_coldflow
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay

@@ -6,8 +6,8 @@ import com.dkn.jvm.bcommon.toMd5HexStringLower
 import com.dkn.jvm.dcommon.AT3
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.appPara
-import com.takahome.server.p33download.redis.HasRedisClientIfc
-import com.takahome.server.p33download.redis.withRedisLock
+import com.takahome.server.p30service.redis.HasRedisClientIfc
+import com.takahome.server.p30service.redis.withRedisLock
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking

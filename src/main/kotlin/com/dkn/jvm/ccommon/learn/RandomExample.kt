@@ -1,6 +1,6 @@
 package com.dkn.jvm.ccommon.learn
 
-import com.dkn.z_taka_etc1.p42etc.book.RandomNormalDisCfg
+import com.dkn.z_taka_etc.p42etc.book.RandomNormalDisCfg
 import org.apache.commons.math3.distribution.NormalDistribution
 
 object RandomExample {

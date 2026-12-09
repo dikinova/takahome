@@ -189,8 +189,6 @@ object VideoServer : VideoServerRoutes() {
             这个接口也会有公开的版本。方便外部访问。
              */
 
-//            val qpm = ctx.queryParamMap()
-
             val formatEnv = ctx.queryParam("format") == "env"
 
             val envMap = System.getenv().entries.asSequence()
@@ -202,7 +200,9 @@ object VideoServer : VideoServerRoutes() {
 
             val ec = getErrorCollector()
 
-            val para: AppConfigJson? = runCatching { appPara }
+            val _appPara: AppConfigJson? = runCatching {
+                appPara.copyNoPassword()
+            }
                 .onFailure { t ->
                     val msg = "err55449 read para error. ${t.localizedMessage}"
                     appLogger.error(msg)
@@ -222,7 +222,7 @@ object VideoServer : VideoServerRoutes() {
                 errLast = ec.getRecentErrorsLast(n = 5).map { it.formattedMessage },
                 errStatistics = ec.getStatistics(),
                 report = report,
-                appPara = para,
+                appPara = _appPara,
                 recordInfoStr = ReportState.curr.report_ctt.trim().lines(),
             )
 

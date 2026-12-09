@@ -6,6 +6,7 @@ import com.dkn.common.acommon.NN
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.server.ssh.SSHCommandParamsIfc
 import com.takahome.server.p33download.appCtx
+import com.takahome.server.p33download.config.AppConfigJson.Companion.getEnvPassword
 import com.takahome.server.p33download.config.AppSSHConfig
 import com.takahome.server.p33download.config.sshN
 import kotlin.concurrent.atomics.ExperimentalAtomicApi

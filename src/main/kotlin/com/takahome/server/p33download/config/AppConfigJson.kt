@@ -6,10 +6,10 @@ import com.dkn.common.acommon.*
 import com.dkn.jvm.bcommon.toJsonStringPretty_fastjson2
 import com.dkn.jvm.dcommon.AT2
 import com.dkn.jvm.dcommon.ATAssert
-import com.dkn.z_taka_etc1.p42etc.book.IDkSingleBookBuilder
+import com.dkn.z_taka_etc.p42etc.book.IDkSingleBookBuilder
 import com.takahome.server.jcommon.etc.EnvParserUtil
 import com.takahome.server.p30service.pgsql.JdbcPara
-import com.takahome.server.p33download.redis.AppRedisConfig
+import com.takahome.server.p30service.redis.AppRedisConfig
 import com.takahome.server.p33download.starter.v元数据查询损耗
 import com.takahome.server.p33download.user_data.config.UserConfigJson
 import com.takahome.server.p33download.user_data.zqd.VideoResolution.Companion.toVideoRes
@@ -72,7 +72,7 @@ class AppConfigJson(
      */
     val http_proxy: ProxyConfig? = null,
 
-    val ssh: List<AppSSHConfig>? = emptyList(),
+    var ssh: List<AppSSHConfig>? = emptyList(),
     val ip: String? = null,
     val port: Int = -1,
 
@@ -202,6 +202,8 @@ class AppConfigJson(
     //span下载时间的开始时刻 小时
     val sys_para_span_star_default: Int = 3,
 
+    val sys_recent_video_keep_number:Int=10,
+
     //-----------------下面是一些dev 等临时使用的控制参数 -------------------
     //在正式版本中 这些参数应该完全使用默认值。
 
@@ -254,28 +256,33 @@ class AppConfigJson(
     //-------------------------- 下面这些属性已经废除。
 
     //-----------------------------------------------
-    val _i_vJ精读_zac_start_day: String = "",// = "",// "20251022",
-    val _i_vJ精读_zac_start_book_title: String = "",// = "",// IDkBookSingleBuilder.dkbm_AChristmasCarol.book_title,
-    val _i_vF泛读_zac_start_day: String = "",//= "",// "20251022",
-    val _i_vF泛读_zac_start_book_title: String = "",// = "",// "20251020",
+    val _i_vJ_xxx_start_day: String = "",// = "",// "20251022",
+    val _i_vJ_xxx_start_book_title: String = "",// = "",// IDkBookSingleBuilder.dkbm_AChristmasCarol.book_title,
+    val _i_vF_xxx_start_day: String = "",//= "",// "20251022",
+    val _i_vF_xxx_start_book_title: String = "",// = "",// "20251020",
     //---------------------------
 
     //------------------------------------------
-    val _i_jkj视频选择的时间倍数: Double = 5.0,
-    val _i_jkj目录保存天数: Int = 3,
+    val _i_jkj_videoRatio: Double = 5.0,
+    val _i_jkj_keepDays: Int = 3,
 
     //----------------------------------------
-//    val v_精读_sbs_start_day: String = "20251020",
-//    val v_精读_sbs_start_book: String = "20251020",
-//    val v_泛读_sbs_start_day: String = "20251020",
-//    val v_泛读_sbs_start_book: String = "20251020",
 
 
-) : MeiliParaIfc {
+) : MeiliParaIfc, Cloneable {
 
     /*
 
      */
+
+
+    public override fun clone(): AppConfigJson {
+        try {
+            return super.clone() as AppConfigJson
+        } catch (e: CloneNotSupportedException) {
+            throw AssertionError(e)
+        }
+    }
 
     fun resType() = resolution.toVideoRes()
 
@@ -289,6 +296,13 @@ class AppConfigJson(
         ATAssert(version == "0.1") { "err77296 $msga only support version 0.1. " }
     }
 
+
+    fun copyNoPassword(): AppConfigJson {
+
+        val cfg = this.clone()
+        cfg.ssh = (cfg.ssh ?: emptyList()).map { it.copy(password = "") }
+        return cfg
+    }
 
 
     companion object {
@@ -309,7 +323,7 @@ class AppConfigJson(
 
 
         fun getEnvJobspanRatio(): Double {
-            val k="TKH_JOBPERIOD_RATIO"
+            val k = "TKH_JOBPERIOD_RATIO"
             return getEnvNN(k).toDouble()
         }
 
@@ -324,7 +338,6 @@ class AppConfigJson(
         }
 
         fun getEnv_Tkh_host_ip(): String = getEnvStr(ENVKEY_host_ip, docker_hostip_default)
-
 
 
         val user_json_pretty = Json {
@@ -403,13 +416,13 @@ class AppConfigJson(
                 daily_download_quota = faaa(size_1GB * 800.0).toString(),
                 down_max_rate = (size_1MB * 1.5).toLong().toString(),
                 down_min_rate = (size_1MB * 1.5).toLong().toString(),
-                _i_vJ精读_zac_start_day = "20251022",
+                _i_vJ_xxx_start_day = "20251022",
 
 
-                _i_vJ精读_zac_start_book_title = IDkSingleBookBuilder.dkbm_Eng_AChristmasCarol.book_title,
-                _i_vF泛读_zac_start_day = "20251020",
-                _i_vF泛读_zac_start_book_title = IDkSingleBookBuilder.dkbm_诡秘之主_AVZE.book_title,
-                _i_jkj目录保存天数 = 5,
+                _i_vJ_xxx_start_book_title = IDkSingleBookBuilder.dkbm_Eng_AChristmasCarol.book_title,
+                _i_vF_xxx_start_day = "20251020",
+                _i_vF_xxx_start_book_title = IDkSingleBookBuilder.dkbm_诡秘之主_AVZE.book_title,
+                _i_jkj_keepDays = 5,
             )
             /*
 
@@ -419,10 +432,6 @@ class AppConfigJson(
 	"jkj目录保存天数":5,
 	"jkj视频选择的时间倍数":5.0,
 	"socks_prod":"socks5://192.168.0.98:7890",
-	"vF泛读_zac_start_book_title":"诡秘之主-b62L",
-	"vF泛读_zac_start_day":"20251020",
-	"vJ精读_zac_start_book_title":"OxfordAChristmasCarol-ms9s",
-	"vJ精读_zac_start_day":"20251022",
 	"v_泛读_sbs_start_book":"20251020",
 	"v_泛读_sbs_start_day":"20251020",
 	"v_精读_sbs_start_book":"20251020",
@@ -453,11 +462,11 @@ class AppConfigJson(
                 daily_download_quota = faaa(size_1GB * 1.0).toString(),
                 down_max_rate = (size_1KB * 220.0).toLong().toString(),
                 down_min_rate = (size_1KB * 200.0).toLong().toString(),
-                _i_vJ精读_zac_start_day = "20251022",
+                _i_vJ_xxx_start_day = "20251022",
 
-                _i_vJ精读_zac_start_book_title = IDkSingleBookBuilder.dkbm_Eng_AChristmasCarol.book_title,
-                _i_vF泛读_zac_start_day = "20251020",
-                _i_vF泛读_zac_start_book_title = IDkSingleBookBuilder.dkbm_诡秘之主_AVZE.book_title,
+                _i_vJ_xxx_start_book_title = IDkSingleBookBuilder.dkbm_Eng_AChristmasCarol.book_title,
+                _i_vF_xxx_start_day = "20251020",
+                _i_vF_xxx_start_book_title = IDkSingleBookBuilder.dkbm_诡秘之主_AVZE.book_title,
 
             )
         }

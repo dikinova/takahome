@@ -59,7 +59,7 @@ fun updateDocDB() {
             timerSlow.scheduleWithFixedDelay(
                 //似乎原来的方法 用fast submit slow是不行的？不会运行？
                 catchAllRunnable {
-                    f_insert_meili_docsV2(ScanDocDBType.eUpdate)
+//                    f_insert_meili_docsV2(ScanDocDBType.eUpdate)
                 },
                 period.inSeconds / 5, period.inSeconds, TimeUnit.SECONDS
             )
@@ -69,7 +69,7 @@ fun updateDocDB() {
             val period = profileValue(300.minutes, 11.minutes)
             timerSlow.scheduleWithFixedDelay(
                 catchAllRunnable {
-                    f_insert_meili_docsV2(ScanDocDBType.eFull)
+//                    f_insert_meili_docsV2(ScanDocDBType.eFull)
                 },
                 period.inSeconds / 5, period.inSeconds, TimeUnit.SECONDS
             )

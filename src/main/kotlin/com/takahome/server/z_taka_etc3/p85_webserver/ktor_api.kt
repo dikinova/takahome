@@ -6,7 +6,7 @@ import com.dkn.dkmp.ytb.IPortsConfig
 import com.dkn.dkmp.ytb.IServiceUIKmp
 import com.dkn.dkmp.ytb.QueryRequest
 import com.dkn.dkmp.ytb.QueryResult
-import com.dkn.z_taka_etc1.p42etc.IFilesService
+import com.dkn.z_taka_etc.p42etc.IFilesService
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc
 import io.ktor.http.*
 import io.ktor.serialization.gson.*

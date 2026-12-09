@@ -25,7 +25,7 @@ import com.dkn.jvm.bcommon.log2_debug
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.ytbtool.YtbIdJava
 import com.dkn.jvm.ytbtool.parse_to_ytb_item
-import com.dkn.z_taka_etc1.p42etc.gbs
+import com.dkn.z_taka_etc.p42etc.gbs
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc
 import com.takahome.server.jcommon.MyGuidJava.Companion.toMyGuidJava
 import org.example.project.p50view_model.IServiceUI

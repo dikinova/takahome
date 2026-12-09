@@ -279,5 +279,5 @@ http://localhost:${envIfc.tki_port}/takahome/public/hello
 
     //---------------------------------------
 
-    println("step76976 installer main end all ok")
+    println("step77777 installer end all ok. It's a good day.")
 }

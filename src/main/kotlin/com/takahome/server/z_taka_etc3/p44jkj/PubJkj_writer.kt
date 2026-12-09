@@ -18,15 +18,15 @@ import com.dkn.jvm.ccommon.padZeroStr
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.ytbtool.download.VFileItem
 import com.dkn.jvm.ytbtool.parse_yid_from_filename_by_最后一个正则匹配区域
-import com.dkn.z_taka_etc1.TTSLib
-import com.dkn.z_taka_etc1.p42etc.book.IBkItem
-import com.dkn.z_taka_etc1.p42etc.book.IDkBkgroupMedia
-import com.dkn.z_taka_etc1.p42etc.book.MediaLang
-import com.dkn.z_taka_etc1.p42etc.book.gen_music_file
+import com.dkn.z_taka_etc.TTSLib
+import com.dkn.z_taka_etc.p42etc.book.IBkItem
+import com.dkn.z_taka_etc.p42etc.book.IDkBkgroupMedia
+import com.dkn.z_taka_etc.p42etc.book.MediaLang
+import com.dkn.z_taka_etc.p42etc.book.gen_music_file
 import com.takahome.server.jcommon.ffmpeg.FFMpegUtils
 import com.takahome.server.jcommon.ffmpeg.ext_m4a
 import com.takahome.server.p33download.appCtx
-import com.takahome.server.z_taka_etc3.etc.app
+import com.takahome.server.z_taka_etc3.etc._appOLD
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import org.apache.commons.io.FileUtils
@@ -408,8 +408,8 @@ upload-date 20221206
 
                             }
 
-                            val end_ok = app.m4afile_good_end
-                            val end_bad = app.m4afile_bad_end
+                            val end_ok = _appOLD.m4afile_good_end
+                            val end_bad = _appOLD.m4afile_bad_end
 
                             val tfs = when {
                                 m4af == m4afiles.last() -> {

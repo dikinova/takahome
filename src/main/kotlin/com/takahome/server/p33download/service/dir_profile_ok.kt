@@ -2,7 +2,7 @@ package com.takahome.server.p33download.service
 
 import com.dkn.jvm.bcommon.app_is_prod
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.z_taka_etc1.p42etc.old.prod_mode
+import com.dkn.z_taka_etc.p42etc.old.prod_mode
 import com.takahome.server.APPTITLE
 import java.time.Duration
 import kotlin.time.Duration.Companion.minutes

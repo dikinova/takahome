@@ -13,7 +13,7 @@ import com.dkn.jvm.ytbtool.*
 import com.dkn.jvm.ytbtool.YtbInfoJsonJava.Companion.to_video_ytbdownload_infojson_file
 import com.dkn.jvm.ytbtool.YtbRepoUtil.Companion.f_filename_title格式整理
 import com.dkn.jvm.ytbtool.YtbRepoUtil.Companion.f_filename_长度限制计算
-import com.dkn.z_taka_etc1.p42etc.YtbRepoBag
+import com.dkn.z_taka_etc.p42etc.YtbRepoBag
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc
 import org.apache.commons.io.FileUtils
 import java.io.File

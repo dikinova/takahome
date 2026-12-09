@@ -3,8 +3,8 @@ package com.takahome.server.zetc
 import com.dkn.jvm.server.etc.SoftLinkCmd
 import com.dkn.jvm.server.etc.app_repo_scan_dirs_all
 import com.dkn.jvm.server.etc.f_gen_softlinks
-import com.dkn.z_taka_etc1.p42etc.YtbRepoBag
-import com.dkn.z_taka_etc1.p42etc.f_build_core_simple_202509a
+import com.dkn.z_taka_etc.p42etc.YtbRepoBag
+import com.dkn.z_taka_etc.p42etc.f_build_core_simple_202509a
 import com.takahome.server.p33download.appCtx
 import java.io.File
 import java.text.MessageFormat

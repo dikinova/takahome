@@ -9,8 +9,8 @@ import com.dkn.jvm.bcommon.etc.DKResourceUtils
 import com.dkn.jvm.bcommon.log2_info
 import com.dkn.jvm.bcommon.makedirsIfNotExist
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.z_taka_etc1.p42etc.book.*
-import com.dkn.z_taka_etc1.p42etc.book.IDkSingleBookBuilder.Companion.dkbm_刘瑜_民主的细节
+import com.dkn.z_taka_etc.p42etc.book.*
+import com.dkn.z_taka_etc.p42etc.book.IDkSingleBookBuilder.Companion.dkbm_刘瑜_民主的细节
 import com.takahome.server.p33download.zetc.f_sync_stepbystep_to_DiskP_phuser
 import org.apache.commons.io.FileUtils
 import java.io.File

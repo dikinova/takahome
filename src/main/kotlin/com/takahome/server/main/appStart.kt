@@ -13,10 +13,10 @@ import com.dkn.jvm.ccommon.mybeep
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.dcommon.ATAssert
 import com.dkn.jvm.dcommon.build_atsys_demo1
-import com.dkn.z_taka_etc1.TTSLib
-import com.dkn.z_taka_etc1.p42etc.WebClient
-import com.dkn.z_taka_etc1.p42etc.book.IDkSingleBookBuilder
-import com.dkn.z_taka_etc1.p80ui_kmp.main_init_kmp
+import com.dkn.z_taka_etc.TTSLib
+import com.dkn.z_taka_etc.p42etc.WebClient
+import com.dkn.z_taka_etc.p42etc.book.IDkSingleBookBuilder
+import com.dkn.z_taka_etc.p80ui_kmp.main_init_kmp
 import com.takahome.installer.InstallAppIfc.Companion.RunLevel99_AllOK
 import com.takahome.server.APPTITLE
 import com.takahome.server.APPVERSION

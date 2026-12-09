@@ -1,7 +1,7 @@
 package com.takahome.server.p33download.user_data.parser
 
 import com.dkn.jvm.ytbtool.parse_CListMD_to_channel_pairs_simple_b
-import com.dkn.z_taka_etc1.p42etc.old.ChanMap
+import com.dkn.z_taka_etc.p42etc.old.ChanMap
 import com.takahome.server.p33download.pojo.ChanId.Companion.toChanId
 import com.takahome.server.p33download.user_data.zqd.f_calsize_通过分辨率和时间长度进行估算
 import java.io.File

@@ -7,7 +7,7 @@ import com.dkn.jvm.ccommon.padZeroStr
 import com.dkn.jvm.dcommon.AT2.Companion.log_warn
 import com.dkn.jvm.ytbtool.YtbInfoJsonJava
 import com.dkn.jvm.ytbtool.download.VFileItem
-import com.dkn.z_taka_etc1.p42etc.old.IYtbChannelLib
+import com.dkn.z_taka_etc.p42etc.old.IYtbChannelLib
 import java.time.Duration
 import java.time.LocalDate
 

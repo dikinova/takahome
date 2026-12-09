@@ -16,7 +16,7 @@ import com.dkn.jvm.dcommon.listFilesAsList
 import com.dkn.jvm.server.etc.dateToEpochMillis
 import com.dkn.jvm.ytbtool.YtbIdSimple
 import com.dkn.jvm.ytbtool.download.cmdRunnerDefault
-import com.dkn.z_taka_etc1.p42etc.IRepoServiceC
+import com.dkn.z_taka_etc.p42etc.IRepoServiceC
 import com.takahome.installer.InstallAppIfc.Companion.RunLevel10_INIT
 import com.takahome.server.jcommon.memory.JvmMemoryMonitor
 import com.takahome.server.p30service.UserDataServiceIfc
@@ -30,8 +30,8 @@ import com.takahome.server.p30service.pgsql.PgsqlDataBaseService
 import com.takahome.server.p33download.config.AppConfigJson
 import com.takahome.server.p33download.config.AppConfigJson.Companion.config_json_pretty
 import com.takahome.server.p33download.pojo.ChanId
-import com.takahome.server.p33download.redis.AppRedisConfig
-import com.takahome.server.p33download.redis.HasRedisClientIfc
+import com.takahome.server.p30service.redis.AppRedisConfig
+import com.takahome.server.p30service.redis.HasRedisClientIfc
 import com.takahome.server.p33download.service.RepoServiceBaseIfc
 import com.takahome.server.p33download.starter.app_timer_scheduler_fast
 import com.takahome.server.p33download.starter.app_timer_scheduler_slow

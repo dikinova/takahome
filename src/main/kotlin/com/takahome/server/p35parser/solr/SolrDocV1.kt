@@ -52,6 +52,9 @@ class SolrDocV1() : CalCHashIfc {
     这是 download-date的整数形式。比如 20250101 20251231的形式
 
     是这个yvid之下的最后一个成功下载mp4文件的mtime时间来计算。
+
+    todo 为了方便排序 应该增加一个下载的秒数。？ 最后成功下载的秒数值。？方便根据下载时间排序？
+
      */
     @Field
     var dd: Int? = 0

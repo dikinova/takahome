@@ -25,8 +25,8 @@ function user_start_database
         #将database.env拷贝 不需要 restart.sh中已经处理。
         #cp ./database.env ./base/database.env
 
-        sudo podman --version
-        or exit 29
+#         sudo podman --version
+#         or exit 29
 
         if not sudo podman network exists dbsedb-net
             #如果不判断 而是简单的重复创建 将报告错误
@@ -73,7 +73,6 @@ function print_info
         log "password: $tki_password"
         log "open takahome: http://localhost:$tki_port/takahome/public/hello"
     end
-
     or exit 74
 end
 
@@ -120,7 +119,6 @@ function wait_takahome_ready
         set -l result (curl -fsSL "http://localhost:$tki_port/takahome/api/info?format=env" 2>/dev/null)
 
         if test $status -eq 0
-
             if string match -q 'runLevel=99' -- $result; and \
                string match -q 'runLevel=99' -- $result; and \
                string match -q 'errCnt=0' -- $result

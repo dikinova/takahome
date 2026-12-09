@@ -13,7 +13,7 @@ import com.dkn.jvm.server.ssh.L
 import com.dkn.jvm.ytbtool.YtbIdJava
 import com.dkn.jvm.ytbtool.parse_map_from_dirlike_name
 import com.dkn.jvm.ytbtool.toYtbIdJava
-import com.dkn.z_taka_etc1.p42etc.old.ChanMap
+import com.dkn.z_taka_etc.p42etc.old.ChanMap
 import com.takahome.server.p30service.UserDataServiceIfc
 import com.takahome.server.p30service.etc.AppDirLayout
 import com.takahome.server.p33download.DownloadPhraseType

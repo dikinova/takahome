@@ -5,7 +5,7 @@ package com.takahome.server.p33download.starter
 import com.dkn.common.acommon.size_1MB
 import com.dkn.common.acommon.splitLinesSimple2025aTextPreprocessor
 import com.dkn.jvm.bcommon.geturl
-import com.dkn.z_taka_etc1.p42etc.old.path_mnt_q
+import com.dkn.z_taka_etc.p42etc.old.path_mnt_q
 import com.takahome.server.p33download.zetc.MyLoggingThreadFactory
 import java.io.File
 import java.time.Duration

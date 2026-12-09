@@ -9,8 +9,8 @@ import com.dkn.dkmp.ytb.QueryResult
 import com.dkn.dkmp.ytb.UserResItem
 import com.dkn.jvm.bcommon.toJsonStringPretty_fastjson2
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.z_taka_etc1.p42etc.IFilesService
-import com.dkn.z_taka_etc1.p42etc.gbs
+import com.dkn.z_taka_etc.p42etc.IFilesService
+import com.dkn.z_taka_etc.p42etc.gbs
 import com.takahome.server.jcommon.MyGuidJava
 import com.takahome.server.jcommon.UserResItemJava
 import com.takahome.server.jcommon.compare_UserResItemKmp_dir_java

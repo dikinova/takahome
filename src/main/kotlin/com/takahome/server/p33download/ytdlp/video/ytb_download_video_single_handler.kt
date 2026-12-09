@@ -22,8 +22,8 @@ import com.dkn.jvm.ytbtool.YtbInfoJsonJava.Companion.to_video_ytbdownload_infojs
 import com.dkn.jvm.ytbtool.download.DownResult
 import com.dkn.jvm.ytbtool.download.VideoParaIfc
 import com.dkn.jvm.ytbtool.download.cmdRunnerDefault
-import com.dkn.z_taka_etc1.p42etc.AutoGenPrefix
-import com.dkn.z_taka_etc1.p42etc.YtbRepoBag
+import com.dkn.z_taka_etc.p42etc.AutoGenPrefix
+import com.dkn.z_taka_etc.p42etc.YtbRepoBag
 import com.github.houbb.heaven.util.util.RandomUtil
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.jcommon.ffmpeg.FFMpegUtils

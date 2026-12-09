@@ -32,7 +32,7 @@ import com.takahome.server.p33download.config.AppConfigJson.Companion.getEnvStr
 import com.takahome.server.p33download.config.AppConfigJson.Companion.getEnv_Tkh_host_ip
 import com.takahome.server.p33download.config.AppConfigJson.Companion.replaceEnv
 import com.takahome.server.p33download.jobs.IMyWrapper
-import com.takahome.server.p33download.redis.AppRedisConfig
+import com.takahome.server.p30service.redis.AppRedisConfig
 import com.takahome.server.p33download.service.mp4_r_para_init
 import com.takahome.server.p33download.starter.app_timer_scheduler_slow
 import com.takahome.server.p33download.user_data.zac.UserDataServiceImplA

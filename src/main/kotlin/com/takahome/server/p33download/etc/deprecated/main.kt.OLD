@@ -1,4 +1,4 @@
-package com.dkn.z_taka_etc1.p43app.config// 需要添加依赖
+package com.dkn.z_taka_etc.p43app.config// 需要添加依赖
 // implementation("com.typesafe:config:1.4.2")  // 支持 JSON5 的 HOCON
 // 或使用专门库
 // implementation("com.github.everit-org.json5:json5:1.0.0")

@@ -1,7 +1,7 @@
 package com.takahome.server.z_taka_etc3.p44jkj
 
 import com.dkn.jvm.bcommon.app_is_prod
-import com.dkn.z_taka_etc1.p42etc.old.path_mnt_q
+import com.dkn.z_taka_etc.p42etc.old.path_mnt_q
 import java.io.File
 
 fun app_jkj_target_dir(): File {

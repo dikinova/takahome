@@ -50,7 +50,7 @@ fun f_insert_meili_docsV2(scanType: ScanDocDBType) {
 有两种调用方式。
 
     每隔5分钟。扫描一次fsctt表格。
-        fsitem fsctt都增加update-time字段。
+        fsitem fsctt都增加 update-time 字段。
         通过 update_time 获取最新的数据，进行处理。
         update-time建立index
 

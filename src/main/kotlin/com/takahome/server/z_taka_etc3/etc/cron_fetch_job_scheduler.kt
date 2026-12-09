@@ -2,7 +2,7 @@ package com.takahome.server.z_taka_etc3.etc
 
 import com.dkn.jvm.bcommon.app_is_prod
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.z_taka_etc1.p42etc.old.prod_mode
+import com.dkn.z_taka_etc.p42etc.old.prod_mode
 import com.takahome.server.p33download.service.cron_searchV100_job_duration_conf
 import org.quartz.CronScheduleBuilder
 import org.quartz.ScheduleBuilder

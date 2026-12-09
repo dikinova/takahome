@@ -11,16 +11,14 @@ export DLVersion=v1.0.28
 set -g gradleFile "gradle-9.1.0-bin.zip"
 
 #----------------------------------------------------------
-function sudo
+function sudop
     #ubuntu26中使用rust-sudo 于是禁用-E选项。fuck。
     # sudo 自身的選項，直接交給原生 sudo
-    if contains -- "$argv[1]" -v -k -l
-        command sudo $argv
-        return $status
-    end
-
+    #     if contains -- "$argv[1]" -v -k -l
+    #         command sudo $argv
+    #         return $status
+    #     end
     set -l env_args
-
     for name in http_proxy https_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY
         if set -q $name
             set -a env_args "$name=$$name"
@@ -227,11 +225,11 @@ end
 #----------------------------------------------------------
 function pull_images
     #sudo -E
-    sudo podman pull docker.io/library/postgres:17 &&\
-    sudo podman pull docker.io/library/redis:8.2 &&\
-    sudo podman pull docker.io/library/solr:9.11 &&\
-    sudo podman pull docker.io/nginx/nginx-unprivileged:alpine3.24
-    or exit 21
+    sudop podman pull docker.io/library/postgres:17 &&\
+    sudop podman pull docker.io/library/redis:8.2 &&\
+    sudop podman pull docker.io/library/solr:9.11 &&\
+    sudop podman pull docker.io/nginx/nginx-unprivileged:alpine3.24
+    or exit 34
 end
 
 function clean_files
@@ -370,7 +368,16 @@ function __main__
     log "=================================================="
     sleep 1s
 
-#     export PATH=/usr/local/bin:$PATH
+    #     export PATH=/usr/local/bin:$PATH
+
+    if true
+        export LANG=C.UTF-8
+        export LC_ALL=C.UTF-8
+
+        #下面是fish脚本的标准写法
+        set -x LANG C.UTF-8
+        set -x LC_ALL C.UTF-8
+    end
 
     if true
         #distro 的值就是函數 get_linux_distro 的輸出結果（stdout）。

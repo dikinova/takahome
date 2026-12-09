@@ -1,6 +1,8 @@
 #!/bin/bash
 set -e
 
+#不要执行任何clean的动作。方便重复调用编译。
+
 echo step26539
 
 if (( 1 == 0 )); then

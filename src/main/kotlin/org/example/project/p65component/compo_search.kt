@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.dkn.common.acommon.EDatasourceType
 import com.dkn.common.acommon.log_debug
 import com.dkn.dkmp.gui.IUiResEntry
-import com.dkn.z_taka_etc1.p80ui_kmp.todo.ListDirs
+import com.dkn.z_taka_etc.p80ui_kmp.todo.ListDirs
 import org.example.project.p50view_model.IServiceUI
 
 

@@ -110,17 +110,16 @@ RUN apt-get update && \
     npm --version && \
     rm -rf /var/lib/apt/lists/*
 
+
+RUN apt-get update && \
+    apt-get install -y \
+      pipx && \
+    rm -rf /var/lib/apt/lists/*
+
 # yt-dlp
 RUN apt-get update && \
     python3 -m pip install -U "yt-dlp[default]" --break-system-packages && \
     rm -rf /var/lib/apt/lists/*
-
-
-#RUN apt-get update && \
-#    apt-get install -y \
-#      pipx && \
-#    rm -rf /var/lib/apt/lists/*
-
 
 
 

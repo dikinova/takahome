@@ -12,8 +12,8 @@ import com.dkn.jvm.bcommon.to_editor_lines_c
 import com.dkn.jvm.ytbtool.YtbRepoDItem
 import com.dkn.jvm.ytbtool.parse_map_from_dirlike_name
 import com.dkn.jvm.ytbtool.parse_mp4_fname_yvid
-import com.dkn.z_taka_etc1.p42etc.ExtCloc
-import com.dkn.z_taka_etc1.p42etc.YtbRepoBag
+import com.dkn.z_taka_etc.p42etc.ExtCloc
+import com.dkn.z_taka_etc.p42etc.YtbRepoBag
 import java.io.File
 
 

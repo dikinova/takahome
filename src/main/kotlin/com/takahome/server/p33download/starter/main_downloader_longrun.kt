@@ -19,7 +19,7 @@ import com.takahome.server.p30service.pgsql.profileValue
 import com.takahome.server.p33download.*
 import com.takahome.server.p33download.etc.f_cal_TodayDownloaded
 import com.takahome.server.p33download.jobs.inMillis
-import com.takahome.server.p33download.redis.withRedisLock
+import com.takahome.server.p30service.redis.withRedisLock
 import com.takahome.server.p33download.service.toLockName
 import com.takahome.server.p33download.service.app_main_job_duration_循环等待时间
 import com.takahome.server.p33download.starter.edu2026.f_edu26_PhraseConfig

@@ -3,9 +3,9 @@ package org.example.project.p70ui
 import com.dkn.dkmp.ytb.GlobalStateKmp
 import com.dkn.dkmp.ytb.IPortsConfig
 import com.dkn.dkmp.ytb.IServiceUIKmp
-import com.dkn.z_taka_etc1.p42etc.IGService
-import com.dkn.z_taka_etc1.p42etc.MyFileService
-import com.dkn.z_taka_etc1.p42etc.gbs
+import com.dkn.z_taka_etc.p42etc.IGService
+import com.dkn.z_taka_etc.p42etc.MyFileService
+import com.dkn.z_taka_etc.p42etc.gbs
 import com.google.inject.Guice
 import com.google.inject.Injector
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc

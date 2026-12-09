@@ -1,8 +1,8 @@
 package com.takahome.server.p33download.zetc.tool
 
 import com.dkn.jvm.bcommon.log2_info
-import com.dkn.z_taka_etc1.TTSLib.gen_tts_m4a_audio_file
-import com.dkn.z_taka_etc1.p42etc.WebServer
+import com.dkn.z_taka_etc.TTSLib.gen_tts_m4a_audio_file
+import com.dkn.z_taka_etc.p42etc.WebServer
 import com.takahome.server.jcommon.ffmpeg.FFMpegUtils
 import com.takahome.server.main.mainInitPreparationCommon
 import com.takahome.server.p30service.pgsql.InitCommonParaIfc

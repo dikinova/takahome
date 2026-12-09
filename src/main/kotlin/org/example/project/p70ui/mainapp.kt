@@ -7,8 +7,8 @@ import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import com.dkn.jvm.bcommon.log2_debug
 import com.dkn.jvm.ccommon.mybeep
-import com.dkn.z_taka_etc1.p42etc.gbs
-import com.dkn.z_taka_etc1.p42etc.parse_firefox_bookmarks
+import com.dkn.z_taka_etc.p42etc.gbs
+import com.dkn.z_taka_etc.p42etc.parse_firefox_bookmarks
 import com.takahome.server.p33download.zetc.main_server_module_init
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow

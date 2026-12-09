@@ -10,11 +10,11 @@ import com.dkn.jvm.bcommon.app_is_prod
 import com.dkn.jvm.bcommon.formatter_date_yyyyMMdd
 import com.dkn.jvm.bcommon.makedirsIfNotExist
 import com.dkn.jvm.ccommon.learn.RandomExample
-import com.dkn.z_taka_etc1.p42etc.book.IDkBkgroupMedia
-import com.dkn.z_taka_etc1.p42etc.book.IDkSingleBookBuilder
-import com.dkn.z_taka_etc1.p42etc.book.RandomNormalDisCfg
-import com.dkn.z_taka_etc1.p42etc.old.chalib_2025
-import com.dkn.z_taka_etc1.p42etc.old.path_mnt_q
+import com.dkn.z_taka_etc.p42etc.book.IDkBkgroupMedia
+import com.dkn.z_taka_etc.p42etc.book.IDkSingleBookBuilder
+import com.dkn.z_taka_etc.p42etc.book.RandomNormalDisCfg
+import com.dkn.z_taka_etc.p42etc.old.chalib_2025
+import com.dkn.z_taka_etc.p42etc.old.path_mnt_q
 import com.takahome.server.p33download.appPara
 import java.io.File
 import java.time.Duration
@@ -23,7 +23,7 @@ import java.time.LocalDateTime
 
 //
 val app_jkj_DirKeepDay: Int by lazy {
-    appPara._i_jkj目录保存天数
+    appPara._i_jkj_keepDays
 //    if (app_is_prod) 5 else 3
 }
 val app_jkj_DirTmpDay: Int by lazy {

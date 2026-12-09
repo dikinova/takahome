@@ -87,7 +87,7 @@ fun f_L_clean_work_etc_dir(timerVerySlow: ScheduledExecutorService) {
 fun f_L_clean_log_dva_dir(timerVerySlow: ScheduledExecutorService) {
     timerVerySlow.scheduleAtFixedRate(
         catchAllRunnable {
-            val dir = appDirLayout.work_log_dva_dir
+            val dir = appDirLayout.app_index_etc_dlog_dir
             val dur = 30.days
             f_delete_files(dir, dur)
         },

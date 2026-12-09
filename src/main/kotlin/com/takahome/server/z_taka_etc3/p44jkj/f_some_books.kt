@@ -11,8 +11,8 @@ import com.dkn.jvm.ytbtool.YtbInfoJsonJava.Companion.channel_id_NN
 import com.dkn.jvm.ytbtool.YtbRepoDItem
 import com.dkn.jvm.ytbtool.YtbRepoDItem.Companion.tmp_duration
 import com.dkn.jvm.ytbtool.YtbRepoDItem.Companion.tmp_infojson_NN
-import com.dkn.z_taka_etc1.p42etc.book.f_split_长度大致均匀划分_V1
-import com.dkn.z_taka_etc1.p42etc.old.chalib_2025
+import com.dkn.z_taka_etc.p42etc.book.f_split_长度大致均匀划分_V1
+import com.dkn.z_taka_etc.p42etc.old.chalib_2025
 import com.takahome.server.jcommon.ffmpeg.FFMpegUtils
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.starter.path_audiobooks_dir_q_audiobooks

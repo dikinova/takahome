@@ -36,6 +36,10 @@ class AppDirLayout {
     //    val app_file_dir = File(app_dir_taka_, "file").makedirs_if_not_exist()
     val app_index_dir = File(_app_dir_taka_, "index").makedirsIfNotExist()
     val app_index_video_dir = File(app_index_dir, "video").makedirsIfNotExist()
+
+    val app_index_etc_RecentVideos_dir = File(app_index_dir, "etc/recent_videos").makedirsIfNotExist()
+    val app_index_etc_dlog_dir = File(app_index_dir, "etc/dlog").makedirsIfNotExist()
+
     val app_index_data_dir = File(app_index_dir, "data").makedirsIfNotExist()
     val app_index_publicInfo_dir = File(app_index_dir, "public_info").makedirsIfNotExist()
     val app_index_tmp_dir = File(app_index_dir, "tmp").makedirsIfNotExist()
@@ -60,7 +64,7 @@ class AppDirLayout {
     val work_log_dir by lazy { File(work_dir, "log").makedirsIfNotExist() }
     val work_file_dir by lazy { File(work_dir, "file").makedirsIfNotExist() }
 
-    val work_log_dva_dir by lazy { File(work_log_dir, "dva").makedirsIfNotExist() }
+//    val work_log_dva_dir by lazy { File(work_log_dir, "dva").makedirsIfNotExist() }
 
 //    val work_log_dir = File(work_dir, "log").makedirs_if_not_exist()
 
@@ -96,7 +100,7 @@ class AppDirLayout {
     目前不支持repo目录动态的改变。必须在启动的时候明确固定，不会有任何变动。
      */
 
-    val ytb_video get() = File(app_index_dir, "yvideo").makedirsIfNotExist()
+    val ytb_video get() = File(app_index_dir, "ytb_video").makedirsIfNotExist()
     val ytb_video_tmp_dir get() = File(this.ytb_video, "tmp").makedirsIfNotExist()
     val ytb_video_data get() = File(ytb_video, "data").makedirsIfNotExist()
     val ytb_video_data_html get() = File(ytb_video_data, "html").makedirsIfNotExist()

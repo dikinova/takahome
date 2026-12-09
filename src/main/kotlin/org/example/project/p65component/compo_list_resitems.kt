@@ -29,9 +29,9 @@ import com.dkn.dkmp.gui.IUiResEntry
 import com.dkn.jvm.bcommon.log2_debug
 import com.dkn.jvm.bcommon.toJsonStringPretty_fastjson2
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.z_taka_etc1.p80ui_kmp.component.AlertDialogExample
-import com.dkn.z_taka_etc1.p80ui_kmp.component.ScrollableLazyColumnWithDraggableScrollbar
-import com.dkn.z_taka_etc1.p80ui_kmp.etc.f_dialog_simple_a
+import com.dkn.z_taka_etc.p80ui_kmp.component.AlertDialogExample
+import com.dkn.z_taka_etc.p80ui_kmp.component.ScrollableLazyColumnWithDraggableScrollbar
+import com.dkn.z_taka_etc.p80ui_kmp.etc.f_dialog_simple_a
 import com.takahome.server.jcommon.UserResItemJava
 import org.example.project.p50view_model.IServiceUI
 

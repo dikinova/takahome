@@ -12,7 +12,7 @@ import com.dkn.jvm.ytbtool.YtbInfoJsonJava
 import com.dkn.jvm.ytbtool.YtbMetaJson
 import com.dkn.jvm.ytbtool.YtbMetaJsonFileInfo
 import com.dkn.jvm.ytbtool.parse_yid_from_filename_by_最后一个正则匹配区域_old
-import com.dkn.z_taka_etc1.p42etc.YtbRepoBag
+import com.dkn.z_taka_etc.p42etc.YtbRepoBag
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.takahome.server.p33download.service.is_ytb_repo_meta_info_json
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc

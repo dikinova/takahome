@@ -18,7 +18,7 @@ import com.dkn.dkmp.ytb.YtbUrlItem
 import com.dkn.jvm.bcommon.log2_debug
 import com.dkn.jvm.ccommon.etc.GetClipboard
 import com.dkn.jvm.ytbtool.parse_to_ytb_item
-import com.dkn.z_taka_etc1.p42etc._f_打开编辑视频主目录文件
+import com.dkn.z_taka_etc.p42etc._f_打开编辑视频主目录文件
 import com.takahome.server.p33download.user_data.bookmark.etc.IFirefoxBookmarkService
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc
 import org.example.project.etc.BrowserUtil

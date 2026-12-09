@@ -14,7 +14,7 @@ interface IAppOLDV1 {
 
 }
 
-val app: IAppOLDV1 by lazy {
+val _appOLD: IAppOLDV1 by lazy {
 
 
     val good_end_file = File(work_cache_dir(), "good.m4a")

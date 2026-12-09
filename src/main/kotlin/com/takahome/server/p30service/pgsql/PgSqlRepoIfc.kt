@@ -837,13 +837,13 @@ where a = 1 and
             val dataSource = HikariDataSource().apply {
                 jdbcUrl = jpdefault.jdbcUrl// "jdbc:postgresql://localhost:5432/takahome_app_prod"
                 username = jpdefault.username//"postgres"
-                password = jpdefault.password//"postgres"
+                password = "postgres"//jpdefault.password//"postgres"
 
                 if (p != null) {
                     // "jdbc:postgresql://localhost:5432/takahome_app_dev"
                     jdbcUrl = p.jdbcUrl.replaceEnv()
                     username = p.username?.trimToNull() ?: jpdefault.username
-                    password = p.password?.trimToNull() ?: getEnvPassword()
+                    password = getEnvPassword()
                 }
 
                 log_info("step66652 jdbcUrl: $jdbcUrl")

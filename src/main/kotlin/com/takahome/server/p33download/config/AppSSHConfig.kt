@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 
 @Serializable
-class AppSSHConfig(
+data class AppSSHConfig(
     val host: String,
     val port: Int = 22,
     val username: String,
