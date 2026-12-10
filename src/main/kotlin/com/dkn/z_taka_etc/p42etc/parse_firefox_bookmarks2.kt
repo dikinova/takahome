@@ -6,19 +6,19 @@ import com.dkn.dkmp.etc.BmkTag
 import com.dkn.dkmp.etc.FFBookMarkItem
 import com.takahome.server.jcommon.MyGuidJava
 import com.takahome.server.jcommon.UserResItemJava
-import com.takahome.server.p30service.bookmark.IFirefoxBookmarkParserPara
+import com.takahome.server.p30service.bookmark.FirefoxBookmarkParserParaIfc
 import com.takahome.server.p30service.etc.app_work_data_dir
 import com.takahome.server.p33download.user_data.bookmark.FFBKData
-import com.takahome.server.p33download.user_data.bookmark.etc.IFirefoxBookmarkService
+import com.takahome.server.p33download.user_data.bookmark.etc.OLDFirefoxBookmarkServiceIfc
 import com.takahome.server.p33download.user_data.bookmark.etc.list_ffbk_files
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc
 import java.io.File
 
-fun parse_firefox_bookmarks(cfg: ConfigUnknownCIfc): IFirefoxBookmarkService {
+fun parse_firefox_bookmarks(cfg: ConfigUnknownCIfc): OLDFirefoxBookmarkServiceIfc {
 
     val data: FFBKData =
         parse_ffbkOLD(object :
-            IFirefoxBookmarkParserPara {
+            FirefoxBookmarkParserParaIfc {
             override val personalWorkDir: File?
                 get() = if (cfg.firefox_bookmark_writefile) cfg.work_dir else null
             override val firefoxBookmarkFile: File?
@@ -83,7 +83,7 @@ fun parse_firefox_bookmarks(cfg: ConfigUnknownCIfc): IFirefoxBookmarkService {
         .toSet()
         .toList()
 
-    return object : IFirefoxBookmarkService {
+    return object : OLDFirefoxBookmarkServiceIfc {
         override fun getitem(yvid: String): FFBookMarkItem? {
             return ytb_all_map.get(yvid)
         }

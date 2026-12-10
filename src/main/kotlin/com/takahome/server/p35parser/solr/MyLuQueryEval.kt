@@ -2,47 +2,20 @@ package com.takahome.server.p35parser.solr
 
 import com.dkn.common.acommon.NN
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.jvm.ytbtool.YtbIdJava
 import org.apache.lucene.search.BooleanClause
 import org.apache.lucene.search.BooleanQuery
 import org.apache.lucene.search.Query
 import org.apache.lucene.search.TermQuery
 
 
-interface IVideoSearchDoc {
-
-    val id:String
-    val title:String
-
-    val tags: List<String>
-
-    val note:String get() = title
-
-    val yvid: YtbIdJava
-    val ypid: List<YtbIdJava> get() = emptyList()
-    val mdate: Int get() = -1
-    val udate: Int get() = -1
-    val chanid: YtbIdJava? get() = null
-    val score: Int get() = -1
-    val todo: Boolean get() = false
-
-
-    companion object {
-        val query_default = "default"
-
-    }
-
-}
-
-
 interface MyLuQueryEval {
-    fun eval(query: Query, doc: IVideoSearchDoc): Boolean {
+    fun eval(query: Query, doc: VideoSearchDocIfc): Boolean {
         return when (query) {
             is TermQuery -> {
                 val tmField = query.term.field()
                 val tmText = query.term.text()
                 when (tmField) {
-                    IVideoSearchDoc.query_default -> AT3.unimplemented()
+                    VideoSearchDocIfc.query_default -> AT3.unimplemented()
 
                     "yvid" -> (doc.yvid.id) == tmText
 

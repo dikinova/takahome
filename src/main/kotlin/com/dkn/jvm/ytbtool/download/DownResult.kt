@@ -64,7 +64,6 @@ class DownResult(
     var ytb_info_json: YtbInfoJsonJava? = null,
 ) {
 
-
     var error_hint: String? = null
 
     @Transient

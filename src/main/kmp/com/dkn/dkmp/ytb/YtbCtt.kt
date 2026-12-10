@@ -10,14 +10,14 @@ import kotlin.concurrent.atomics.ExperimentalAtomicApi
 object YtbCtt : IYtbCtt {
 
     val FHCT = "ct"
+
     private val FHCT_ = "$FHCT-"
 
-    //    val ytb_url_prefix_www_youtube_com = "https://www.youtube.com/"
-    val ytb_url_prefix_www_youtube_com2 = "https://www.youtube.com"
+    val ytb_url_https_www_youtube_com = "https://www.youtube.com"
 
-    val ytb_url_prefix_www_youtube_com_watch = "https://www.youtube.com/watch"
+    val ytb_url_https_www_youtube_com_watch = "https://www.youtube.com/watch"
 
-    private val ytb_url_prefix_www_youtube_playlist = "${ytb_url_prefix_www_youtube_com2}/playlist"
+    private val ytb_url_prefix_www_youtube_playlist = "${ytb_url_https_www_youtube_com}/playlist"
     val https_www_youtube_com_shorts = "https://${www_youtube_com_shorts}"
 
     private val tmpobj = AtomicInt(0)
@@ -106,7 +106,7 @@ https://www.youtube.com/shorts/oLPuVCxsBNE
 }
 
 //channelId 都是用这个字符串开头。
-val ChannelHead = "UC"
+val ChannelIdHead = "UC"
 
 
 var media_min_filesize_音频视频文件最小长度 = run {

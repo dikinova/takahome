@@ -2,6 +2,8 @@ set -e
 
 cp ../database.env ./database.env
 
+
+
 set -a
 source database.env
 set +a

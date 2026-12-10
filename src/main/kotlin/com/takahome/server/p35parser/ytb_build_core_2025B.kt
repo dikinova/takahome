@@ -612,7 +612,7 @@ ${infos.joinToString("\n")}
 
     log_info("\n$info_basic")
 
-    log2_debug("step 160")
+    log_debug("step 160")
 
     val yvid_all = id视频VA//.toList().toSet()
 
@@ -641,13 +641,13 @@ ${infos.joinToString("\n")}
 
     val ypid_list = id列表PA.toList().sorted()
 
-    log2_debug("ivcnt ${yvid_all.size} ipcnt ${ypid_list.size}")
+    AtLogger.debug { ("ivcnt ${yvid_all.size} ipcnt ${ypid_list.size}") }
 
     if (false) {
         val ig_tmpa = cc集合EA.groupBy({ DGroupKey(it.p_ip, it.iv) }, { it })
     }
 
-    log2_debug("step 163")
+    log_debug("step 163")
 
     /*
     获取其下面的所有 yvid即可
@@ -655,7 +655,7 @@ ${infos.joinToString("\n")}
     val ig_pip = cc集合EA.groupBy({ it.p_ip }, { it })
     val ig_ip = cc集合EA.groupBy({ it.ip }, { it })
 
-    log2_debug("step 165")
+    log_debug("step 165")
 
     /*
     如果有目录，那么目录 item也会在其中。
@@ -663,7 +663,7 @@ ${infos.joinToString("\n")}
      */
     val ig_id = cc集合EA.groupBy({ it.iv }, { it })
 
-    log2_debug("step 168")
+    log_debug("step 168")
 
     val plists = ypid_list.asSequence()
         .map { ip: String ->

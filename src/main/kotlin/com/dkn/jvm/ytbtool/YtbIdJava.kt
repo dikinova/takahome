@@ -7,13 +7,13 @@ import com.dkn.common.acommon.ytb.to_yid_encoded
 import com.dkn.common.acommon.ytb.to_yid_original
 import com.dkn.dkmp.ytb.YvidLen
 import com.dkn.dkmp.ytb.www_youtube_com_watch
-import com.takahome.server.p33download.user_data.bookmark.IYtbIdFFBKMeta
-import com.takahome.server.p33download.user_data.zdkn.VideoResolution
+import com.takahome.server.p33download.user_data.bookmark.YtbIdFFBKMetaIfc
+import com.takahome.server.p33download.user_data.zdkn.VideoResolutionType
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 
 
-interface IYtbId {
+interface YtbIdIfc {
     val id: String
 
     val is_yvid get() = id.length == YvidLen
@@ -49,7 +49,7 @@ interface IYtbId {
 }
 
 @Serializable
-data class YtbIdSimple(override val id: String) : IYtbId {
+data class YtbIdSimple(override val id: String) : YtbIdIfc {
     /*
     这个类唯一的key必须是id 并且 不能有任何其他字段。
 
@@ -67,7 +67,7 @@ data class YtbIdSimple(override val id: String) : IYtbId {
 
 
 @Serializable
-data class YtbIdJava(override val id: String) : IYtbId, IYtbIdFFBKMeta {
+data class YtbIdJava(override val id: String) : YtbIdIfc, YtbIdFFBKMetaIfc {
     /*
 
      */
@@ -78,7 +78,7 @@ data class YtbIdJava(override val id: String) : IYtbId, IYtbIdFFBKMeta {
     }
 
     @Transient
-    var folder_resolution: VideoResolution? = null
+    var folderResolution: VideoResolutionType? = null
 
 
     @Transient

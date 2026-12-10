@@ -11,7 +11,7 @@ package com.takahome.server.p33download
 
 
 import com.dkn.common.acommon.prevent_too_often
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.time.Duration.Companion.hours
@@ -20,7 +20,7 @@ import kotlin.time.Duration.Companion.hours
 private val _last_hit_autotest_store = AtomicLong(0)
 fun app_run_autotest(): Boolean {
     val flag = when {
-        app_is_prod -> true
+        appIsProd -> true
         else -> true
     }
 //    val spanSilentHours = 12.hours// (60 * 24 / 2).minutes

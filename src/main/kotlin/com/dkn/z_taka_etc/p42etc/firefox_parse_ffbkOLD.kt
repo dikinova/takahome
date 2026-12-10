@@ -9,7 +9,7 @@ import com.dkn.dkmp.etc.FFBookMarkItem
 import com.dkn.jvm.bcommon.log2_info
 import com.dkn.jvm.ytbtool.parseYtbItemFromStrLine
 import com.jayway.jsonpath.JsonPath
-import com.takahome.server.p30service.bookmark.IFirefoxBookmarkParserPara
+import com.takahome.server.p30service.bookmark.FirefoxBookmarkParserParaIfc
 import com.takahome.server.p33download.user_data.bookmark.FFBKData
 import com.takahome.server.p33download.user_data.bookmark.etc.ffbk_find_items_of_folder
 import com.takahome.server.p33download.user_data.bookmark.etc.rnd
@@ -18,7 +18,7 @@ import kotlinx.html.stream.appendHTML
 import java.io.File
 
 
-fun parse_ffbkOLD(cfg: IFirefoxBookmarkParserPara): FFBKData {
+fun parse_ffbkOLD(cfg: FirefoxBookmarkParserParaIfc): FFBKData {
 
     log2_info("step16471 start parse ffbk")
 

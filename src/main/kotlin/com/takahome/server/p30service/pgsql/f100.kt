@@ -4,7 +4,7 @@ package com.takahome.server.p30service.pgsql
 
 import com.dkn.common.acommon.AtSys_now_ms
 import com.dkn.common.acommon.ktx_json_oneline
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.thread_sleep
 import com.dkn.jvm.dcommon.AT2
 import com.dkn.jvm.dcommon.AT3
@@ -82,7 +82,7 @@ asyncCall
 
     }
 
-    val nofiledefault = if (app_is_prod) 0 else AtSys_now_ms
+    val nofiledefault = if (appIsProd) 0 else AtSys_now_ms
 
     val applast = read_app_lastrun() ?: 0
     val userms = read_user_file()?.lastModified() ?: nofiledefault

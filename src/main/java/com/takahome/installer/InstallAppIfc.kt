@@ -377,7 +377,7 @@ pm_remove_volume
 
     companion object {
 
-        const val RunLevel10_INIT = 10
+        const val RunLevel10_Begin = 10
         const val RunLevel49_InitCommonOK = 49
         const val RunLevel59_InitDownloaderOK = 59
         const val RunLevel69_InitParserOK = 69
@@ -385,7 +385,7 @@ pm_remove_volume
         /*
         这个常量表示初始化完全成功的完成。脚本中会用到。永不改动。
          */
-        const val RunLevel99_AllOK = 99
+        const val RunLevel99_InitAllOK = 99
 
         fun demo10Profile(): InstallAppIfc {
 
@@ -439,9 +439,6 @@ pm_remove_volume
                     )
 
                 }
-
-//                override val demoMode: Boolean
-//                    get() = true
 
                 override fun stepScriptFile(step: StepType): File? {
                     return super.stepScriptFile(step)

@@ -5,7 +5,7 @@ import com.dkn.jvm.bcommon.assure_dir_exists
 import com.dkn.jvm.bcommon.toFile
 import com.dkn.jvm.dcommon.listFilesAsSequence
 import com.takahome.server.p35parser.search.YtbVideoDoc
-import com.takahome.server.p35parser.solr.IMeiliSearchServiceV1
+import com.takahome.server.p35parser.solr.MeiliSearchServiceV1Ifc
 import com.takahome.server.p35parser.solr.SearchResult
 import com.takahome.server.p35parser.solr.getLuceneQuery20
 
@@ -19,7 +19,7 @@ fun test_qparser100() {
         .map { ktx_json_oneline.decodeFromString(YtbVideoDoc.Companion.serializer(), it.readText()) }
 
 
-    IMeiliSearchServiceV1.build_meili_demo(vdocseq())
+    MeiliSearchServiceV1Ifc.build_meili_demo(vdocseq())
 
 
     println("all ok")
@@ -28,7 +28,7 @@ fun test_qparser100() {
 }
 
 
-fun IMeiliSearchServiceV1.Companion.build_meili_demo(seq: Sequence<YtbVideoDoc>): IMeiliSearchServiceV1 {
+fun MeiliSearchServiceV1Ifc.Companion.build_meili_demo(seq: Sequence<YtbVideoDoc>): MeiliSearchServiceV1Ifc {
 
     val docs = seq.toList()
 
@@ -38,7 +38,7 @@ fun IMeiliSearchServiceV1.Companion.build_meili_demo(seq: Sequence<YtbVideoDoc>)
 
 
     val eval = object : MyLuQueryEvalV2 {}
-    val r = object : IMeiliSearchServiceV1 {
+    val r = object : MeiliSearchServiceV1Ifc {
         override fun search_v20(q: String): SearchResult {
 
             val qr = getLuceneQuery20(q.trim())

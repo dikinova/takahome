@@ -17,7 +17,7 @@ interface PListParaIfc : DownloadBaseReqIfc {
             assert(listOf(PL_PL, PL_自动生成, PL_Unknow01).any { plist_id.startsWith(it) }) {
                 "err46023 $plist_id"
             }
-            val pre = YtbCtt.ytb_url_prefix_www_youtube_com2
+            val pre = YtbCtt.ytb_url_https_www_youtube_com
             return if (true) "${pre}/playlist?list=${plist_id}" else ""
         }
 

@@ -12,7 +12,7 @@ import com.dkn.jvm.ytbtool.YtbIdSimple
 import com.dkn.jvm.ytbtool.YtbMetaJson
 import com.dkn.jvm.ytbtool.toYtbIdSimple
 import com.takahome.server.jcommon.TakaServerLogEvent
-import com.takahome.server.p30service.bookmark.FFBKServiceBIfc
+import com.takahome.server.p30service.bookmark.FirefoxBKServiceBIfc
 import com.takahome.server.p30service.pgsql.PgSqlRepoIfc
 import com.takahome.server.p30service.pgsql.PgSqlRepoIfc.Companion.curr_dsl
 import com.takahome.server.p30service.pgsql.toOffsetDateTime
@@ -228,7 +228,7 @@ fun f_insert_meili_docsV2(scanType: ScanDocDBType) {
 
         fun mjseq(): Sequence<YtbMetaJson> = idcttMap().values.asSequence()
 
-        val ffbk_data = FFBKServiceBIfc.curr
+        val ffbk_data = FirefoxBKServiceBIfc.curr
         fun yvds(): Sequence<YtbVideoDoc> = f_build_docs_and_chash(mjseq(), ffbk_data)
 
         val Amap: Map<String, YtbVideoDoc> = yvds().associateBy { it.id }

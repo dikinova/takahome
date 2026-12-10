@@ -5,11 +5,11 @@ package com.dkn.z_taka_etc.p42etc
 import com.dkn.jvm.bcommon.file.scan.SimpleFileItemJava
 import com.dkn.jvm.ytbtool.YtbRepoDItem
 import com.dkn.jvm.ytbtool.download.VFileItem
-import com.takahome.server.p33download.zetc.IRepoServicebaseOLD
+import com.takahome.server.p33download.zetc.RepoServicebaseOLD
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
-interface IRepoServiceC : IRepoServicebaseOLD {
+interface RepoServiceCIfc : RepoServicebaseOLD {
 
     /*
     原来的设计是隐藏初始化。后来发现这样不好。

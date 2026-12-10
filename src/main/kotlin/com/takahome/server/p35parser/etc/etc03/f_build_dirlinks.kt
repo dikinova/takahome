@@ -11,7 +11,7 @@ import com.dkn.jvm.bcommon.listSequence_WalkAllFilesAndDirs
 import com.dkn.jvm.dcommon.ATAssert
 import com.dkn.jvm.dcommon.listFilesAsList
 import com.dkn.jvm.ytbtool.CT20Prefix
-import com.dkn.jvm.ytbtool.IYtbId
+import com.dkn.jvm.ytbtool.YtbIdIfc
 import com.dkn.jvm.ytbtool.download.cmdRunnerDefault
 import com.dkn.jvm.ytbtool.parse_dir_parts_from_dir_name
 import com.dkn.jvm.ytbtool.toYtbIdSimple
@@ -35,7 +35,7 @@ val _azAZ_regex: Regex by lazy {
     """[^a-zA-Z]""".toRegex()
 }
 
-fun IYtbId.asVideoIdCalPre2Chars(): String {
+fun YtbIdIfc.asVideoIdCalPre2Chars(): String {
     var r = this.id.replace(_azAZ_regex, "").take(2).lowercase()
     r = if (r.length == 2) r else "aa"
     return r

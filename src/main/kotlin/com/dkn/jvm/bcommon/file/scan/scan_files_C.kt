@@ -5,7 +5,7 @@ package com.dkn.jvm.bcommon.file.scan
 import com.dkn.common.acommon.AtSys
 import com.dkn.common.acommon.dkn_log_info
 import com.dkn.common.acommon.ktx_json_oneline
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.file.deleteIgnoreError
 import com.dkn.jvm.bcommon.log2_info
 import com.dkn.jvm.bcommon.thread_sleep
@@ -23,7 +23,7 @@ fun f_扫描多文件的目录常用模式C_linux(
     /*
     返回普通文件和目录等等。
      */
-    TmpTest@ if (!app_is_prod) {
+    TmpTest@ if (!appIsProd) {
         val a = demo2.trim().lines().map { f_parse_find_output_line(it) }
     }
 

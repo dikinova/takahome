@@ -1,6 +1,6 @@
 package com.takahome.server.p33download.starter
 
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p30service.etc.app_work_save_dir
 import com.takahome.server.p33download.SearchDownV100VideoParaIfc
@@ -13,7 +13,7 @@ import kotlin.time.toJavaDuration
 
 fun search_chanel_频道内视频搜索_2025L(jobPara: IJobPara?): SearchDownV100VideoParaIfc {
 
-    val N = if (app_is_prod) Int.MAX_VALUE else 2
+    val N = if (appIsProd) Int.MAX_VALUE else 2
     val cidsa: List<ChanId> = emptyList()
 
     val phraseL = appUserPara.downloadPhrases.first { it.name == "L" }

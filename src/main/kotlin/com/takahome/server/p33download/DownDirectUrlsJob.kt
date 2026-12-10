@@ -4,7 +4,7 @@ package com.takahome.server.p33download
 
 import com.dkn.dkmp.ytb.YtbUrlItem
 import com.dkn.dkmp.ytb.https_youtube_com_watch
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.appLogger
 import com.dkn.jvm.bcommon.etc.DKResourceUtils
 import com.dkn.jvm.bcommon.log2_info
@@ -25,7 +25,7 @@ import com.takahome.server.p33download.starter.SimpleJobPara
 import com.takahome.server.p33download.user_data.app_video_bytes_OneDayDownloadLimit
 import com.takahome.server.p33download.user_data.parser.parse_VListMd_ctt_toYtbUrlItem
 import com.takahome.server.p33download.user_data.zxxx.f_list_DownUrlsRes
-import com.takahome.server.p33download.user_data.zdkn.VideoResolution.Companion.toVideoRes
+import com.takahome.server.p33download.user_data.zdkn.VideoResolutionType.Companion.toVideoResType
 import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.video.downloadVideoBatch
 import kotlin.time.Duration.Companion.milliseconds
@@ -76,7 +76,7 @@ data class DownUrlsRes(
             parseYtbItemFromStrLine(it)?.ytbid?.toYtbIdJava()
         }
             .onEach {
-                it.folder_resolution = res.toVideoRes()!!
+                it.folderResolution = res.toVideoResType()!!
                 it.tmpTagAudio = tagAudio
                 it.tmpTagDownload = tagDownload
 
@@ -103,7 +103,7 @@ fun f_DownVideo_200(
         val info = dur.info
         val yuis: List<YtbUrlItem> = parse_VListMd_ctt_toYtbUrlItem(
             ctt,
-            res = dur.res.toVideoRes()!!,
+            res = dur.res.toVideoResType()!!,
             info
         )
 
@@ -137,7 +137,7 @@ fun f_cmdlabel_down001(cmdLabel: ICmdLabel, maxsize: String, _mkk2: List<VFileIt
     ATAssert(_mkk2 == null) { "err58932" }
     val mkkids: Set<String> = appCtx.repo_service_base.all_yvids_sequence().toSet()
 
-    if (app_is_prod) {
+    if (appIsProd) {
         /*
         这是探针数据 这个数据没有视频存在 但是应该存在对应的目录
         某些video已经无法访问 unavailable 已经无法下载，曾经下载失败过。 这是为了防止重复失败的下载。
@@ -188,7 +188,6 @@ fun f_cmdlabel_down001(cmdLabel: ICmdLabel, maxsize: String, _mkk2: List<VFileIt
             vOkRecordKey = TakaServerLogEvent.v2161_DownDirectUrlVideoOk.name,
             v下载总字节额度 = v今日剩余下载配额,// Long.MAX_VALUE,
             v下载时间限制 = timelmt,// Duration.ofSeconds(timelmt.toLong()),
-//            nhandler = object : IVNameHandler {},
         )
     }
 

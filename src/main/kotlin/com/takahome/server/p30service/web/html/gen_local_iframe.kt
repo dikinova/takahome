@@ -27,7 +27,7 @@ interface IPublicFlag {
 
 }
 
-interface IGenCtx : IPublicFlag {
+interface GenCtxIfc : IPublicFlag {
     val load_video: Boolean
 
     val action: VideoActionType
@@ -36,7 +36,7 @@ interface IGenCtx : IPublicFlag {
     val metaJsonData: IMetaJsonData? get() = null
 
     companion object {
-        val all_false_a = object : IGenCtx {
+        val all_false_a = object : GenCtxIfc {
             override val public_flag: Boolean
                 get() = false
             override val load_video: Boolean

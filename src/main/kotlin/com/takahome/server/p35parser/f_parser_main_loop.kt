@@ -82,14 +82,14 @@ fun f_parser_main_loop() {
         app_gen_t110_dir.listFilesAsList()[0].lastModified() < AtSys.fepochMS() - 6.hours.inWholeMilliseconds
     }
     val genbefore = app_gen_t110_dir.listFilesAsList().isEmpty() || files_outdated
-    val genbefore_strict = genbefore || (app_is_prod)
+    val genbefore_strict = genbefore || (appIsProd)
     if (genbefore && false) {
         /*
         如果不严格要求 并不会影响正确性。不调用可以节省20分钟时间。
         如果不调用 就不是最新索引数据。
         可以放在最后面。如此能节省调试运行的时间。
          */
-        appCtx.READ_FileSystem_HEAVY.withLock {
+        appCtx.readFileSystemHeavy.withLock {
             ytb_generate_t110_sfijszip_files_heavy()
         }
     }
@@ -305,7 +305,7 @@ fun f_parser_main_loop() {
 
     thread_sleep(1.seconds)
 
-    if (app_is_prod) {
+    if (appIsProd) {
         log_parser_b.log("step32327")
         log_info("step43576 create links begin")
 
@@ -354,7 +354,7 @@ fun f_parser_main_loop() {
          */
     }
 
-    if (true && app_is_prod) {
+    if (true && appIsProd) {
         AT3.corIoScope.launch {
             f_rm_index_video_tmp()
         }

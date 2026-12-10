@@ -1,8 +1,8 @@
 package solr.test
 
-import com.dkn.common.acommon.ISysBase
+import com.dkn.common.acommon.SysBaseIfc
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.jvm.dcommon.build_atsys_demo1
+import com.dkn.jvm.dcommon.build_atsys_demo_jvm
 import java.io.File
 
 
@@ -21,7 +21,7 @@ import java.io.File
 fun main() {
 
 
-    ISysBase.curr = ISysBase.build_atsys_demo1()
+    SysBaseIfc.curr = SysBaseIfc.build_atsys_demo_jvm()
     AT3._tmp_dir = File("/tmp")
 
 

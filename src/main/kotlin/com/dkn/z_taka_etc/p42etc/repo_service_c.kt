@@ -25,11 +25,11 @@ import kotlin.concurrent.atomics.fetchAndIncrement
 class RepoServiceImplOther(
     val today_download: AtomicLong = AtomicLong(),
 
-    ) : IRepoServiceC {
+    ) : RepoServiceCIfc {
 
 
     override fun repo_init100() {
-        AT2.assert_(IRepoServiceC._inted_flag.load() == 0) { "err85707" }
+        AT2.assert_(RepoServiceCIfc._inted_flag.load() == 0) { "err85707" }
         _load_dirs_base()
         refresh_save_sync()
 
@@ -40,12 +40,12 @@ class RepoServiceImplOther(
             }
         }
 
-        IRepoServiceC._inted_flag.fetchAndIncrement()
+        RepoServiceCIfc._inted_flag.fetchAndIncrement()
 
 
     }
 
-    fun assureInited() = AT2.assert_(IRepoServiceC._inted_flag.load() > 0) { "err95393 not inted" }
+    fun assureInited() = AT2.assert_(RepoServiceCIfc._inted_flag.load() > 0) { "err95393 not inted" }
 
     override val core_mkk: List<VFileItem>
         @Synchronized

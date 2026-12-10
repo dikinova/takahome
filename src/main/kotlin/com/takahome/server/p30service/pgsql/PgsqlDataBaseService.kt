@@ -7,7 +7,7 @@ import com.dkn.common.acommon.NN
 import com.dkn.common.acommon.ktx_json_oneline
 import com.dkn.dkmp.etc.SimpleFileItem
 import com.dkn.dkmp.ytb.ext_mp4
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.listSequence_WalkAllFilesAndDirs
 import com.dkn.jvm.bcommon.toFile
 import com.dkn.jvm.dcommon.AT2
@@ -110,7 +110,7 @@ class PgsqlDataBaseService(val repo: PgSqlRepoIfc) : DatabaseServiceIfc {
 
         log_pg_b.log("step63569")
 
-        if (!app_is_prod && appPara.dev_para_clear_db_when_start) {
+        if (!appIsProd && appPara.dev_para_clear_db_when_start) {
             repo.dev_delete_pysical_allfiles()
             ATAssert(repo.count_table_fsitem() == 0) { "err57406" }
             ATAssert(repo.count_table_fsctt() == 0) { "err93889" }

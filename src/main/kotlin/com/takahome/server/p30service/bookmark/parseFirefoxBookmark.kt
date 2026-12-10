@@ -15,8 +15,8 @@ import com.dkn.jvm.dcommon.ATAssert
 import com.dkn.jvm.ytbtool.*
 import com.takahome.server.p33download.appUserPara
 import com.takahome.server.p33download.user_data.bookmark.FFBKData
-import com.takahome.server.p33download.user_data.zdkn.VideoResolution
-import com.takahome.server.p33download.user_data.zdkn.VideoResolution.Companion.toVideoRes
+import com.takahome.server.p33download.user_data.zdkn.VideoResolutionType
+import com.takahome.server.p33download.user_data.zdkn.VideoResolutionType.Companion.toVideoResType
 import kotlinx.serialization.json.decodeFromStream
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
@@ -24,7 +24,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 /*
 
  */
-fun parseFirefoxBookmark(para: IFirefoxBookmarkParserPara, userStar: Int): FFBKServiceBIfc {
+fun parseFirefoxBookmark(para: FirefoxBookmarkParserParaIfc, userStar: Int): FirefoxBKServiceBIfc {
     data class BkPair(val ele: FFBookMarkItem, val parent: FFBookMarkItem?)
 
     /*
@@ -69,7 +69,7 @@ c-2024_ytb_r-1080
         }
 
         else -> {
-            return FFBKServiceBImpl(
+            return FirefoxBKServiceBImpl(
                 file = null,
                 userRoot = null,
                 ytbIds = emptySet(),
@@ -182,7 +182,7 @@ c-2024_ytb_r-1080
     }
 
 
-    val mapDirResolution: Map<FFBookMarkItem, VideoResolution> = run {
+    val mapDirResolution: Map<FFBookMarkItem, VideoResolutionType> = run {
         /*
         目录分辨率。来自目录名称的分辨率设置。
         这个分辨率数值 没有考虑用户级别的缺省分辨率的配置。
@@ -191,14 +191,14 @@ c-2024_ytb_r-1080
         cx_r-480
 
          */
-        fun f_update_DirResolution(userRoot: FFBookMarkItem): Map<FFBookMarkItem, VideoResolution> {
+        fun f_update_DirResolution(userRoot: FFBookMarkItem): Map<FFBookMarkItem, VideoResolutionType> {
 
-            val map = mutableMapOf<FFBookMarkItem, VideoResolution>()
-            val lowLimit = VideoResolution.RES360
+            val map = mutableMapOf<FFBookMarkItem, VideoResolutionType>()
+            val lowLimit = VideoResolutionType.RES360
             userRoot.seq_tree().forEach { (ele, parent) ->
-                val resValue: VideoResolution? by lazy {
+                val resValue: VideoResolutionType? by lazy {
                     parse_map_from_dirlike_name(ele.titleN)["r"]
-                        ?.toIntOrNull()?.toVideoRes()
+                        ?.toIntOrNull()?.toVideoResType()
                 }
 
                 when {
@@ -214,7 +214,7 @@ c-2024_ytb_r-1080
                             && ele.titleN.startsWith("cx_")
                             && resValue != null -> {
                         map[ele] = (map[ele.parent] ?: lowLimit).res
-                            .coerceAtLeast(resValue!!.res).toVideoRes()!!
+                            .coerceAtLeast(resValue!!.res).toVideoResType()!!
                     }
 
                     map[ele.parent] != null -> {
@@ -236,15 +236,15 @@ c-2024_ytb_r-1080
         /*
         这个设计已经废弃。暂时用不上。后续版本也许可能启用。
          */
-        fun parse_url_VideoRes(url: String): VideoResolution? {
-            fun String.toVideoRes(): VideoResolution? {
+        fun parse_url_VideoRes(url: String): VideoResolutionType? {
+            fun String.toVideoRes(): VideoResolutionType? {
                 if (!this.startsWith("https://")) {
                     return null
                 }
                 val httpurl = this.toHttpUrlOrNull() ?: return null
 
                 val r = parseYtbItemFromStrLine(this) ?: return null
-                val vr = httpurl.queryParameter(FFBKData.YtbRes_tag)?.toIntOrNull()?.toVideoRes() ?: return null
+                val vr = httpurl.queryParameter(FFBKData.YtbRes_tag)?.toIntOrNull()?.toVideoResType() ?: return null
                 return vr
             }
             return url.toVideoRes()
@@ -284,7 +284,7 @@ c-2024_ytb_r-1080
             val r2: Map<YtbIdJava, FFBookMarkItem> = r.mapValues { (k, v) ->
                 val v2 = v.sortedBy { it.dateAdded }.last()
                 k.tmpFFBKGuid = v2.guid!!
-                k.folder_resolution = mapDirResolution[v2]
+                k.folderResolution = mapDirResolution[v2]
                 v2
             }
             return r2
@@ -409,7 +409,7 @@ L-6
     }
 
 
-    val r = FFBKServiceBImpl(
+    val r = FirefoxBKServiceBImpl(
         file = para.firefoxBookmarkFile,
         userRoot = userRoot,
         tagcntMap = tagcntMap,

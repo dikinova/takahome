@@ -1,11 +1,11 @@
 package com.takahome.server.z_taka_etc.p44jkj
 
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.z_taka_etc.p42etc.old.path_mnt_q
 import java.io.File
 
 fun app_jkj_target_dir(): File {
-    val file = if (app_is_prod) {
+    val file = if (appIsProd) {
         File("/mnt/jkj_incoming/YT_EVERYDAY/")
 //        File("${prod_ss_base}/_DISC_S_/2025etc/jkj_tmp/")
     } else {

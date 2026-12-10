@@ -11,7 +11,7 @@ import com.takahome.server.p30service.etc.appEnvInstance
 import com.takahome.server.p30service.web.VideoServer.PRE
 import com.takahome.server.p30service.web.compo.general_bottom_links
 import com.takahome.server.p30service.web.compo.script_tag_stop_other_videosOLD
-import com.takahome.server.p30service.web.html.IGenCtx
+import com.takahome.server.p30service.web.html.GenCtxIfc
 import com.takahome.server.p30service.web.html.js_functionsOLD
 import com.takahome.server.p35parser.etc.PrintJvmEncoding
 import com.takahome.server.p35parser.toUtf8Path
@@ -316,7 +316,7 @@ fun f_gen_videos_index_first(root: File) {
                 h1 { +"some info" }
 
                 unsafe {
-                    +general_bottom_links(IGenCtx.all_false_a)
+                    +general_bottom_links(GenCtxIfc.all_false_a)
                 }
             }
         }

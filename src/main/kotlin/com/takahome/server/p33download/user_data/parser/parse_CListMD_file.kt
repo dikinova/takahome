@@ -6,7 +6,11 @@ import com.takahome.server.p33download.pojo.ChanId.Companion.toChanId
 import com.takahome.server.p33download.user_data.zdkn.f_calsize_通过分辨率和时间长度进行估算
 import java.io.File
 
-fun parse_CListMD_file(file: File, res: Int? = null, max_time_secs: Int? = null): ChanMap {
+fun parse_CListMD_file(
+    file: File,
+    res: Int? = null,
+    max_time_secs: Int? = null
+): ChanMap {
     return file.readText()
         .parse_CListMD_to_channel_pairs_simple_b()
 //        自然的去掉了重复数据

@@ -3,19 +3,17 @@
 package com.takahome.server.main
 
 
-import com.dkn.jvm.bcommon.dk_ignore_exception
 import com.takahome.server.APPVERSION
 import com.takahome.server.jcommon.etc.LogInitializer
 import com.takahome.server.main.args.TakaAppParser
 import net.sourceforge.argparse4j.inf.Namespace
-import org.slf4j.event.Level
 import java.io.File
 import kotlin.system.exitProcess
 
 
 fun main(args: Array<String>) {
 
-    run{
+    run {
         val userId = getCurrentUserId()
         val firstMsg = """
         takahome version:${APPVERSION} userId:$userId
@@ -35,16 +33,17 @@ fun main(args: Array<String>) {
     val ns: Namespace? = TakaAppParser.parse_args(args)
     if (ns == null) {
         println("exit system 0")
-        exitProcess(0)
+        exitProcess(33)
         return
     }
 
     val starterPara: AppStarterParaIfc = fromNamespace(ns)
 
-    starterPara.initLogger()
-
-    dk_ignore_exception(loge_level_default = Level.ERROR) {
+    runCatching {
         startTakaServer(starterPara)
+    }.onFailure { t ->
+        t.printStackTrace()
+        exitProcess(55)
     }
 
 }
@@ -58,13 +57,18 @@ private fun fromNamespace(ns: Namespace): AppStarterParaIfc {
         override fun isProd(): Boolean = ns.getBoolean("prod")
 
         override fun initLogger() {
-
-
             when (subcmd()) {
 
                 in listOf(
                     AppStarterSubcmd.hello.name
                 ) -> {
+
+                }
+
+                in listOf(
+                    AppStarterSubcmd.v20TestDownload.name
+                ) -> {
+                    LogInitializer.initLogbackByClasspath("log/logback.xml")
 
                 }
 

@@ -8,7 +8,7 @@ import com.dkn.common.acommon.EStartLevel
 import com.dkn.common.acommon.NN
 import com.dkn.common.acommon.log_error
 import com.dkn.dkmp.ytb.ext_mp4
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.file.deleteIgnoreError
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.dcommon.ATAssert
@@ -16,8 +16,8 @@ import com.dkn.jvm.dcommon.listFilesAsList
 import com.dkn.jvm.server.etc.dateToEpochMillis
 import com.dkn.jvm.ytbtool.YtbIdSimple
 import com.dkn.jvm.ytbtool.download.cmdRunnerDefault
-import com.dkn.z_taka_etc.p42etc.IRepoServiceC
-import com.takahome.installer.InstallAppIfc.Companion.RunLevel10_INIT
+import com.dkn.z_taka_etc.p42etc.RepoServiceCIfc
+import com.takahome.installer.InstallAppIfc.Companion.RunLevel10_Begin
 import com.takahome.server.jcommon.memory.JvmMemoryMonitor
 import com.takahome.server.p30service.UserDataServiceIfc
 import com.takahome.server.p30service.etc.AppDirLayout
@@ -38,7 +38,7 @@ import com.takahome.server.p33download.starter.app_timer_scheduler_slow
 import com.takahome.server.p33download.starter.app_timer_scheduler_veryslow
 import com.takahome.server.p33download.user_data.config.UserConfigJson
 import com.takahome.server.p33download.user_data.zdkn.appSshParams
-import com.takahome.server.p33download.zetc.IRepoServiceOLD
+import com.takahome.server.p33download.zetc.RepoServiceOLDIfc
 import generated.jooq.tables.references.FSITEM
 import io.github.reactivecircus.cache4k.Cache
 import kotlinx.coroutines.launch
@@ -59,8 +59,8 @@ import kotlin.time.Duration.Companion.seconds
 
 class AppContext(
     val fetch_files_url: String?,
-    val READ_FileSystem_HEAVY: ReentrantLock = ReentrantLock(),
-    val runLevel: AtomicInt = AtomicInt(RunLevel10_INIT),
+    val readFileSystemHeavy: ReentrantLock = ReentrantLock(),
+    val runLevel: AtomicInt = AtomicInt(RunLevel10_Begin),
 
     val state: TakaAppState = TakaAppState(),
 ) : HasRedisClientIfc {
@@ -97,10 +97,6 @@ class AppContext(
     @Volatile
     var devTmpExcdYvidSet: Set<YtbIdSimple> = setOf()
 
-
-//    @Volatile
-//    private var _table_fsitem_count: Int = -1
-
     private val _cnts_map = mutableMapOf<String, Long>()
 
 
@@ -127,8 +123,6 @@ class AppContext(
         }
 
 
-    //    @Volatile
-//    private var _table_fsitem_mp4_count: Int = -1
     val tableFsitemMp4Count: Long
         get() {
             val ia = object : GetValueIfc {
@@ -145,9 +139,9 @@ class AppContext(
         }
 
 
-    val user_para: UserConfigJson
+    val userPara: UserConfigJson
         get() {
-            return userdata_service.user_para
+            return userdata_service.userPara
 
         }
 
@@ -156,10 +150,10 @@ class AppContext(
      */
     val last_success_video_timestamp: AtomicLong = AtomicLong(0)
 
-    val repo_service_old: IRepoServiceOLD
+    val repo_service_old: RepoServiceOLDIfc
         get() {
             check(appPara.dev_para_run_parser) { "err74473 parser not start" }
-            return IRepoServiceOLD.curr
+            return RepoServiceOLDIfc.curr
         }
 
     val repo_service_base: RepoServiceBaseIfc get() = PgsqlDataBaseService.curr
@@ -167,10 +161,10 @@ class AppContext(
     val repo_service: DatabaseServiceIfc get() = PgsqlDataBaseService.curr
 
     @Deprecated("")
-    val repo_service3: IRepoServiceC get() = AT3.never()
+    val repo_service3: RepoServiceCIfc get() = AT3.never()
 
     @Deprecated("")
-    val repo_service22: IRepoServiceOLD get() = AT3.never()
+    val repo_service22: RepoServiceOLDIfc get() = AT3.never()
 
     val userdata_service: UserDataServiceIfc
         get() {
@@ -200,7 +194,7 @@ class AppContext(
     val dev100_datetimelimit: Long
         get() {
             return when {
-                app_is_prod -> {
+                appIsProd -> {
                     dateToEpochMillis("2024-12-31")
 
                 }
@@ -338,6 +332,9 @@ class AppContext(
                     jsFiles.size == 1 -> jsFiles[0]
 
                     jsFiles.size == 2 -> {
+                        /*
+                        提供了merge json的功能。目前为止 并没有用到。
+                         */
                         //解析再写入 是为了保证json格式的兼容性。
                         val jsconf = File(appDirLayout._app_conf_dir, "config.json")
                         val jstr = config_json_pretty.encodeToString(parseFile(jsconf))
@@ -405,7 +402,7 @@ var app_ctx_parse_repo_level: EStartLevel = EStartLevel.level200_normal
 
 val appCtx get() = AppContext._current
 val appPara get() = appCtx.appPara
-val appUserPara get() = appCtx.user_para
+val appUserPara get() = appCtx.userPara
 
 val appBundle get() = AppContext.resourceBundle
 fun appBundleMsg(k: String): String = appBundle.getString(k).NN("err26704 $k")

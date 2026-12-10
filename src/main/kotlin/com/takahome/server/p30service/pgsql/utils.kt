@@ -1,11 +1,11 @@
 package com.takahome.server.p30service.pgsql
 
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.appLogger
 
 
 fun <T> profileValue(prod: T, dev: T? = null): T {
-    return if (app_is_prod) prod else (dev ?: prod)
+    return if (appIsProd) prod else (dev ?: prod)
 }
 
 

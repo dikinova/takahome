@@ -3,6 +3,7 @@
 package com.takahome.server.p33download.ytdlp.list
 
 //import com.takahome.server.p33download.user_data.zqd.app_ssh_params_NN
+import com.dkn.common.acommon.AtLogger
 import com.dkn.common.acommon.call_on_null
 import com.dkn.common.acommon.log_debug
 import com.dkn.common.acommon.trimToNull
@@ -79,7 +80,8 @@ fun YtdlpDownloaderIfc.plistListVideos(
         .filterNotNull()
         .toList()
 
-    log2_trace("step70659 out: ${prcs.stdout} $vits")
+    AtLogger.trace { "step70659 out: ${prcs.stdout} $vits" }
+//    log2_trace()
 
     return Result.success(vits)
 

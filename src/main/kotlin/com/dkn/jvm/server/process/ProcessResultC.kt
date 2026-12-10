@@ -1,9 +1,9 @@
 package com.dkn.jvm.server.process
 
-import com.dkn.common.acommon.ISysBase
+import com.dkn.common.acommon.SysBaseIfc
 import com.dkn.jvm.bcommon.thread_sleep
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.jvm.dcommon.build_atsys_demo1
+import com.dkn.jvm.dcommon.build_atsys_demo_jvm
 import com.dkn.jvm.server.process.CmdRunnerIfc.Companion.getTmp_cmdfile
 import org.buildobjects.process.ProcBuilder
 import org.buildobjects.process.ProcResult
@@ -151,7 +151,7 @@ private fun buildScriptContent(cmd: String): String {
 // ========== 使用示例 ==========
 
 fun main() {
-    ISysBase.curr = ISysBase.build_atsys_demo1()
+    SysBaseIfc.curr = SysBaseIfc.build_atsys_demo_jvm()
     AT3._tmp_dir = File("/tmp")
 
     // 示例1：执行简单命令

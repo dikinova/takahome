@@ -28,7 +28,7 @@ import kotlin.time.Duration.Companion.minutes
 data class TagCnt(val tag: String, val cnt: Int)
 
 
-interface FFBKServiceBIfc {
+interface FirefoxBKServiceBIfc {
     /*
     跟 ffbk相关的服务的使用注意：
     这个类的数据是可能随时更新的。所以后来增加了wrapper 用来进行数据的自动更新
@@ -99,11 +99,11 @@ interface FFBKServiceBIfc {
 
     companion object {
 
-        lateinit var curr: FFBKServiceBIfc
+        lateinit var curr: FirefoxBKServiceBIfc
             private set
 
-        fun buildCurr(): FFBKServiceBIfc {
-            val servProxy = FFBKServiceProxy(serv = get_FFBKServiceB())
+        fun buildCurr(): FirefoxBKServiceBIfc {
+            val servProxy = FirefoxBKServiceProxy(serv = get_FFBKServiceB())
             val period = profileValue(10.minutes, 1.minutes)
             app_timer_scheduler_fast.scheduleWithFixedDelay(
                 catchAllRunnable {
@@ -123,10 +123,10 @@ interface FFBKServiceBIfc {
         }
 
 
-        private class FFBKServiceProxy(
+        private class FirefoxBKServiceProxy(
             @Volatile
-            var serv: FFBKServiceBIfc,
-        ) : FFBKServiceBIfc {
+            var serv: FirefoxBKServiceBIfc,
+        ) : FirefoxBKServiceBIfc {
             override val ytbIds: Set<YtbIdJava> get() = serv.ytbIds
             override val file: File? get() = serv.file
 
@@ -161,14 +161,14 @@ interface FFBKServiceBIfc {
 }
 
 
-private fun get_FFBKServiceB(): FFBKServiceBIfc {
+private fun get_FFBKServiceB(): FirefoxBKServiceBIfc {
     val us = appCtx.userdata_service
     val usconf = us.user_config()
     val bkfile = UserDataServiceIfc.app_read_ffbk_file()
         .NN("err42093")
 
-    val ffbk_servb: FFBKServiceBIfc = parseFirefoxBookmark(
-        para = object : IFirefoxBookmarkParserPara {
+    val ffbk_servb: FirefoxBKServiceBIfc = parseFirefoxBookmark(
+        para = object : FirefoxBookmarkParserParaIfc {
             override val firefoxBookmarkFile: File = bkfile
             override val excludeByTags: Set<String> = usconf.firefox_ignore_tags
             override val downloadingTags: Set<String> = usconf.firefox_download_tags
@@ -181,7 +181,7 @@ private fun get_FFBKServiceB(): FFBKServiceBIfc {
 }
 
 
-fun FFBKServiceBIfc.writeFile() {
+fun FirefoxBKServiceBIfc.writeFile() {
 
     val inst = appEnvInstance
     val ofile = File(appDirLayout.app_index_publicInfo_dir, "$inst-ffbk.txt")

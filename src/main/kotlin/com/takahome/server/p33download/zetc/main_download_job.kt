@@ -3,7 +3,7 @@
 package com.takahome.server.p33download.zetc
 
 import com.dkn.common.acommon.prevent_too_often
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.log2_debug
 import com.dkn.jvm.bcommon.log2_info
 import com.dkn.jvm.bcommon.old.logOLD
@@ -92,7 +92,7 @@ fun main_download_job() {
         }
 
         if (today_can_download_more()) {
-            if (app_is_prod || true) {
+            if (appIsProd || true) {
                 logDownPhrase("VideoDirectURL") {
                     AT2.recordCnt(TakaServerLogEvent.v2124_DirectURLDownloadBegin).log_info()
 //                    direct_download_url_videos_Phrase_direct()

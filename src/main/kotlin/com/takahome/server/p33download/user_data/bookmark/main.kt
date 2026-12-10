@@ -1,10 +1,10 @@
 package com.takahome.server.p33download.user_data.bookmark
 
-import com.dkn.common.acommon.ISysBase
+import com.dkn.common.acommon.SysBaseIfc
 import com.dkn.jvm.bcommon.toFile
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.jvm.dcommon.build_atsys_demo1
-import com.takahome.server.p30service.bookmark.IFirefoxBookmarkParserPara
+import com.dkn.jvm.dcommon.build_atsys_demo_jvm
+import com.takahome.server.p30service.bookmark.FirefoxBookmarkParserParaIfc
 import com.takahome.server.p30service.bookmark.parseFirefoxBookmark
 import java.io.File
 
@@ -14,12 +14,12 @@ fun main() {
     AT3._app_profile = AT3.ProfileDev
 
 
-    ISysBase.curr = ISysBase.build_atsys_demo1()
+    SysBaseIfc.curr = SysBaseIfc.build_atsys_demo_jvm()
 
     println("ok")
 
 
-    val data = parseFirefoxBookmark(object : IFirefoxBookmarkParserPara {
+    val data = parseFirefoxBookmark(object : FirefoxBookmarkParserParaIfc {
         override val firefoxBookmarkFile: File
             //            get() = File("/media/f/UDIKIB/sw_local/firefox.json")
             get() {

@@ -4,7 +4,7 @@ import com.dkn.common.acommon.NN
 import com.dkn.common.acommon.ytb.concatArrays
 import com.dkn.common.acommon.ytb.toByteArray
 import com.dkn.dkmp.etc.SimpleFileItem
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.toFile
 import com.dkn.jvm.ytbtool.parse_ytb_item_from_file
 import com.takahome.server.p35parser.search.hash_murmur3To64Bit
@@ -19,7 +19,7 @@ fun Fsitem.fromSFI(sfi: SimpleFileItem): Fsitem {
     yida = yida ?: parse_ytb_item_from_file(sfi.path.toFile().parentFile)
     val ytbid = yida.NN("err22409 ${sfi.path}").ytbid!!
 
-    if (!app_is_prod) {
+    if (!appIsProd) {
         assert(sfi.chash != -1L && sfi.metaUuid.isNotEmpty()) { "err46295" }
     }
 

@@ -4,7 +4,7 @@ import com.dkn.jvm.ytbtool.download.VideoParaIfc
 import com.takahome.server.p30service.etc.app_work_save_dir
 import com.takahome.server.p33download.pojo.ChanId
 import com.takahome.server.p33download.pojo.ChanId.Companion.toChanId
-import com.takahome.server.p33download.user_data.zdkn.VideoResolution
+import com.takahome.server.p33download.user_data.zdkn.VideoResolutionType
 import java.io.File
 import java.time.Duration
 
@@ -58,7 +58,7 @@ class SimpleSearchDownV100VideoPara(
     override val max_file_size: String = VideoParaIfc.maxsize_default_3G,
     override val job_v下载时间限制: Duration,
     override val vOkRecordKey: String,
-    val cb_res: (ChanId) -> VideoResolution,
+    val cb_res: (ChanId) -> VideoResolutionType,
 ) : SearchDownV100VideoParaIfc {
 
     override fun get_res(cid: String): String? {

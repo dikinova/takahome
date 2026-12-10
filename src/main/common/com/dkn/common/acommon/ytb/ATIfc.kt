@@ -3,7 +3,7 @@ package com.dkn.common.acommon.ytb
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-interface ATI {
+interface ATIfc {
 
     fun fail(a: Any? = null): Nothing {
         throw Exception("${a ?: ""} [err10499 failure]")
@@ -43,7 +43,7 @@ interface ATI {
 
 
     companion object {
-        val curr = object : ATI {}
+        val curr = object : ATIfc {}
     }
 
 

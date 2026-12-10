@@ -4,38 +4,17 @@ import com.dkn.common.acommon.NN
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.server.ssh.L
 import com.dkn.jvm.ytbtool.YtbIdJava
-import com.dkn.jvm.ytbtool.parse_map_from_dirlike_name
 import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.takahome.server.p30service.UserDataServiceIfc
-import com.takahome.server.p30service.bookmark.FFBKServiceBIfc
+import com.takahome.server.p30service.bookmark.FirefoxBKServiceBIfc
 import com.takahome.server.p33download.DownUrlsRes
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.appPara
-import com.takahome.server.p33download.user_data.bookmark.f_load_DUR_from_Firefox书签文件
-import com.takahome.server.p33download.user_data.zdkn.VideoResolution
+import com.takahome.server.p33download.user_data.bookmark.loadDurListFromFirefoxJsonFile
+import com.takahome.server.p33download.user_data.parser.vlistLoadDurList
+import com.takahome.server.p33download.user_data.zdkn.VideoResolutionType
+import com.takahome.server.p33download.ytdlp.list.plistMetaFilesLoadDurSeq
 import java.io.File
-
-fun vlist_load_DUR(us: UserDataServiceIfc): List<DownUrlsRes> {
-    /*
-     按照文件名称的自然顺序排序
-     */
-    val zac_dir = (us).curr_user_dir()
-
-    var fs = File(zac_dir, "Video")
-        .listFiles()?.toList() ?: emptyList()
-
-    return fs.sortedBy { it.name }
-        .filter { it.name.endsWith("vlist.md") }
-        .map { file ->
-            DownUrlsRes(
-                urls = file.readText(Charsets.UTF_8),
-                res = parse_map_from_dirlike_name(
-                    file.name.asFilenameDropLastNExts(2)
-                )["r"]!!.toInt()
-            )
-        }
-
-}
 
 fun f_list_DownUrlsRes(us: UserDataServiceIfc): List<DownUrlsRes> {
     /*
@@ -46,7 +25,7 @@ fun f_list_DownUrlsRes(us: UserDataServiceIfc): List<DownUrlsRes> {
 
      */
     val logger = L.logger_download_user
-    val fromVList = vlist_load_DUR(us).flatMap { it.toYtbIdSet() }
+    val fromVList = vlistLoadDurList(us).flatMap { it.toYtbIdSet() }
 
     /*
     todo 这个类型又转换为ytbid？fuck
@@ -58,10 +37,10 @@ fun f_list_DownUrlsRes(us: UserDataServiceIfc): List<DownUrlsRes> {
         else -> null
     }
 
-    val (fromBookmark: List<YtbIdJava>, ffbkserv: FFBKServiceBIfc?) =
+    val (fromBookmark: List<YtbIdJava>, file: File?) =
         when {
             bkFile != null -> {
-                val (a, bs) = f_load_DUR_from_Firefox书签文件()
+                val (a, bs) = loadDurListFromFirefoxJsonFile()
                 val c = a.flatMap { dur: DownUrlsRes -> dur.toYtbIdSet() }
                 Pair(c, bs)
             }
@@ -74,19 +53,19 @@ fun f_list_DownUrlsRes(us: UserDataServiceIfc): List<DownUrlsRes> {
     /*
     todo 这个plist是从独立的plist目录加载的。
      */
-    val fromPList: List<YtbIdJava> = plist_load_DUR().flatMap { it.toYtbIdSet() }.toList()
-
+    val fromPList: List<YtbIdJava> = plistMetaFilesLoadDurSeq().flatMap { it.toYtbIdSet() }.toList()
+    val ffbkserv = FirefoxBKServiceBIfc.curr
     val bkaudio = fromBookmark.count { it.tmpTagAudio.NN("err35706") }
-    val bkaudio2 = fromBookmark.count { ffbkserv?.checkTagAudio(it) ?: false }
+    val bkaudio2 = fromBookmark.count { ffbkserv.checkTagAudio(it) }
     logger.info("step59809 vlist:${fromVList.size} bookmark:${fromBookmark.size} bkaudio:$bkaudio $bkaudio2 plist:${fromPList.size}")
 
     /*
     这是获取yvid对应的最大分辨率的设置
      */
-    val resMap: Map<YtbIdJava, VideoResolution> = run {
+    val resMap: Map<YtbIdJava, VideoResolutionType> = run {
         val v = listOf(fromVList, fromBookmark, fromPList).flatten()
             .groupBy { it.id }
-            .mapValues { (k, v) -> v.maxBy { it.folder_resolution!! }.folder_resolution!! }
+            .mapValues { (k, v) -> v.maxBy { it.folderResolution!! }.folderResolution!! }
             .mapKeys { (k, v) -> k.toYtbIdJava() }
         return@run v
     }
@@ -104,16 +83,16 @@ fun f_list_DownUrlsRes(us: UserDataServiceIfc): List<DownUrlsRes> {
         .asSequence()
         .distinctBy { it.id }
         .filter { it.id !in mkkids && it !in blacklist }
-        .onEach { it.folder_resolution = resMap[it]!! }
+        .onEach { it.folderResolution = resMap[it]!! }
 
 
     val r: List<DownUrlsRes> = saa
         .map { yvid ->
-            val ffbk_serv: FFBKServiceBIfc = FFBKServiceBIfc.curr
+            val ffbk_serv: FirefoxBKServiceBIfc = FirefoxBKServiceBIfc.curr
             DownUrlsRes(
                 yvid = yvid.id,
                 urls = yvid.to_ytb_https_video_url(),
-                res = yvid.folder_resolution!!.res,
+                res = yvid.folderResolution!!.res,
                 tagAudio = ffbk_serv.checkTagAudio(yvid),
                 tagDownload = ffbk_serv.checkTagDownload(yvid),
             )
@@ -146,7 +125,7 @@ fun f_list_DownUrlsRes(us: UserDataServiceIfc): List<DownUrlsRes> {
 
 val cp_res_desc = { dur: DownUrlsRes -> (-1) * dur.res }
 val cp_star_desc = { dur: DownUrlsRes ->
-    val ffbk_serv: FFBKServiceBIfc = FFBKServiceBIfc.curr
+    val ffbk_serv: FirefoxBKServiceBIfc = FirefoxBKServiceBIfc.curr
     check(dur.yvid != null) { "err68373" }
     (-1) * when {
         true ->

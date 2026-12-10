@@ -1,11 +1,11 @@
 package solr.test_old
 
 import com.dkn.jvm.dcommon.ATAssert
-import com.takahome.server.p35parser.solr.IMeiliSearchServiceV1
+import com.takahome.server.p35parser.solr.MeiliSearchServiceV1Ifc
 //import com.takahome.server.p35parser.solr.test.IMeiliSearchServiceV1
 
 fun lu_ftesta_10() {
-    val serv = IMeiliSearchServiceV1.curr
+    val serv = MeiliSearchServiceV1Ifc.curr
 
 
     run {

@@ -31,13 +31,13 @@ class PListMeta(
     fun fname_of_plist(): String {
         val pm = this
         val daystr_demo = "2025-09-07"
-        val jsonfname = "${PListNamePre}ct-${pm.ctime_str.take(daystr_demo.length)}[${pm.ypid}].json"
+        val jsonfname = "${PListNamePrefix}ct-${pm.ctime_str.take(daystr_demo.length)}[${pm.ypid}].json"
         return jsonfname
 
     }
 
     companion object {
-        val PListNamePre = "plist_"
+        val PListNamePrefix = "plist_"
     }
 
 

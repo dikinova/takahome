@@ -11,12 +11,10 @@ import com.dkn.jvm.ytbtool.parse_to_ytb_item
 import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p30service.web.compo.compo_video_card
-import com.takahome.server.p30service.web.html.IGenCtx
-import com.takahome.server.p35parser.solr.IVideoSearchDoc
+import com.takahome.server.p30service.web.html.GenCtxIfc
+import com.takahome.server.p35parser.solr.VideoSearchDocIfc
 import com.takahome.server.p35parser.solr.MyLuQueryEval
 import com.takahome.server.p35parser.solr.SearchParserDemo3
-//import com.takahome.server.p35parser.solr.test_old.IVideoSearchDoc
-//import com.takahome.server.p35parser.solr.test_old.MyLuQueryEval
 import com.typesafe.config.ConfigFactory
 import io.ktor.util.*
 import kotlinx.serialization.Serializable
@@ -159,7 +157,7 @@ query自动搜索目录:
                 }
 
                 val tts = query_videos(qstr).map { ymj ->
-                    compo_video_card(ymj.yvid!!.toYtbIdJava(), IGenCtx.all_false_a)
+                    compo_video_card(ymj.yvid!!.toYtbIdJava(), GenCtxIfc.all_false_a)
                 }
                 val dtstr = AT3.dt_datetime_str_logger(noColon = true)
                 val fdir = File("${app_index_video_path}/tmp/query/${qfile.name}_$dtstr.html")
@@ -220,7 +218,7 @@ query自动搜索目录:
 
         val ods = sfij//.asSequence()
             .filter { sfi: YtbMetaJson ->
-                val doc = object : IVideoSearchDoc {
+                val doc = object : VideoSearchDocIfc {
                     override val id: String
                         get() = sfi.ytb_info_json!!.id
                     override val title: String
@@ -283,7 +281,7 @@ chanid:UCCrXeokNlAkHIP9ENy7wuIg
         val queryStr = ids//ids.map { "yvid:$it" }.joinToString(" OR ")
 
         val tts = query_videos(queryStr).map { ymj ->
-            compo_video_card(ymj.yvid!!.toYtbIdJava(), IGenCtx.all_false_a)
+            compo_video_card(ymj.yvid!!.toYtbIdJava(), GenCtxIfc.all_false_a)
         }
 
         val dtstr = AT3.dt_datetime_str_logger(noColon = true)

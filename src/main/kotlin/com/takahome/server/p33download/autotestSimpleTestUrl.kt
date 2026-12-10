@@ -3,8 +3,9 @@ package com.takahome.server.p33download
 import com.dkn.common.acommon.log_debug
 import com.dkn.common.acommon.log_info
 import com.dkn.common.acommon.log_warn
-import com.dkn.dkmp.ytb.ChannelId_100_Dasheng
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.dkmp.ytb.Channel100_Dasheng
+//import com.dkn.dkmp.ytb.ChannelId_100_Dasheng
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.appLogger
 import com.dkn.jvm.bcommon.thread_sleep
 import com.dkn.jvm.dcommon.AT2
@@ -24,7 +25,7 @@ import com.takahome.server.p33download.ytdlp.video.ytb_yid_autotest_yid_random
 import kotlin.time.Duration.Companion.seconds
 
 fun autotestSimpleTestUrl() {
-    val yidSet = ytb_yid_autotest_yid_random(n = if (app_is_prod) 2 else 1)
+    val yidSet = ytb_yid_autotest_yid_random(n = if (appIsProd) 2 else 1)
     yidSet.forEach { yvid ->
 
         L下载视频json@ run {
@@ -81,8 +82,8 @@ fun autotestSimpleTestUrl() {
 
         val vps = YtdlpDownloaderIfc.default().channelListVideos(
             object : ChannelVideoReqIfc {
-                override val channel_id: String
-                    get() = ChannelId_100_Dasheng
+                override val channelId: String
+                    get() = Channel100_Dasheng.chanId
             })
             .getOrThrow()
             .map { pit: PQueryListItem ->

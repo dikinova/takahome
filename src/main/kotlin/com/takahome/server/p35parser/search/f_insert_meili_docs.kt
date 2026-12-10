@@ -13,7 +13,7 @@ import com.dkn.jvm.ytbtool.YtbMetaJson
 import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.meilisearch.sdk.Client
 import com.meilisearch.sdk.model.DeleteTasksQuery
-import com.takahome.server.p30service.bookmark.FFBKServiceBIfc
+import com.takahome.server.p30service.bookmark.FirefoxBKServiceBIfc
 import com.takahome.server.p30service.etc.app_plist_dir
 import com.takahome.server.p35parser.log_parser_b
 import com.takahome.server.p35parser.meili.app_meili_search_service
@@ -119,7 +119,7 @@ fun f_insert_meili_docs(ymjs: List<YtbMetaJson>) {
 
 fun f_build_docs_and_chash(
     ymjs: Sequence<YtbMetaJson>,
-    fromBookmakk: FFBKServiceBIfc,
+    fromBookmakk: FirefoxBKServiceBIfc,
 ): Sequence<YtbVideoDoc> {
     var star5Cnt = 0
     var downloadingCnt = 0

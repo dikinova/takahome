@@ -1,6 +1,7 @@
 package com.dkn.z_taka_etc.p42etc
 
 import com.alibaba.fastjson2.JSON
+import com.dkn.common.acommon.log_debug
 import com.dkn.common.acommon.printLines
 import com.dkn.common.acommon.reg_spaces
 import com.dkn.common.acommon.takeIfNotEmpty
@@ -21,7 +22,7 @@ import org.apache.commons.io.FileUtils
 import java.io.File
 
 fun core_Analyse10_202509(core: YtbRepoBag) {
-    log2_debug("core_analyse_202509 start")
+    log_debug("core_analyse_202509 start")
     /*
     _simple_[xxxx].meta.json
     这个文件的size尽量小。方才能缓存到内存上。

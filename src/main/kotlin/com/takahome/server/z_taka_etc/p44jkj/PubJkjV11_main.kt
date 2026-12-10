@@ -6,7 +6,7 @@ package com.takahome.server.z_taka_etc.p44jkj
 import com.dkn.common.acommon.printLines
 import com.dkn.dkmp.ytb.Cat_ALL
 import com.dkn.dkmp.ytb.ext_mp4
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.file.scan.IScanFilesFilterA
 import com.dkn.jvm.bcommon.file.scan.SimpleFileItemJava
 import com.dkn.jvm.bcommon.file.scan.f_扫描多文件的目录常用模式B_linux_2025OLD
@@ -30,7 +30,7 @@ import java.io.File
 
 fun demo_05_JKJ规则202509a_拷贝数据到局域网JKJ目录V11(mpara: IJkjParaV11) {
     logOLD.debug("step70154 start ${mpara.media_id}")
-    Thread.sleep(if (app_is_prod) 1000 * 3 else 1000 * 3)
+    Thread.sleep(if (appIsProd) 1000 * 3 else 1000 * 3)
 
     val jkjstart = AT3.fepochSecs_double()
     val today_title = mpara.today_title

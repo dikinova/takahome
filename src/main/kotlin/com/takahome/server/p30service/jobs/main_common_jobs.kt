@@ -2,7 +2,7 @@ package com.takahome.server.p30service.jobs
 
 import com.dkn.common.acommon.AT_fail
 import com.dkn.common.acommon.log_info
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.appLogger
 import com.dkn.jvm.dcommon.AT2
 import com.dkn.jvm.dcommon.AT2_record_start_log_thread
@@ -34,7 +34,7 @@ fun main_common_jobs() {
     val timerVerySlow = app_timer_scheduler_veryslow
 
     L启动打印record_cnt的线程@ run {
-        val wait_dur = if (app_is_prod) 3.minutes else 33.seconds
+        val wait_dur = if (appIsProd) 3.minutes else 33.seconds
         AT2_record_start_log_thread(
             logeb = appLogger.atDebug(),
             wait_ms = wait_dur.inMillis,

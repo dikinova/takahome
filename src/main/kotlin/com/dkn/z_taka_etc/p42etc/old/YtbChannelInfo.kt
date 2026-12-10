@@ -197,8 +197,8 @@ fun fxxxx__() {
         )
 
         val YtbChaDaShen = YtbChannelInfo(
-            id = ChannelId_100_Dasheng,
-            title = ChannelName_100_Dasheng,
+            id = Channel100_Dasheng.chanId,
+            title = Channel100_Dasheng.key,
             resolution = VideoRes480,
             maxFilesize = size_1MB * 500,
         )

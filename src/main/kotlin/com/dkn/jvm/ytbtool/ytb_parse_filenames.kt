@@ -1,7 +1,7 @@
 package com.dkn.jvm.ytbtool
 
 //import com.dkn.bcommon.old.logOLD
-import com.dkn.common.acommon.ISysBase
+import com.dkn.common.acommon.SysBaseIfc
 import com.dkn.common.acommon.NN
 import com.dkn.common.acommon.reg_spaces
 import com.dkn.common.acommon.ytb.is_yid_original
@@ -16,7 +16,7 @@ import com.dkn.jvm.bcommon.log2_debug
 import com.dkn.jvm.bcommon.toFile
 import com.dkn.jvm.dcommon.AT2
 import com.dkn.jvm.dcommon.ATAssert
-import com.dkn.jvm.dcommon.build_atsys_demo1
+import com.dkn.jvm.dcommon.build_atsys_demo_jvm
 import com.dkn.jvm.dcommon.listFilesAsList
 import java.io.File
 
@@ -476,7 +476,7 @@ val CTBegin = "ct-"
 
 fun main22() {
 
-    ISysBase.curr = ISysBase.build_atsys_demo1()
+    SysBaseIfc.curr = SysBaseIfc.build_atsys_demo_jvm()
 
     var dir =
         "/mnt/s_hot/_DISC_R_BAK/ytb_download/202412/ct-2024-11-06_r-10000306_ok-yes_tt-[NA]-“北静-对话-格雷老师”：作为所谓的外国人，我_ytbid-UMS1w+BJNuE/"

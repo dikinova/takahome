@@ -4,7 +4,7 @@ package com.takahome.server.p33download.ytdlp.video
 
 import com.alibaba.fastjson2.JSON
 import com.dkn.common.acommon.*
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.thread_sleep
 import com.dkn.jvm.bcommon.toFile
 import com.dkn.jvm.ccommon.WTS_
@@ -66,7 +66,7 @@ fun YtdlpDownloaderIfc.thread_周期统计检查打印目录大小(
             if (!f_continue()) {
                 break
             }
-            thread_sleep(if (app_is_prod) 60.seconds else 20.seconds)
+            thread_sleep(if (appIsProd) 60.seconds else 20.seconds)
             val nowms = AtSys.fepochMS()
             val dirSize = call_back(para)
             ATAssert(dirSize >= 0) { "err72848" }

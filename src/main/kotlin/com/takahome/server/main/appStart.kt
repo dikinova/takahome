@@ -6,23 +6,22 @@ package com.takahome.server.main
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import com.dkn.common.acommon.*
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.appLogger
-import com.dkn.jvm.bcommon.app_is_prod
 import com.dkn.jvm.bcommon.thread_sleep
 import com.dkn.jvm.ccommon.mybeep
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.jvm.dcommon.ATAssert
-import com.dkn.jvm.dcommon.build_atsys_demo1
+import com.dkn.jvm.dcommon.build_atsys_demo_jvm
 import com.dkn.z_taka_etc.TTSLib
 import com.dkn.z_taka_etc.p42etc.WebClient
 import com.dkn.z_taka_etc.p42etc.book.IDkSingleBookBuilder
 import com.dkn.z_taka_etc.p80ui_kmp.main_init_kmp
-import com.takahome.installer.InstallAppIfc.Companion.RunLevel99_AllOK
+import com.takahome.installer.InstallAppIfc.Companion.RunLevel99_InitAllOK
 import com.takahome.server.APPTITLE
 import com.takahome.server.APPVERSION
 import com.takahome.server.jcommon.configureThreadExceptionHandling
+import com.takahome.server.jcommon.etc.LogInitializer
 import com.takahome.server.jcommon.etc.ascii_art_logo_girl
-import com.takahome.server.jcommon.etc.parseNumberWithSuffix
 import com.takahome.server.p30service.etc.appEnvInstance
 import com.takahome.server.p30service.etc.app_work_tmp_dir
 import com.takahome.server.p30service.pgsql.InitCommonParaIfc
@@ -74,7 +73,39 @@ interface AppStarterParaIfc {
         AT3.unimplemented()
     }
 
-    fun initLogger() {}
+    //    fun initLogger()
+    fun initLogger() {
+        when (subcmd()) {
+
+            in listOf(
+                AppStarterSubcmd.hello.name
+            ) -> {
+
+            }
+
+            in listOf(
+                AppStarterSubcmd.v20TestDownload.name
+            ) -> {
+                LogInitializer.initLogbackByClasspath("log/logback.xml")
+
+            }
+
+            in listOf(
+                AppStarterSubcmd.check.name
+            ) -> {
+                LogInitializer.initLogbackByClasspath("log/logback.xml")
+
+            }
+
+            else -> {
+                LogInitializer.initLogbackByClasspath("log/logback.xml")
+
+            }
+
+        }
+
+
+    }
 
 
     companion object {
@@ -87,12 +118,9 @@ interface AppStarterParaIfc {
 
 fun startTakaServer(starterPara: AppStarterParaIfc) {
 
-
     fun initStep05() {
         print_ascii_logo()
-
-
-        ISysBase.curr = ISysBase.build_atsys_demo1()
+        SysBaseIfc.curr = SysBaseIfc.build_atsys_demo_jvm()
 
         run {
             when {
@@ -127,10 +155,12 @@ fun startTakaServer(starterPara: AppStarterParaIfc) {
         AT3.assure_assert_enabled_jvm()
     }
 
+    fun isHello() = starterPara.subcmd() == AppStarterSubcmd.hello.name
 
     //--------------------------------------------------------------
 
-    fun isHello() = starterPara.subcmd() == AppStarterSubcmd.hello.name
+
+    starterPara.initLogger()
 
     when {
         isHello() -> {}
@@ -223,7 +253,7 @@ fun startTakaServer(starterPara: AppStarterParaIfc) {
             mainInitPreparationCommon(buildInitCommonPara(startDownloader = true))
 
             mainInitDownloader()
-            appSetRunLevel(RunLevel99_AllOK)
+            appSetRunLevel(RunLevel99_InitAllOK)
 
             val th = thread(start = true, isDaemon = true, name = "down") {
                 main_download_longrun()
@@ -253,7 +283,7 @@ fun startTakaServer(starterPara: AppStarterParaIfc) {
 
                 mainInitParser()
 
-                appSetRunLevel(RunLevel99_AllOK)
+                appSetRunLevel(RunLevel99_InitAllOK)
 
 
                 thread(start = true, isDaemon = true) {
@@ -267,7 +297,7 @@ fun startTakaServer(starterPara: AppStarterParaIfc) {
         starterPara.getBoolean("wasm") -> {
 
             when {
-                app_is_prod -> {
+                appIsProd -> {
                     AT3.unimplemented()
                 }
 
@@ -305,7 +335,7 @@ fun startTakaServer(starterPara: AppStarterParaIfc) {
 
         starterPara.getBoolean("gui") -> {
             when {
-                app_is_prod -> {
+                appIsProd -> {
                     AT3.unimplemented()
                 }
 
@@ -332,7 +362,7 @@ fun startTakaServer(starterPara: AppStarterParaIfc) {
                                 assert(app_jkj_target_dir().exists()) { "err41273" }
 
                                 //初始化para数据
-                                ATAssert(appPara.down_max_rate.parseNumberWithSuffix() >= 0) { "err15301" }
+//                                ATAssert(appPara.down_max_rate.parseNumberWithSuffix() >= 0) { "err15301 config err: down_max_rate" }
 
                                 //提前将全局变量初始化。防止并发的方式进行初始化。
                                 //                            assert(app_ctx.repo_service_base.core_mp4s_sfi().count() >= 0) { "err29000" }

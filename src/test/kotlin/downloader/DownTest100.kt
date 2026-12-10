@@ -1,20 +1,25 @@
 package downloader
 
 import com.dkn.jvm.bcommon.appLogger
-import com.dkn.jvm.bcommon.thread_sleep
 import com.takahome.server.jcommon.loadResourceAsStr
-import com.takahome.server.p33download.zetc.channel_tool.app_prepare_for_test
+import com.takahome.server.p33download.zetc.channel_tool.appPrepareForTest
 import java.io.File
 import kotlin.system.exitProcess
-import kotlin.time.Duration.Companion.seconds
-
 
 
 /*
-可以直接在idea IDE中启动。
+
+可以直接在idea IDE中启动。这是非常重要的。方便直接对ytdlp的接口功能进行调试和测试。
 
 启动之前 如何准备基础环境？
 
+cd ../takahome
+
+fish tetc/start-test-base.fish
+
+
+删除所有容器 会保留对应的volumes
+sudo podman rm testdb-postgres testdb-redis testdb-solr
 
 
 
@@ -22,7 +27,7 @@ import kotlin.time.Duration.Companion.seconds
 suspend fun main() {
 
 
-    println("step28375 test com.takahome.installer.main begin")
+    println("step28375 test main begin")
 
     /*
     加载 resource config_100.json文件 写入到 /app/conf/config.json
@@ -34,8 +39,8 @@ suspend fun main() {
 
      */
 
-    run {
-
+    if (true) {
+        //如果源文件没有变动 那么可以不用重写 用以前写入的文件即可。
         val cfjstr = loadResourceAsStr("config/config_test100.json")
         File("/app/conf/config.json").writeText(cfjstr)
     }
@@ -43,16 +48,12 @@ suspend fun main() {
 
     try {
 
-        app_prepare_for_test()
-        thread_sleep(3.seconds)
+        appPrepareForTest()
 
         ftest202611()
 
-//        ftest001()
+        println("step28375 test main end ok")
 
-        println("step28375 test com.takahome.installer.main end ok")
-
-        //该函数永远不会返回。
         exitProcess(0)
 
     } catch (e: Exception) {
@@ -64,11 +65,9 @@ suspend fun main() {
 
         println("step28375 step finally")
 
-//        app_ctx.stop_all_schedulers()
+        println("step28375 test main end error")
 
-        println("step28375 test com.takahome.installer.main end error")
-
-        exitProcess(-333)
+        exitProcess(72)
 
     }
 

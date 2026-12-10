@@ -10,16 +10,16 @@
   "version": "0.1",
 
   "database": {
-    "jdbcUrl": "jdbc:postgresql://localhost:5432/takahome_app_prod",
+    "jdbcUrl": "jdbc:postgresql://localhost:7092/takahome_app_prod",
 //    "username": "takahome",
 //    "password": "HelloHarry123"
   },
 
   "redis": {
-    "url": "redis://localhost:5433",
+    "url": "redis://localhost:7093",
 //    "password": "HelloHarry123"
   },
-  "solr_url": "http://127.0.0.1:5434/solr",
+  "solr_url": "http://127.0.0.1:7094/solr",
 
 
   "http_proxy": {

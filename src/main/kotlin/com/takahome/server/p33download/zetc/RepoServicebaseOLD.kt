@@ -3,7 +3,7 @@ package com.takahome.server.p33download.zetc
 import com.takahome.server.p33download.service.RepoServiceBaseIfc
 
 
-interface IRepoServicebaseOLD : RepoServiceBaseIfc {
+interface RepoServicebaseOLD : RepoServiceBaseIfc {
 
 //    val v今日完成的总下载量: Long
 

@@ -1,5 +1,6 @@
 package com.dkn.z_taka_etc.p42etc
 
+import com.dkn.common.acommon.log_debug
 import com.dkn.jvm.bcommon.log2_debug
 import com.google.inject.AbstractModule
 import com.takahome.server.jcommon.UserResItemJava
@@ -8,7 +9,7 @@ import com.takahome.server.p33download.zetc.ConfigUnknownCIfc
 class DownloadServerModuleOLD3 : AbstractModule() {
     override fun configure() {
         val cfgx = ConfigUnknownCIfc.Companion.curr
-        log2_debug("step75522")
+        log_debug("step75522")
 
         lateinit var repo_base_core: YtbRepoBag// = app_ctx.repo_service.repo_base_core
 

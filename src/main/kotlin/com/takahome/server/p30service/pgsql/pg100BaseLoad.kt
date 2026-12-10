@@ -1,7 +1,7 @@
 package com.takahome.server.p30service.pgsql
 
 import com.dkn.dkmp.etc.SimpleFileItem
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.dcommon.ATAssert
 import com.takahome.server.p30service.etc.appDirLayout
@@ -204,7 +204,7 @@ fun pg100BaseLoad(repotype: RepoType) {
 
         log_pg_b.log("step75078 end all. mv:$mv SplitN:$splitN N:${NKeys.size}")
 
-        if (!app_is_prod || repotype == RepoType.save) {
+        if (!appIsProd || repotype == RepoType.save) {
             if (false) {
                 AT3.corIoScope.launch {
                     delay(3.seconds)

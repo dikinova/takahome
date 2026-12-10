@@ -2,16 +2,15 @@ package com.takahome.server.p35parser.starter
 
 import com.dkn.common.acommon.log_info
 import com.dkn.jvm.bcommon.appLogger
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.dcommon.ATAssert
 import com.takahome.installer.InstallAppIfc.Companion.RunLevel69_InitParserOK
 import com.takahome.server.main.appSetRunLevel
-import com.takahome.server.p33download.AppContext
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.appPara
 import com.takahome.server.p33download.config.AppConfigJson.Companion.replaceEnv
 import com.takahome.server.p33download.service.RepoServiceOLDImpl
-import com.takahome.server.p33download.zetc.IRepoServiceOLD
+import com.takahome.server.p33download.zetc.RepoServiceOLDIfc
 import com.takahome.server.p35parser.jobs.mainParserJobs
 import com.takahome.server.p35parser.meili.MeiliSearchServiceIfc
 import com.takahome.server.p35parser.search.f_meili_clear_tasks_database
@@ -38,7 +37,7 @@ fun mainInitParser() {
 
         if (false) {
             log_info("step16687 solr init core begin")
-            initSolrCore(devDeleteFirst = !app_is_prod)
+            initSolrCore(devDeleteFirst = !appIsProd)
         }
 
         solrRepo.pingSolrServer()?.let {
@@ -67,7 +66,7 @@ fun mainInitParser() {
     }
 
 
-    IRepoServiceOLD.curr = RepoServiceOLDImpl()
+    RepoServiceOLDIfc.curr = RepoServiceOLDImpl()
     appCtx.repo_service_old.service_init()
 
     if (false) {

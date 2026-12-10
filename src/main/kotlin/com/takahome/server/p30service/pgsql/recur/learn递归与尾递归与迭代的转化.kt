@@ -1,9 +1,9 @@
 package com.takahome.server.p30service.pgsql.recur
 
 
-import com.dkn.common.acommon.ISysBase
+import com.dkn.common.acommon.SysBaseIfc
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.jvm.dcommon.build_atsys_demo1
+import com.dkn.jvm.dcommon.build_atsys_demo_jvm
 import com.github.houbb.heaven.util.util.RandomUtil
 import com.takahome.server.p35parser.search.hash_md5hex
 import java.io.File
@@ -329,7 +329,7 @@ fun fab23b_AI给出错误的版本(fs: List<MTime>, n: Int): List<MIndex> {
 
 fun main() {
 
-    ISysBase.curr = ISysBase.build_atsys_demo1()
+    SysBaseIfc.curr = SysBaseIfc.build_atsys_demo_jvm()
     AT3._tmp_dir = File("/tmp")
 
     fun List<MIndex>.printhash(pr: Boolean = false): String {

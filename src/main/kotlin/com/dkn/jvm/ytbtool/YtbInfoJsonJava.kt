@@ -17,6 +17,8 @@ import kotlinx.serialization.Serializable as KtSerializable
 
 
 /*
+
+这个类的字段名称等设计，都要十分注意。不能随便修改。
 原始数据来自yt-dlp的下载的info-json文件。
 字段名称尽量保持一致，如此可以直接反序列化json到对象。不用额外编码。
 

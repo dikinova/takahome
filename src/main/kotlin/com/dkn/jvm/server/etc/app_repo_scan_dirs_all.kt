@@ -1,6 +1,6 @@
 package com.dkn.jvm.server.etc
 
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.z_taka_etc.p42etc.old.sdir_S_server_sdownload2
 import com.dkn.z_taka_etc.p42etc.old.sdirs_dev_simple2025_all_c
 import com.dkn.z_taka_etc.p42etc.old.sdirs_prod_simple2025_a
@@ -20,7 +20,7 @@ fun app_repo_scan_dirs_all(): List<File> {
         }
 
         else -> {
-            return if (app_is_prod) {
+            return if (appIsProd) {
                 sdirs_prod_simple2025_a + listOf(app_work_save_dir())
             } else {
 //        sdirs_dev_simple2025_a + listOf(download_dest_dir_v100_202509())

@@ -20,7 +20,7 @@ fun parse_PListMD_file(
     exclusive_ypid: Set<String> = emptySet(),
     limit: Int = Int.MAX_VALUE,
 ): List<PListLine> {
-    return file.readText()// load_resfile_as_str(fname)
+    return file.readText()
         .splitLinesSimple2025aTextPreprocessor()
         .mapNotNull { plist_parse_line(it) }
         .distinctBy { it.ypid }

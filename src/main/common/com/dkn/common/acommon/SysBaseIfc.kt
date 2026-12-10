@@ -1,19 +1,21 @@
 package com.dkn.common.acommon
 
+import io.github.oshai.kotlinlogging.KLogger
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 
-interface ISysBase {
+interface SysBaseIfc {
 
     val version: String get() = "0.01"
     fun fepochMS(): Long
 
-    fun fepochMilliseconds() = fepochMS()
-
     fun println_(s: Any) {
         println("${log_to_println} $s")
     }
+
+
+    val logger: KLogger get() = loggerKmp
 
 
     val log_to_println get() = false
@@ -77,7 +79,7 @@ interface ISysBase {
 
 
     companion object {
-        lateinit var curr: ISysBase
+        lateinit var curr: SysBaseIfc
 
     }
 
@@ -85,12 +87,16 @@ interface ISysBase {
 }
 
 
-inline val AtSys get() = ISysBase.curr
+inline val AtSys get() = SysBaseIfc.curr
+inline val AtLogger get() = AtSys.logger
+
+inline val AtSys_now_ms get() = AtSys.fepochMS()
 
 
-inline val AtSys_now_ms get() = AtSys.fepochMilliseconds()
-
-
-
+fun log_trace(s: Any) = AtSys.log_trace(s)
+fun log_debug(s: Any) = AtSys.log_debug(s)
+fun log_info(s: Any) = AtSys.log_info(s)
+fun log_warn(s: Any) = AtSys.log_warn(s)
+fun log_error(s: Any) = AtSys.log_error(s)
 
 

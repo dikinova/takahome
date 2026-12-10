@@ -9,7 +9,7 @@ import com.takahome.server.p33download.*
 import com.takahome.server.p33download.pojo.ChanId
 import com.takahome.server.p33download.user_data.zxxx.UserDataServiceImplA
 import com.takahome.server.p33download.user_data.zxxx.load_job_chans
-import com.takahome.server.p33download.user_data.zdkn.VideoResolution.Companion.toVideoRes
+import com.takahome.server.p33download.user_data.zdkn.VideoResolutionType.Companion.toVideoResType
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.toJavaDuration
@@ -43,7 +43,7 @@ fun fulldownload_build_para_2025PhraseChan(jpara: IJobPara?): SearchDownV100Vide
         max_list_cnt = n_每个频道限制视频个数,
         cb_res = { cid: ChanId ->
 //            val chid = cid.toChanId()
-            appCtx.get_resolution_of_chan(cid).toVideoRes()!!
+            appCtx.get_resolution_of_chan(cid).toVideoResType()!!
 //            allchans[chid]!!.resolution.toString()
         },
         vOkRecordKey = TakaServerLogEvent.v2166_DownChannelSearchVideoOk.name,

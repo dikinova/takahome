@@ -8,6 +8,7 @@ import com.dkn.common.acommon.AtSys_now_ms
 import com.dkn.common.acommon.RecordLogItem
 import com.dkn.jvm.bcommon.appLogger
 import com.dkn.jvm.ccommon.WTS_
+import com.dkn.jvm.dcommon.AT2.Companion.recordInfoStr
 import org.slf4j.spi.LoggingEventBuilder
 import java.io.InputStream
 import java.time.LocalDate
@@ -15,7 +16,10 @@ import java.util.*
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.concurrent.atomics.fetchAndIncrement
+import kotlin.concurrent.thread
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.DurationUnit
 
 
 open class AT2 {
@@ -39,7 +43,7 @@ open class AT2 {
             if (!c) {
                 //这里面不能使用本assert函数。否则形成循环调用。
                 // cb和 log_error函数中均不能使用assert_函数
-                val msg: String = msgcb?.invoke()?.toString() ?: "MYUNKNOWN ERROR"// s()
+                val msg: String = msgcb?.invoke()?.toString() ?: "MYUNKNOWN ERROR 42"// s()
                 log_error(msg)
                 throw MyAstException(msg)
             }
@@ -50,7 +54,7 @@ open class AT2 {
             if (!cb()) {
                 //这里面不能使用本assert函数。否则形成循环调用。
                 // cb和 log_error函数中均不能使用assert_函数
-                val msg: String = cb?.toString() ?: "MYUNKNOWN ERROR"// s()
+                val msg: String = cb?.toString() ?: "MYUNKNOWN ERROR 53"// s()
                 log_error(msg)
                 throw MyAstException(msg)
             }
@@ -325,3 +329,26 @@ data class DateKey(val date: LocalDate, val kstr: String)
 
 
 
+fun AT2_record_start_log_thread(
+    logeb: LoggingEventBuilder,
+    wait_ms: Long? = null,
+    prefix: String? = null,
+) {
+    val wms = wait_ms ?: 3.minutes.toLong(DurationUnit.MILLISECONDS)
+
+    fun job() {
+        var _log_cnt = 0
+        while (true) {
+            Thread.sleep(wms)
+            var s = recordInfoStr()
+            if (prefix != null) {
+                s = s.lineSequence().map { "$prefix $it" }
+                    .joinToString("\n")
+            }
+            logeb.log("step28029 $_log_cnt record cnt: ${"=".repeat(30)} \n$s")
+            _log_cnt += 1
+        }
+    }
+
+    thread(start = true, isDaemon = true) { job() }
+}

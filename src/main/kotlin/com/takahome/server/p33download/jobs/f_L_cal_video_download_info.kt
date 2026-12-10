@@ -2,9 +2,10 @@
 
 package com.takahome.server.p33download.jobs
 
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.common.acommon.log_debug
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.f_最近N天估算epochms数值
-import com.dkn.jvm.bcommon.log2_debug
+//import com.dkn.jvm.bcommon.log2_debug
 import com.dkn.jvm.dcommon.AT2
 import com.dkn.jvm.dcommon.AT3
 import com.takahome.server.p33download.jobs.CatchAllRunnable.Companion.catchAllRunnable
@@ -35,7 +36,7 @@ fun f_L_cal_video_download_info(
 
          */
         val DaysN = 10
-        val job_span = if (app_is_prod) 60.minutes else 3.minutes
+        val job_span = if (appIsProd) 60.minutes else 3.minutes
         fun f_统计视频下载增量() {
             DownVideoKeys.forEach { k ->
                 hourHis.add(
@@ -74,7 +75,7 @@ fun f_L_cal_video_download_info(
                 val delta = newv - oldv
 
                 dayHis.add(VDayStatus(daystr = today, key = rk.toString(), v = delta))
-                log2_debug("step88510 add dayHis ${dayHis.last().to_simplestr()}")
+                log_debug("step88510 add dayHis ${dayHis.last().to_simplestr()}")
             }
 
             run {

@@ -2,7 +2,7 @@ package com.takahome.server.p35parser
 
 import com.alibaba.fastjson2.JSON
 import com.dkn.common.acommon.EStartLevel
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.file.scan.SimpleFileItemJava
 import com.dkn.jvm.ccommon.learn_java.KryoFileItemListExample
 import com.dkn.jvm.dcommon.AT3
@@ -80,8 +80,8 @@ fun BuildRepoCoreParaIfc.Companion.build_simple_core_para_2025a(
                 "cache30-${cache30_file_version}-${scandir.name}.tmp"
             )
             return when {
-                app_is_prod -> cfile
-                !app_is_prod -> cfile
+                appIsProd -> cfile
+                !appIsProd -> cfile
                 else -> AT3.never()
             }
         }

@@ -7,7 +7,6 @@ import com.dkn.jvm.bcommon.appLogger
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.ytbtool.YtbMetaJson
 import com.takahome.server.p35parser.search.YtbVideoDoc
-//import com.takahome.server.p35parser.solr.test_old.IVideoSearchDoc
 import org.apache.lucene.analysis.Analyzer
 import org.apache.lucene.analysis.core.WhitespaceAnalyzer
 import org.apache.lucene.analysis.standard.StandardAnalyzer
@@ -99,7 +98,7 @@ fun solrAddSolrField(solrClient: Http2SolrClient, core: String) {
 
 
 @Throws(ParseException::class)
-fun getLuceneQuery20(searchInput: String): IQueryParserResult {
+fun getLuceneQuery20(searchInput: String): QueryParserResultIfc {
 
 
     val wanalyzer: Analyzer = WhitespaceAnalyzer()
@@ -108,12 +107,12 @@ fun getLuceneQuery20(searchInput: String): IQueryParserResult {
     val VER = 1
     // 2. 创建 Lucene QueryParser (默认搜索字段设为 "filename")
     if (true) {
-        val parser = QueryParser(IVideoSearchDoc.query_default, wanalyzer)
+        val parser = QueryParser(VideoSearchDocIfc.query_default, wanalyzer)
         parser.setDefaultOperator(QueryParser.Operator.AND) // 将空格改为 MUST 逻辑
         // 3. 解析并得到抽象的 Query 对象树
         val query = parser.parse(searchInput)
 
-        val r = object : IQueryParserResult {
+        val r = object : QueryParserResultIfc {
             override val lucQuery: Query = query
 
         }
@@ -137,7 +136,7 @@ fun getLuceneQuery20(searchInput: String): IQueryParserResult {
 }
 
 
-interface IQueryParserResult {
+interface QueryParserResultIfc {
 
     val lucQuery: Query
 
@@ -153,7 +152,7 @@ class SearchResult(
 }
 
 
-interface ISearchResultBase {
+interface SearchResultBaseIfc {
     val numFound: Int
     val rsize: Int
     val video_seq: Sequence<YtbMetaJson>
@@ -165,7 +164,7 @@ class SearchResultV1(
     val videos: List<SolrDocV1>,
     override val rsize: Int,
     val query: Any? = null,
-) : ISearchResultBase {
+) : SearchResultBaseIfc {
 
 
     fun toSimpleStr(): String {
@@ -196,13 +195,13 @@ class SearchResultV1(
 }
 
 
-interface IMeiliSearchServiceV1 {
+interface MeiliSearchServiceV1Ifc {
 
     fun search_v20(q: String): SearchResult
 
 
     companion object {
-        lateinit var curr: IMeiliSearchServiceV1
+        lateinit var curr: MeiliSearchServiceV1Ifc
 
     }
 

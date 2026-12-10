@@ -1,9 +1,9 @@
 package com.dkn.z_taka_etc.p42etc
 
-import com.takahome.server.p33download.user_data.bookmark.etc.IFirefoxBookmarkService
+import com.takahome.server.p33download.user_data.bookmark.etc.OLDFirefoxBookmarkServiceIfc
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc
 
-fun fimport_导入ffbookmark数据(cfg: ConfigUnknownCIfc, ytbrepo: YtbRepoBag): IFirefoxBookmarkService {
+fun fimport_导入ffbookmark数据(cfg: ConfigUnknownCIfc, ytbrepo: YtbRepoBag): OLDFirefoxBookmarkServiceIfc {
     /*
 
     特定目录之下的，全部导入。

@@ -2,7 +2,7 @@ package solr.test
 
 import com.dkn.common.acommon.NN
 import com.dkn.jvm.dcommon.AT3
-import com.takahome.server.p35parser.solr.IVideoSearchDoc
+import com.takahome.server.p35parser.solr.VideoSearchDocIfc
 import org.apache.lucene.index.Term
 import org.apache.lucene.search.BooleanClause
 import org.apache.lucene.search.BooleanQuery
@@ -16,14 +16,14 @@ import org.apache.lucene.search.TermQuery
 class BadFormatException(message: String) : Exception(message)
 
 interface MyLuQueryEvalV2 {
-    fun eval(query: Query, doc: IVideoSearchDoc): Boolean {
+    fun eval(query: Query, doc: VideoSearchDocIfc): Boolean {
         return when (query) {
             is TermQuery -> {
                 val tmField = query.term.field()
                 val tmText = query.term.text().trim()
                 when (tmField) {
 
-                    IVideoSearchDoc.query_default -> AT3.unimplemented()
+                    VideoSearchDocIfc.query_default -> AT3.unimplemented()
 
                     "id" -> (doc.id).contains(tmText)
 

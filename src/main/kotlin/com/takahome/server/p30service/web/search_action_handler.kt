@@ -12,7 +12,7 @@ import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.dkn.jvm.ytbtool.toYtbIdSimple
 import com.takahome.server.p30service.web.compo.IMetaJsonData
 import com.takahome.server.p30service.web.compo.compo_video_card
-import com.takahome.server.p30service.web.html.IGenCtx
+import com.takahome.server.p30service.web.html.GenCtxIfc
 import com.takahome.server.p33download.appPara
 import com.takahome.server.p35parser.WebService2
 import com.takahome.server.p35parser.solr.SolrSearchServiceForUi
@@ -52,7 +52,7 @@ fun search_action_handler(ctx: Context, pubflag: Boolean) {
 
     val startms = AtSys_now_ms
 
-    val gctx = object : IGenCtx {
+    val gctx = object : GenCtxIfc {
         override val public_flag: Boolean = pubflag
         override val load_video: Boolean = false
         override val action: VideoActionType
@@ -105,7 +105,7 @@ fun search_action_handler(ctx: Context, pubflag: Boolean) {
                 }
             }
 
-            val gctx = object : IGenCtx {
+            val gctx = object : GenCtxIfc {
                 override val public_flag: Boolean = pubflag
                 override val load_video: Boolean = false
                 override val action: VideoActionType = VideoActionType.video

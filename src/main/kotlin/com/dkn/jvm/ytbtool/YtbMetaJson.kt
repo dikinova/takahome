@@ -7,6 +7,7 @@ import java.io.File
 import java.io.Serializable
 
 /*
+
 这个类记载了非常重要的附属信息。是 meta.json的存储对象。非常重要。
 字段等内容的修改必须非常慎重。
 

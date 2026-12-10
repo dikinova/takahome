@@ -13,14 +13,14 @@ import com.takahome.server.p33download.appPara
 import com.takahome.server.p33download.repo.IBuildRepoCorePara2026
 import com.takahome.server.p33download.repo.YtbRepoBag2026
 import com.takahome.server.p33download.repo.ytb_build_core_202630_heavy
-import com.takahome.server.p33download.zetc.IRepoServiceOLD
+import com.takahome.server.p33download.zetc.RepoServiceOLDIfc
 import okio.withLock
 import java.io.File
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
 
-open class RepoServiceOLDImpl : IRepoServiceOLD {
+open class RepoServiceOLDImpl : RepoServiceOLDIfc {
     override lateinit var repos_bag: YtbRepoBag2026
     override lateinit var save_bag: YtbRepoBag2026
 
@@ -73,7 +73,7 @@ open class RepoServiceOLDImpl : IRepoServiceOLD {
 
     //    @Synchronized
     override fun reload_all() {
-        appCtx.READ_FileSystem_HEAVY.withLock {
+        appCtx.readFileSystemHeavy.withLock {
 
             val _repos_bag = ytb_build_core_202630_heavy(
                 para = object : IBuildRepoCorePara2026 {
@@ -151,7 +151,7 @@ open class RepoServiceOLDImpl : IRepoServiceOLD {
     }
 
     @Synchronized
-    override fun snapshot(): IRepoServiceOLD {
+    override fun snapshot(): RepoServiceOLDIfc {
         ATAssert(_inited) { "must inited" }
 
         val old = this

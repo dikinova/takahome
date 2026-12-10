@@ -10,7 +10,7 @@ import kotlinx.html.html
 import kotlinx.html.stream.createHTML
 import kotlinx.html.unsafe
 
-fun page_local_videos_html(para: IGenYtbIFrame, gctx: IGenCtx): String {
+fun page_local_videos_html(para: IGenYtbIFrame, gctx: GenCtxIfc): String {
     /*
     todo 没有使用mainlayout
      */
@@ -35,10 +35,10 @@ fun page_local_videos_html(para: IGenYtbIFrame, gctx: IGenCtx): String {
 
     val all = """
 
-${general_bottom_links(IGenCtx.all_false_a)}
+${general_bottom_links(GenCtxIfc.all_false_a)}
 ${script_tag_stop_other_videosOLD}
 $video_cards       
-${general_bottom_links(IGenCtx.all_false_a)}
+${general_bottom_links(GenCtxIfc.all_false_a)}
 
     """.trimIndent()
 

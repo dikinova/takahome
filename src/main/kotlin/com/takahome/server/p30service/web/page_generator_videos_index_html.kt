@@ -10,7 +10,7 @@ import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.github.houbb.heaven.util.util.RandomUtil
 import com.takahome.server.jcommon.etc.SymlinkChecker
 import com.takahome.server.p30service.etc.appDirLayout
-import com.takahome.server.p30service.web.html.IGenCtx
+import com.takahome.server.p30service.web.html.GenCtxIfc
 import com.takahome.server.p30service.web.html.page_local_videos_html
 import com.takahome.server.p35parser.search.gen.IGenYtbIFrame
 import java.io.File
@@ -44,7 +44,7 @@ fun page_videos_index_html(root: File) {
                     .ytbid.NN("err73313 $f").toYtbIdJava()
             }
 
-            val html = page_local_videos_html(IGenYtbIFrame.fromYtbId(yvids), IGenCtx.all_false_a)
+            val html = page_local_videos_html(IGenYtbIFrame.fromYtbId(yvids), GenCtxIfc.all_false_a)
 
             if (true) {
                 val fnp = RandomUtil.randomChar(15)

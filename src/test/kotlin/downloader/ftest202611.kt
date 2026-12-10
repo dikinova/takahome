@@ -1,12 +1,9 @@
 package downloader
 
-import com.dkn.dkmp.ytb.ChannelPojo_100_Dasheng
-import com.dkn.dkmp.ytb.IYtbCtt
-import com.dkn.dkmp.ytb.PListId_LordOfTheFlies
-import com.dkn.dkmp.ytb.YtbCtt
+import com.dkn.dkmp.ytb.*
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.appPara
-import com.takahome.server.p33download.zetc.channel_tool.ITestChecker
+import com.takahome.server.p33download.zetc.channel_tool.TestCheckerIfc
 import com.takahome.server.p33download.zetc.channel_tool.TestUtils
 import com.takahome.server.p33download.zetc.channel_tool.proxyOptStr
 import com.takahome.server.p33download.zetc.channel_tool.testRunTestCheckers
@@ -25,49 +22,44 @@ suspend fun ftest202611() {
 
     val proxyOpt = appCtx.proxyOptStr()
 
-    val tcs: List<ITestChecker> = listOf(
-        TestUtils.tcba("date"),
-        TestUtils.tcba("curl --version"),
-
+    val tcsA: List<TestCheckerIfc> = listOf(
+        TestUtils.simpleCmdA("date"),
+        TestUtils.simpleCmdA("curl --version"),
         /*
         https_proxy=http://192.168.8.80:7894 curl https://www.youtube.com
 
          */
 
         //这是注定发生错误的 网址并不存在
-        TestUtils.tcba("$proxyOpt curl https://www.youtube22222.com", fexitCode = { it != 0 }),
+        TestUtils.simpleCmdA("$proxyOpt curl https://www.youtube22222.com", cb = { it != 0 }),
 
-        TestUtils.tcba("${appPara.sys_para_export_path_env_default}; yt-dlp --version"),
+        TestUtils.simpleCmdA("${appPara.sys_para_export_path_env_default}; yt-dlp --version"),
 
-        TestUtils.download_yvid_json(YtbCtt.YVID_MOYUN_HotelCalifornia),
+        TestUtils.downloadYvidJson(YtbCtt.YVID_MOYUN_HotelCalifornia),
 
-        TestUtils.download_channel(chanId = ChannelPojo_100_Dasheng.id),
+        TestUtils.downloadChannel(chanId = Channel100_Dasheng.chanId),
 
-        TestUtils.download_plist(plistId = PListId_LordOfTheFlies),
-
-        TestUtils.download_video_simple_a(yvid = IYtbCtt.curr.yvid_small_100),
-
-        /*
-
-
-         */
-
-
-//        download_yvid_json(YtbCtt.YVID_MOYUN_HotelCalifornia),
-
+        TestUtils.downloadPlist(plistId = PListId_LordOfTheFlies),
     )
+
+    val tcsB: List<TestCheckerIfc> = listOf(
+
+        TestUtils.downloadVideoSimpleA(yvid = IYtbCtt.curr.yvid_small_100),
+
+        TestUtils.downloadChannelVideoJsonData(atId = "@" + Channel110_VintageByJim.key),
+
+        TestUtils.downloadChannelVideoJsonData(atId = "@" + Channel120_ABCNews.key),
+    )
+
+    val tcs = tcsA + tcsB
 
     try {
 
-
-        testRunTestCheckers(tcs, period = 3.seconds)
-
+        testRunTestCheckers(tcs, period = 5.seconds)
 
     } finally {
 
-
         println("step28375 testpre end")
-
     }
 
 

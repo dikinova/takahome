@@ -1,6 +1,6 @@
 package com.takahome.server.p33download.service
 
-import com.dkn.common.acommon.ytb.ATI
+import com.dkn.common.acommon.ytb.ATIfc
 import com.dkn.dkmp.etc.SimpleFileItem
 import com.dkn.jvm.dcommon.AT3
 import kotlin.concurrent.atomics.AtomicLong
@@ -25,7 +25,7 @@ interface RepoServiceBaseIfc {
 
 
          */
-        ATI.curr.unimplemented()
+        ATIfc.curr.unimplemented()
     }
 
 
@@ -36,7 +36,7 @@ interface RepoServiceBaseIfc {
      */
     fun all_yvids_from_database(): Sequence<String> {
 
-        ATI.curr.unimplemented()
+        ATIfc.curr.unimplemented()
     }
 
 
@@ -47,11 +47,11 @@ interface RepoServiceBaseIfc {
      */
     val todayDownload: AtomicLong
         get() {
-            ATI.curr.unimplemented("err72159")
+            ATIfc.curr.unimplemented("err72159")
 
         }
 
-    val thisSpanDownload: AtomicLong get() = ATI.curr.unimplemented()
+    val thisSpanDownload: AtomicLong get() = ATIfc.curr.unimplemented()
 
     /*
 

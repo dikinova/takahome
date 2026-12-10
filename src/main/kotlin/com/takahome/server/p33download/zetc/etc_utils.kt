@@ -1,7 +1,7 @@
 package com.takahome.server.p33download.zetc
 
 import com.dkn.dkmp.ytb.pojo.YtbChannelInfo
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.log2_info
 import com.dkn.jvm.bcommon.sleep_milliseconds
 import com.dkn.jvm.bcommon.toEpochMillis
@@ -70,7 +70,7 @@ fun f_run_jkj_copy(today_title_jkj: String) {
                     IJkjServiceV11.jkj_SBS_cat_chan_map_v11
 
                 override fun fetch_ffbk_text(): String {
-                    return appCtx.app_read_ffbk_json(appCtx.userdata_service)
+                    return appCtx.app_read_ffbk_json()
                 }
             }
             demo_05_JKJ规则202509a_Zqd拷贝数据到局域网JKJ存储目录(jkjpara)
@@ -87,7 +87,7 @@ fun f_run_jkj_copy(today_title_jkj: String) {
                 频道搜索下载直接指定了固定的下载额度。
                  */
         log2_info("step22977 waiting two dates equale")
-        if (app_is_prod && false) {
+        if (appIsProd && false) {
             fun wait_两个日期重合() {
                 while (true) {
                     if (daystr_get_current_day() == app_daystr_get_jkj_affective_day()) {

@@ -1,7 +1,7 @@
 package com.takahome.server.p33download.ytdlp.list
 
 import com.dkn.common.acommon.NN
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.assure_dir_exists
 import com.dkn.jvm.bcommon.listSequence_WalkAllFilesAndDirs
 import com.dkn.jvm.ytbtool.parse_map_from_dirlike_name
@@ -10,7 +10,7 @@ import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.appPara
 import com.takahome.server.p33download.user_data.parser.fdown_plist
 import com.takahome.server.p33download.user_data.zxxx.asFilenameDropLastNExts
-import com.takahome.server.p33download.user_data.zdkn.VideoResolution.Companion.toVideoRes
+import com.takahome.server.p33download.user_data.zdkn.VideoResolutionType.Companion.toVideoResType
 import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import java.io.File
 
@@ -22,7 +22,7 @@ fun YtdlpDownloaderIfc.ytb_down_PListMeta() {
     遍历用户List目录 获取 plist.md文件数据
      */
     val limit = when {
-        app_is_prod -> Int.MAX_VALUE
+        appIsProd -> Int.MAX_VALUE
         else -> 1
     }
 
@@ -48,7 +48,7 @@ fun YtdlpDownloaderIfc.ytb_down_PListMeta() {
                 plist_file.name.asFilenameDropLastNExts(2)
             )["r"]?.toInt() ?: (appPara.resolution)
 
-        val rese = res.toVideoRes().NN("err20523 $res").res
+        val rese = res.toVideoResType().NN("err20523 $res").res
 
         fdown_plist(file = plist_file, res = rese, limit = limit)
 

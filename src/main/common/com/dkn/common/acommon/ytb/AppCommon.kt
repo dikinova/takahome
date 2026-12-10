@@ -35,7 +35,7 @@ class AppCommon(
 //            publicFlag && action == VideoActionType.audio -> TAKA
             publicFlag && !loadVideo -> "TAKB"
             !publicFlag -> "TAKF"
-            else -> ATI.curr.never("err50994")
+            else -> ATIfc.curr.never("err50994")
         }
         check(pre.length == 4)
 
@@ -80,7 +80,7 @@ class AppCommon(
 
     val cutils = CommonUtils()
 
-    val ati get() = ATI.curr
+    val ati get() = ATIfc.curr
 
 
     val test_lazy by lazy { TestJsDemo() }

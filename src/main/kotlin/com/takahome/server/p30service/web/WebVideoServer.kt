@@ -19,7 +19,7 @@ import com.takahome.server.p30service.etc.appEnvInstance
 import com.takahome.server.p30service.web.compo.general_bottom_links
 import com.takahome.server.p30service.web.etc.fdemo_main
 import com.takahome.server.p30service.web.etc.route_api_counter
-import com.takahome.server.p30service.web.html.IGenCtx
+import com.takahome.server.p30service.web.html.GenCtxIfc
 import com.takahome.server.p30service.web.html.IPublicFlag
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.appPara
@@ -107,7 +107,7 @@ object VideoServer : VideoServerRoutes() {
 
                 2 -> {
 
-                    val pf = IGenCtx.all_false_a
+                    val pf = GenCtxIfc.all_false_a
 
                     ctx.htmlDsl {
 
@@ -170,7 +170,7 @@ object VideoServer : VideoServerRoutes() {
             做一些总体状态的计算
             这个接口也会有公开的版本。方便外部访问。
              */
-            route_api_report(ctx, gctx = IGenCtx.all_false_a)
+            route_api_report(ctx, gctx = GenCtxIfc.all_false_a)
         })
 
         app.getAndPost("$PRE/public/api/report", Handler { ctx: Context ->

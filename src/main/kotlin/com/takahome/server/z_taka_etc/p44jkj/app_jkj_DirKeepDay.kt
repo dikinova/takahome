@@ -6,7 +6,7 @@ import com.dkn.dkmp.ytb.Cat_news
 import com.dkn.dkmp.ytb.Cat_news新闻
 import com.dkn.dkmp.ytb.Cat_politics人文政经
 import com.dkn.dkmp.ytb.pojo.YtbChannelInfo
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.formatter_date_yyyyMMdd
 import com.dkn.jvm.bcommon.makedirsIfNotExist
 import com.dkn.jvm.ccommon.learn.RandomExample
@@ -27,11 +27,11 @@ val app_jkj_DirKeepDay: Int by lazy {
 //    if (app_is_prod) 5 else 3
 }
 val app_jkj_DirTmpDay: Int by lazy {
-    if (app_is_prod) 20 else 5
+    if (appIsProd) 20 else 5
 }
 
 val jkj_writer_threads转码时并发线程数量: Int by lazy {
-    if (app_is_prod) 4 else 3
+    if (appIsProd) 4 else 3
 }
 val IJkjServiceV11.Companion.jkj_SBS_cat_limit_minutes: Map<String, Int> by lazy {
     //设置时间的百分比
@@ -51,7 +51,7 @@ val IJkjServiceV11.Companion.jkj_SBS_cat_limit_minutes: Map<String, Int> by lazy
         m_dev = m_prod.entries.associate { (k, v) -> Pair(k, v / 5) }
     m_dev = m_prod
     when {
-        app_is_prod -> m_prod
+        appIsProd -> m_prod
         else -> m_dev
     }
 }
@@ -191,7 +191,7 @@ interface IJkjParaV11 : IPubJkjMediaPara, IJkjServiceV11 {
 val app_jkj_rsync_to_phuser: File by lazy {
 
     when {
-        app_is_prod -> {
+        appIsProd -> {
             val s = "${path_mnt_q}/users/ph_users/ph_users/zqd/YT_EVERYDAY"
             File(s)
         }

@@ -14,7 +14,6 @@ import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.dcommon.ATAssert
 import com.dkn.jvm.server.ssh.L
 import com.takahome.server.jcommon.TakaServerLogEvent
-import com.takahome.server.jcommon.etc.parseNumberWithSuffix
 import com.takahome.server.p30service.pgsql.profileValue
 import com.takahome.server.p33download.*
 import com.takahome.server.p33download.etc.f_cal_TodayDownloaded
@@ -24,6 +23,7 @@ import com.takahome.server.p33download.service.toLockName
 import com.takahome.server.p33download.service.app_main_job_duration_循环等待时间
 import com.takahome.server.p33download.starter.edu2026.f_edu26_PhraseConfig
 import com.takahome.server.p33download.starter.edu2026.f_用户配置中是否开启_vphrase_edu2026
+import com.takahome.server.p33download.user_data.app_video_bytes_OneDayDownloadLimit
 import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.channel.ytb_search_channel_自动根据频道列表搜索下载_策略V100
 import com.takahome.server.p33download.ytdlp.list.ytb_down_PListMeta
@@ -113,7 +113,7 @@ private val log_download_b by lazy { L.ytb_download.B }
 
 fun main_download_longrun() {
 
-    val nday每日下载总量上限 = appPara.daily_download_quota.parseNumberWithSuffix()
+    val nday每日下载总量上限: Long = app_video_bytes_OneDayDownloadLimit
 
     val days_start_array: LongArray = run {
         val loopStart = appPara.loop_start
@@ -163,7 +163,7 @@ fun main_download_longrun() {
             val userPhrases = buildList {
                 addAll(emptyList<DownloadPhraseConfig>())
                 addAll(edu)
-                appCtx.user_para.downloadPhrases.filterTo(this) { it.enabled }
+                appCtx.userPara.downloadPhrases.filterTo(this) { it.enabled }
             }
 
             val userPhrasesNotOnce = userPhrases.filter { !it.once }

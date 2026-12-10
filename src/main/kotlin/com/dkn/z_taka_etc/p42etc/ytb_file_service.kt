@@ -14,7 +14,7 @@ import com.dkn.jvm.ytbtool.YtbRepoVideo
 import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.takahome.server.jcommon.MyGuidJava
 import com.takahome.server.jcommon.UserResItemJava
-import com.takahome.server.p33download.user_data.bookmark.etc.IFirefoxBookmarkService
+import com.takahome.server.p33download.user_data.bookmark.etc.OLDFirefoxBookmarkServiceIfc
 import com.takahome.server.p33download.zetc.ConfigUnknownCIfc
 import java.io.File
 import kotlin.concurrent.thread
@@ -95,7 +95,7 @@ class MyFileService(
     val ffbookmarks_guidmap: Map<MyGuidJava, UserResItemJava>,
     val ffbookmarks_allitems: List<UserResItemJava>,
     val ffbookmarks_yidmap: Map<String, UserResItemJava>,
-    val ffis: IFirefoxBookmarkService,
+    val ffis: OLDFirefoxBookmarkServiceIfc,
 ) : IFilesService {
 
 
@@ -156,7 +156,7 @@ class MyFileService(
 
 fun f_build_service(cfg: ConfigUnknownCIfc, user_repo: UserRepoPojo, ytb_repo: YtbRepoBag): MyFileService {
 
-    val ffis: IFirefoxBookmarkService = fimport_导入ffbookmark数据(cfg = cfg, ytbrepo = ytb_repo)
+    val ffis: OLDFirefoxBookmarkServiceIfc = fimport_导入ffbookmark数据(cfg = cfg, ytbrepo = ytb_repo)
 
     val ffbookmarks_allitems = ffis.all_url_items
 

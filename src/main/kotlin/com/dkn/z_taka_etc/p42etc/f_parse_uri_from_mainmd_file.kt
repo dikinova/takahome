@@ -3,6 +3,7 @@ package com.dkn.z_taka_etc.p42etc
 import com.dkn.common.acommon.EDatasourceType
 import com.dkn.common.acommon.EUserResItem
 import com.dkn.common.acommon.MD_EYES
+import com.dkn.common.acommon.log_debug
 import com.dkn.dkmp.etc.UserMainmdAppend
 import com.dkn.jvm.bcommon.dk_ignore_exception
 import com.dkn.jvm.bcommon.log2_debug
@@ -17,7 +18,7 @@ import java.io.File
 import java.util.function.Consumer
 
 fun f_parse_uri_from_mainmd_file(file: File, ctt: String): UserResItemJava {
-    log2_debug("step22202 parse file $file")
+    log_debug("step22202 parse file $file")
     assert(file.name.endsWith(fname_ends_mainmd))
     /*
     todo 格式解析出现错误时 友好的界面提示

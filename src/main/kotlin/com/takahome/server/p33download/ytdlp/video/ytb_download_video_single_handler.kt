@@ -1,14 +1,10 @@
 package com.takahome.server.p33download.ytdlp.video
 
-import com.dkn.common.acommon.AtSys_now_ms
-import com.dkn.common.acommon.NN
-import com.dkn.common.acommon.alsoAssure
-import com.dkn.common.acommon.log_info
+import com.dkn.common.acommon.*
 import com.dkn.dkmp.ytb.ext_webp
 import com.dkn.jvm.bcommon.appLogger
 import com.dkn.jvm.bcommon.dk_retry_catch_exception
 import com.dkn.jvm.bcommon.file.deleteIgnoreError
-import com.dkn.jvm.bcommon.log2_trace
 import com.dkn.jvm.bcommon.old.Md5Base32Example
 import com.dkn.jvm.bcommon.to_SimpleFileItemJava
 import com.dkn.jvm.ccommon.etc.StringResult
@@ -86,7 +82,8 @@ private fun video_check(
                             val r = f.inputStream().use { ins ->
                                 DigestUtils.md5Hex(ins)!!
                             }
-                            log2_trace("step65810 file cal md5 ok. file:$f")
+                            AtLogger.trace { "step65810 file cal md5 ok. file:$f" }
+//                            log2_trace()
                             r
                         }
                     val allsize = req.listSubdirFiles().sumOf { it.length() }

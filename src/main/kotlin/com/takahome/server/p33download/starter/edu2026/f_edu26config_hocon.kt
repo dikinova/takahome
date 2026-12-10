@@ -8,7 +8,7 @@ import com.takahome.server.p33download.DownloadPhraseConfig
 import com.takahome.server.p33download.DownloadPhraseType
 import com.takahome.server.p33download.f_DownVideo_200
 import com.takahome.server.p33download.user_data.parser.parse_VListMd_ctt_toYtbUrlItem
-import com.takahome.server.p33download.user_data.zdkn.VideoResolution
+import com.takahome.server.p33download.user_data.zdkn.VideoResolutionType
 import com.typesafe.config.ConfigFactory
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.hocon.Hocon
@@ -45,13 +45,13 @@ fun f_edu2026_data(): List<YtbUrlItem> {
     val edu2026: Edu2026Data = parse_edu2026_hocon()// dkn_json.decodeFromString<Edu2026Data>(file_edu2026_path.readText())
 
     val lurs = listOf(
-        parse_VListMd_ctt_toYtbUrlItem(edu2026.video_480, VideoResolution.RES480),
-        parse_VListMd_ctt_toYtbUrlItem(edu2026.video_720, VideoResolution.RES720),
-        parse_VListMd_ctt_toYtbUrlItem(edu2026.video_1080, VideoResolution.RES1080),
+        parse_VListMd_ctt_toYtbUrlItem(edu2026.video_480, VideoResolutionType.RES480),
+        parse_VListMd_ctt_toYtbUrlItem(edu2026.video_720, VideoResolutionType.RES720),
+        parse_VListMd_ctt_toYtbUrlItem(edu2026.video_1080, VideoResolutionType.RES1080),
     ).flatten()
 
     //获得最大分辨率
-    val map_res = mutableMapOf<String, VideoResolution>()
+    val map_res = mutableMapOf<String, VideoResolutionType>()
     lurs.forEach { yui ->
         map_res[yui.ytbid!!] = yui.folder_res!!
     }

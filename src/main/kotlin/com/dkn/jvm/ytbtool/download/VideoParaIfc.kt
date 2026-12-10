@@ -58,7 +58,7 @@ interface VideoParaIfc : DownloadBaseReqIfc {
      */
     val dest_dir: File
 
-    val url get() = "${YtbCtt.ytb_url_prefix_www_youtube_com_watch}?v=${yvid}"
+    val url get() = "${YtbCtt.ytb_url_https_www_youtube_com_watch}?v=${yvid}"
 
     val uuid get() = yvid
 

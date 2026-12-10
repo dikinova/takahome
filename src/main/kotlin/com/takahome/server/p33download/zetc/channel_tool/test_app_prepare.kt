@@ -1,6 +1,8 @@
 package com.takahome.server.p33download.zetc.channel_tool
 
 
+//import com.takahome.server.p33download.user_data.zqd.app_ssh_params_NN
+import com.dkn.common.acommon.NN
 import com.dkn.common.acommon.log_warn
 import com.dkn.common.acommon.trimToNull
 import com.dkn.jvm.bcommon.thread_sleep
@@ -14,8 +16,8 @@ import com.takahome.server.main.startTakaServer
 import com.takahome.server.p30service.etc.app_work_tmp_dir
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.appPara
+import com.takahome.server.p33download.config.AppConfigJson
 import com.takahome.server.p33download.user_data.zdkn.appSshParams
-//import com.takahome.server.p33download.user_data.zqd.app_ssh_params_NN
 import com.takahome.server.p33download.user_data.zdkn.app_ssh_params_NN_
 import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.channel.channelListVideos
@@ -23,11 +25,14 @@ import com.takahome.server.p33download.ytdlp.list.plistListVideos
 import com.takahome.server.p33download.ytdlp.video.ssh_simple_run
 import com.takahome.server.p33download.ytdlp.video.videoDownloadSingleJson
 import com.takahome.server.p33download.ytdlp.video.videoDownloadSingleSimpleA
-import com.takahome.server.p33download.zetc.channel_tool.TestUtils.tcba
+import com.takahome.server.p33download.zetc.channel_tool.TestUtils.simpleCmdA
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
-suspend fun app_prepare_for_test() {
+suspend fun appPrepareForTest() {
+
+    val testPwd = "HelloHarry123"
+    System.setProperty(AppConfigJson.ENVKEY_password, testPwd)
 
     startTakaServer(object : AppStarterParaIfc {
         override fun subcmd(): String = AppStarterSubcmd.v20TestDownload.name
@@ -68,19 +73,19 @@ suspend fun app_prepare_for_test() {
          */
         val proxyOpt = appCtx.proxyOptStr()
 
-        val tcs: List<ITestChecker> = listOf(
-            tcba("date"),
-            tcba("curl --version"),
+        val tcs: List<TestCheckerIfc> = listOf(
+            simpleCmdA("date"),
+            simpleCmdA("curl --version"),
 
             /*
             https_proxy=http://192.168.8.80:7894 curl https://www.youtube.com
 
              */
-            tcba("curl https://www.youtube2222.com", fexitCode = { it != 0 }),
-            tcba("$proxyOpt curl https://www.youtube22222.com", fexitCode = { it != 0 }),
-            tcba("$proxyOpt curl https://www.youtube.com"),
+            simpleCmdA("curl https://www.youtube2222.com", cb = { it != 0 }),
+            simpleCmdA("$proxyOpt curl https://www.youtube22222.com", cb = { it != 0 }),
+            simpleCmdA("$proxyOpt curl https://www.youtube.com"),
 
-            tcba("${appPara.sys_para_export_path_env_default}; yt-dlp --version"),
+            simpleCmdA("${appPara.sys_para_export_path_env_default}; yt-dlp --version"),
 
 
         )
@@ -106,11 +111,12 @@ suspend fun app_prepare_for_test() {
 
     }
 
+    thread_sleep(3.seconds)
 
 }
 
 suspend fun testRunTestCheckers(
-    tcs: List<ITestChecker>,
+    tcs: List<TestCheckerIfc>,
     period: Duration = 1.seconds
 ) {
     tcs.forEach { tc ->
@@ -141,7 +147,7 @@ suspend fun testRunTestCheckers(
     }
 }
 
-interface ITestChecker {
+interface TestCheckerIfc {
     val cmd: String? get() = null
     fun cmdCheck(pr: ProcessResultIfc): String? = null
 
@@ -156,16 +162,16 @@ interface ITestChecker {
 
 object TestUtils {
 
-    fun tcba(
+    fun simpleCmdA(
         cmd: String,
-        fexitCode: ((Int) -> Boolean) = { it == 0 }
-    ): ITestChecker {
-        return object : ITestChecker {
+        cb: ((Int) -> Boolean) = { it == 0 }
+    ): TestCheckerIfc {
+        return object : TestCheckerIfc {
             override val cmd: String = cmd
 
             override fun cmdCheck(pr: ProcessResultIfc): String? {
                 when {
-                    (pr.success || true) && (fexitCode(pr.exitCode)) -> {
+                    (pr.success || true) && (cb(pr.exitCode)) -> {
                         return null
                     }
 
@@ -179,32 +185,47 @@ object TestUtils {
         }
     }
 
-    fun download_yvid_json(yvid: String): ITestChecker {
-        return object : ITestChecker {
+    val downloader get() = YtdlpDownloaderIfc.default()
+
+
+    fun downloadYvidJson(yvid: String): TestCheckerIfc {
+        return object : TestCheckerIfc {
             override fun run(): String? {
-                val dr = YtdlpDownloaderIfc.default().videoDownloadSingleJson(
+                val dr = downloader.videoDownloadSingleJson(
                     yvid = yvid
                 )
 
                 when {
-                    dr.ok && dr.ytb_info_json != null -> return null
-                    else -> return dr.err.trimToNull() ?: "err21266"
+                    dr.ok -> {
+                        check(dr.ytb_info_json != null) { "err81206" }
+                        return null
+                    }
+
+                    else -> {
+                        return dr.err.trimToNull() ?: "err21266"
+                    }
                 }
 
             }
         }
     }
 
-    fun download_video_simple_a(yvid: String): ITestChecker {
-        return object : ITestChecker {
+    fun downloadVideoSimpleA(yvid: String): TestCheckerIfc {
+        return object : TestCheckerIfc {
             override fun run(): String? {
-                val dr = YtdlpDownloaderIfc.default().videoDownloadSingleSimpleA(
+                val dr = downloader.videoDownloadSingleSimpleA(
                     yvid = yvid
                 )
 
-                when {
-                    dr.ok && dr.ytb_info_json != null && dr.ytb_info_json!!.duration > 0 -> return null
-                    else -> return dr.err.trimToNull() ?: "err96660"
+                return when {
+                    dr.ok -> {
+                        check(dr.ytb_info_json.NN("err32093").duration > 0)
+                        null
+                    }
+
+                    else -> {
+                        dr.err.trimToNull() ?: "err96660"
+                    }
                 }
 
             }
@@ -212,18 +233,18 @@ object TestUtils {
     }
 
 
-    fun download_channel(chanId: String): ITestChecker {
-        return object : ITestChecker {
+    fun downloadChannel(chanId: String): TestCheckerIfc {
+        return object : TestCheckerIfc {
             override fun run(): String? {
-                val res = YtdlpDownloaderIfc.default().channelListVideos(
+                val res = downloader.channelListVideos(
                     object : ChannelVideoReqIfc {
-                        override val channel_id: String
+                        override val channelId: String
                             get() = chanId
                     })
 
-                when {
-                    res.isSuccess && res.getOrThrow().isNotEmpty() -> return null
-                    else -> return "err87015"
+                return when {
+                    res.isSuccess && res.getOrThrow().isNotEmpty() -> null
+                    else -> "err87015"
                 }
 
             }
@@ -232,16 +253,39 @@ object TestUtils {
         }
     }
 
-    fun download_plist(plistId: String): ITestChecker {
-        return object : ITestChecker {
+
+    fun downloadChannelVideoJsonData(atId: String): TestCheckerIfc {
+        return object : TestCheckerIfc {
             override fun run(): String? {
-                val res = YtdlpDownloaderIfc.default().plistListVideos(
+                val res = downloader.downloadChannelVideoJsonData(
+                    channelAtId = atId
+                )
+
+                return when {
+                    res != null -> {
+                        check(res.ok && res.ytb_info_json.NN("err75529").channel_id != null) { "err72577" }
+                        null
+                    }
+
+                    else -> {
+                        "err12265"
+                    }
+                }
+
+            }
+        }
+    }
+
+    fun downloadPlist(plistId: String): TestCheckerIfc {
+        return object : TestCheckerIfc {
+            override fun run(): String? {
+                val res = downloader.plistListVideos(
                     PListParaIfc.simpleA(plistId = plistId)
                 )
 
-                when {
-                    res.isSuccess && res.getOrThrow().isNotEmpty() -> return null
-                    else -> return "err38903"
+                return when {
+                    res.isSuccess && res.getOrThrow().isNotEmpty() -> null
+                    else -> "err38903"
                 }
 
             }
@@ -252,6 +296,14 @@ object TestUtils {
 
 
     /*
+
+也可以逐條輸出 JSON：
+
+yt-dlp --flat-playlist \
+  --dump-json \
+  --proxy "http://192.168.8.80:7894" \
+  "ytsearch3:kotlin tutorial" > ~/tmp.txt
+
 
 
 

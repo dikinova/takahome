@@ -8,7 +8,7 @@ package com.takahome.server.p33download.ytdlp.channel
 import com.dkn.common.acommon.interleaveByIndex
 import com.dkn.common.acommon.size_1MB
 import com.dkn.dkmp.ytb.ChannelId_MissSweet
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.appLogger
 import com.dkn.jvm.bcommon.log2_info
 import com.dkn.jvm.bcommon.sleep_milliseconds
@@ -48,7 +48,7 @@ fun ytb_search_channel_自动根据频道列表搜索下载_策略V100(dpara: Se
                 app_video_bytes_OneDayDownloadLimit - appCtx.repo_service_base.todayDownload.load()
         }
 
-        if (v本次循环估算视频bytes <= if (app_is_prod) size_1MB * 100 else size_1MB) {
+        if (v本次循环估算视频bytes <= if (appIsProd) size_1MB * 100 else size_1MB) {
             log2_info("step82355 今日限额已经用完")
             return listOf()
         }
@@ -57,11 +57,11 @@ fun ytb_search_channel_自动根据频道列表搜索下载_策略V100(dpara: Se
             sleep_milliseconds(1000 * 3)
             runCatching {
                 YtdlpDownloaderIfc.default().channelListVideos(req = object : ChannelVideoReqIfc {
-                    override val max_downloads: Int
+                    override val maxItems: Int
                         get() = dpara.max_recent_videos_cnt
-                    override val channel_id: String
+                    override val channelId: String
                         get() = chanId.id
-                    override val dateafter_days: Int
+                    override val dateAfterNowDays: Int
                         get() = dpara.dateafter_days
 //                        override var _rate_limit: Long
 //                            get() = rate_limit_default_300KB

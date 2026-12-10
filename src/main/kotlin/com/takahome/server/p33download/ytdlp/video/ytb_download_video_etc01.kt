@@ -27,7 +27,6 @@ fun f检查RemoteDirSize() {
 
 
 fun f_dlog_file(file: File): Consumer<String> {
-//    val file = File(app_dir_layout.work_log_dva_dir, fname)
     val cs = Consumer<String> { it ->
         val dtstr = AT3.dt_datetime_str_logger()
         file.appendText("$dtstr $it\n")

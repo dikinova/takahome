@@ -1,54 +1,44 @@
+//@file:JvmName("Build_atsys_demo_jvmKt")
+
 package com.dkn.jvm.dcommon
 
-import com.dkn.common.acommon.*
+import com.dkn.common.acommon.SysBaseIfc
+import com.dkn.common.acommon.dkn_log_error
+import com.dkn.common.acommon.dkn_log_warn
+import com.dkn.jvm.bcommon.log2_debug
+import com.dkn.jvm.bcommon.log2_info
+import com.dkn.jvm.bcommon.log2_trace
 
-fun build_atsys_demo_jvm(_to_println: Boolean = false): ISysBase {
-    val at = object : ISysBase {
+fun SysBaseIfc.Companion.build_atsys_demo_jvm(): SysBaseIfc {
+    /*
 
-        private fun f_to_println(s: Any) {
-            if (_to_println) {
-                println("step39332 $s")
-            }
-        }
-
-        override val log_to_println: Boolean
-            get() = _to_println
-
-
-        override fun log_trace(s: Any) {
-            f_to_println(s)
-            dkn_log_trace(s)
-        }
-
-
-        override fun log_debug(s: Any) {
-            f_to_println(s)
-            dkn_log_debug(s)
-        }
-
-        override fun log_info(s: Any) {
-            f_to_println(s)
-            dkn_log_info(s)
-        }
-
-        override fun log_warn(s: Any) {
-            f_to_println(s)
-            dkn_log_warn(s)
-
-        }
-
-        override fun log_error(s: Any) {
-            f_to_println(s)
-            dkn_log_error(s)
-
-        }
-
+     */
+    val sb = object : SysBaseIfc {
+        
         override fun fepochMS(): Long {
             return AT3.fepochMS()
         }
 
+        override fun log_trace(s: Any) {
+            log2_trace(s)
+        }
 
+        override fun log_debug(s: Any) {
+            log2_debug(s)
+        }
+
+        override fun log_info(s: Any) {
+            log2_info(s)
+        }
+
+        override fun log_warn(s: Any) {
+            dkn_log_warn(s)
+        }
+
+        override fun log_error(s: Any) {
+            dkn_log_error(s)
+        }
     }
 
-    return at
+    return sb
 }

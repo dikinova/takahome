@@ -2,7 +2,7 @@ package com.takahome.server.p30service.bookmark
 
 import java.io.File
 
-interface IFirefoxBookmarkParserPara {
+interface FirefoxBookmarkParserParaIfc {
 
     /*
     不要使用string类型 很可能非常占用内存空间

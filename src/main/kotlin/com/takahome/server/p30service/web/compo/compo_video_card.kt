@@ -1,19 +1,18 @@
 package com.takahome.server.p30service.web.compo
 
-import com.dkn.common.acommon.ytb.ATI
+import com.dkn.common.acommon.ytb.ATIfc
 import com.dkn.common.acommon.ytb.VideoActionType
 import com.dkn.common.acommon.ytb.appCommon
 import com.dkn.jvm.bcommon.etc.DateTimeUtils
 import com.dkn.jvm.ccommon.WTS_
 import com.dkn.jvm.dcommon.AT3
-import com.dkn.jvm.dcommon.ATAssert
 import com.dkn.jvm.ytbtool.YtbIdJava
 import com.dkn.jvm.ytbtool.YtbMetaJson
 import com.dkn.jvm.ytbtool.toYtbIdSimple
-import com.takahome.server.p30service.bookmark.FFBKServiceBIfc
+import com.takahome.server.p30service.bookmark.FirefoxBKServiceBIfc
 import com.takahome.server.p30service.pgsql.PgSqlRepoIfc
 import com.takahome.server.p30service.web.VideoServer
-import com.takahome.server.p30service.web.html.IGenCtx
+import com.takahome.server.p30service.web.html.GenCtxIfc
 import com.takahome.server.p30service.web.html.compressBlankLines
 import com.takahome.server.p30service.web.toHumanSize
 import com.takahome.server.p30service.web.ytb_html_video_style
@@ -31,13 +30,13 @@ import kotlin.time.Duration.Companion.seconds
 
 fun compo_video_card(
     yvid: YtbIdJava,
-    gctx: IGenCtx,
+    gctx: GenCtxIfc,
 ): String {
     var htmlVideoID: String? = null
 //    ATAssert(htmlVideoID == null) { "err38529" }
 //    val ss = app_meili_search_service
 //    val ws2 = WebService2.curr
-    val ffbkserv = FFBKServiceBIfc.curr
+    val ffbkserv = FirefoxBKServiceBIfc.curr
 
     val pgrepo = PgSqlRepoIfc.curr
 
@@ -127,7 +126,7 @@ video div增加
     val poster = when {
         !gctx.public_flag -> VideoServer.yv_image_url(yvid.id)
         gctx.public_flag -> ""
-        else -> ATI.curr.never()
+        else -> ATIfc.curr.never()
     }
 
     val etcDiv: String? by lazy {

@@ -19,7 +19,7 @@ public class SearchParserDemo3 {
 
         // 2. 创建 Lucene QueryParser (默认搜索字段设为 "filename")
         if(true){
-            QueryParser parser = new QueryParser(IVideoSearchDoc.Companion.getQuery_default(), wanalyzer);
+            QueryParser parser = new QueryParser(VideoSearchDocIfc.Companion.getQuery_default(), wanalyzer);
             parser.setDefaultOperator(QueryParser.Operator.AND); // 将空格改为 MUST 逻辑
             // 3. 解析并得到抽象的 Query 对象树
             Query query = parser.parse(searchInput);

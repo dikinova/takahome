@@ -8,7 +8,7 @@ import com.takahome.server.main.mainInitPreparationCommon
 import com.takahome.server.p30service.pgsql.InitCommonParaIfc
 import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import com.takahome.server.p33download.ytdlp.video.videoDownloadSingleSimpleA
-import com.takahome.server.p33download.zetc.channel_tool.app_prepare_for_test
+import com.takahome.server.p33download.zetc.channel_tool.appPrepareForTest
 import java.io.File
 
 
@@ -18,7 +18,7 @@ import java.io.File
  */
 suspend fun main() {
 
-    app_prepare_for_test()
+    appPrepareForTest()
 
     if (false) {
 

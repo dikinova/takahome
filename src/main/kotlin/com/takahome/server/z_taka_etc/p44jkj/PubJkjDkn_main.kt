@@ -5,7 +5,7 @@ package com.takahome.server.z_taka_etc.p44jkj
 import com.dkn.common.acommon.printLines
 import com.dkn.dkmp.etc.FFBookMarkItem
 import com.dkn.dkmp.ytb.ext_mp4
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.log2_info
 import com.dkn.jvm.bcommon.makedirsIfNotExist
 import com.dkn.jvm.bcommon.old.logOLD
@@ -18,7 +18,7 @@ import com.dkn.jvm.ytbtool.normalize_fname_规范化文件名称中的字符_202
 import com.dkn.jvm.ytbtool.parse_mp4_fname_yvid
 import com.dkn.z_taka_etc.p42etc.old.chalib_2025
 import com.dkn.z_taka_etc.p42etc.parse_ffbkOLD
-import com.takahome.server.p30service.bookmark.IFirefoxBookmarkParserPara
+import com.takahome.server.p30service.bookmark.FirefoxBookmarkParserParaIfc
 import com.takahome.server.p30service.etc.app_work_data_dir
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.user_data.bookmark.FFBKData
@@ -33,7 +33,7 @@ fun demo_05_JKJ规则202509a_Zqd拷贝数据到局域网JKJ存储目录(mpara: I
         "${mpara.today_title}_${JKJ_publish_stepbystep_media_id}"
     ).makedirsIfNotExist()
 
-    Thread.sleep(if (app_is_prod) 1000 * 10 else 1000 * 3)
+    Thread.sleep(if (appIsProd) 1000 * 10 else 1000 * 3)
 
 //    val core = para.core_repo
     val MKK: List<VFileItem> = appCtx.repo_service3.core_mkk// run_demo_MKK(scan_dirs = scan_dirs)
@@ -47,7 +47,7 @@ fun demo_05_JKJ规则202509a_Zqd拷贝数据到局域网JKJ存储目录(mpara: I
     val history_pje_set = history_pje.map { it.yvid }.toSet()
 
     val json = mpara.fetch_ffbk_text()
-    val ffbk_data: FFBKData = parse_ffbkOLD(object : IFirefoxBookmarkParserPara {
+    val ffbk_data: FFBKData = parse_ffbkOLD(object : FirefoxBookmarkParserParaIfc {
         override val firefoxBookmarkFile: File? = null// = json
     })
 

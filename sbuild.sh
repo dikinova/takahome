@@ -1,6 +1,9 @@
 #!/bin/bash
 set -e
 
+
+./gradlew --stop
+
 if (( 1 == 1 )); then
 
   sudo rm -rf out*.tmp || true
@@ -22,12 +25,6 @@ fish ./tetc/check_home_lan.fish
 echo step26539
 
 #source ./tetc/java_version.sh
-
-#./gradlew --stop
-
-
-
-
 
 ./gradlew printKotlinVersion
 

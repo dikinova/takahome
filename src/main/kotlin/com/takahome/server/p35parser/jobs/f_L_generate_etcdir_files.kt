@@ -28,7 +28,7 @@ fun generateEtcdirFiles() {
     val dur2 = 6.hours
     app_timer_scheduler_slow.scheduleWithFixedDelay(
         catchAllRunnable {
-            appCtx.READ_FileSystem_HEAVY.withLock {
+            appCtx.readFileSystemHeavy.withLock {
                 ytb_generate_t100_sfijszip_files_heavy()
 //                    ytb_generate_t110_sfijszip_files()
             }

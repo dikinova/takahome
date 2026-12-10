@@ -1,7 +1,5 @@
 package com.dkn.jvm.ytbtool
 
-//import org.example.project.etc.old.log
-
 import com.dkn.common.acommon.reg_dashes
 import com.dkn.common.acommon.reg_spaces
 import com.dkn.common.acommon.remove_all_puncts

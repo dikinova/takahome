@@ -4,7 +4,7 @@ import com.dkn.jvm.bcommon.iprint_info
 import com.dkn.jvm.bcommon.makedirsIfNotExist
 import com.dkn.jvm.ytbtool.YtbIdJava
 import com.github.houbb.heaven.util.util.RandomUtil
-import com.takahome.server.p30service.web.html.IGenCtx
+import com.takahome.server.p30service.web.html.GenCtxIfc
 import com.takahome.server.p30service.web.html.page_local_videos_html
 import com.takahome.server.p35parser.search.gen.IGenYtbIFrame.Companion.fromYtbId
 import kotlinx.serialization.Serializable
@@ -49,7 +49,7 @@ fun f_gen_iframe_test(dir: File) {
     val yvids: List<YtbIdJava> = local_video_ids.map { YtbIdJava(it) }
 
 //    val jss = f_gen_ytb_iframe_html(fromYtbId(yvids))
-    val jss2 = page_local_videos_html(fromYtbId(yvids), IGenCtx.all_false_a)
+    val jss2 = page_local_videos_html(fromYtbId(yvids), GenCtxIfc.all_false_a)
 
     val readme = File(dir, "readme.md")
 

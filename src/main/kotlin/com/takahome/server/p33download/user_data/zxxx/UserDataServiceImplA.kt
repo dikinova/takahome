@@ -80,7 +80,7 @@ load_resfile_as_str("zac/Channel/girl/channels_beauty001.adoc")
 
  */
         fun faa() {
-            logger.info("version: ${user_para.version}")
+            logger.info("version: ${userPara.version}")
 
             video_blacklist = parse_VListMd_ctt_toYtbUrlItem(
                 File(_curr_user_dir, "Blacklist.vlist.md").readText(),
@@ -215,7 +215,7 @@ load_resfile_as_str("zac/Channel/girl/channels_beauty001.adoc")
             }
         }
 
-    override val user_para: UserConfigJson
+    override val userPara: UserConfigJson
         get() {
             return _userpara
         }

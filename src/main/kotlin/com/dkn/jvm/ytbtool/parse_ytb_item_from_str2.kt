@@ -1,5 +1,6 @@
 package com.dkn.jvm.ytbtool
 
+import com.dkn.common.acommon.AtLogger
 import com.dkn.common.acommon.log_warn
 import com.dkn.common.acommon.ytb.to_yid_original
 import com.dkn.dkmp.ytb.*
@@ -42,7 +43,8 @@ https://www.youtube.com/shorts/FPCq6YfqzQo
 
      */
     val ctt = ctt.trim()
-    log2_trace("step1163 parse line: $ctt")
+    AtLogger.trace { "step1163 parse line: $ctt" }
+//    log2_trace("step1163 parse line: $ctt")
     //仅仅支持单行文本
     ATAssert(ctt.lines().size == 1) { "err89206 must be single line" }
 

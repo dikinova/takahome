@@ -1,14 +1,13 @@
 package com.dkn.jvm.bcommon.file
 
+import com.dkn.common.acommon.AtLogger
 import com.dkn.jvm.bcommon.appLogger
 import com.dkn.jvm.bcommon.dk_retry_catch_exception
-import com.dkn.jvm.bcommon.log2_trace
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.ytbtool.download.cmdRunnerDefault
 import org.apache.commons.io.FileUtils
 import java.io.File
 import java.util.concurrent.atomic.AtomicLong
-
 
 
 private val _cleanid = AtomicLong(1000)
@@ -23,7 +22,7 @@ fun delete_directory_quietyly(d: File) {
 
      */
     dk_retry_catch_exception(n = 3, wait_ms = 1000) {
-        log2_trace("step15708 delete dir:$d")
+        AtLogger.trace { "step15708 delete dir:$d" }
         assert(d.isDirectory)
         FileUtils.deleteDirectory(d)
     }
@@ -179,7 +178,7 @@ fun File.deleteIgnoreError(msg: String = ""): File {
     assert(!this.isDirectory) { "err76014 $this" }
     val delete_msg = "$msg delete file"
     try {
-        appLogger.trace("delete file start file:$this $delete_msg")
+        AtLogger.trace { "delete file start file:$this $delete_msg" }
         val _exists = this.exists()
         val r = if (_exists) {
             this.delete()
@@ -188,11 +187,11 @@ fun File.deleteIgnoreError(msg: String = ""): File {
         }
 
         if (r.not()) {
-            appLogger.trace("step68843 err $delete_msg. exists:$_exists file:$this")
+            AtLogger.trace { "step68843 err $delete_msg. exists:$_exists file:$this" }
         }
         return this
     } catch (t: Exception) {
-        appLogger.trace("err56592 $delete_msg. file:$this", t)
+        AtLogger.trace(t) { ("err56592 $delete_msg. file:$this") }
         return this
     }
 }
@@ -203,20 +202,20 @@ class MyFileUtil {
         val cr = cmdRunnerDefault
 
         fun moveFile(src: File, dest: File) {
-            log2_trace("step7745 move file $src to $dest")
+            AtLogger.trace { "step7745 move file $src to $dest" }
 //            val cr = ICmdRunner.Companion.defaultCmdRunner
             FileUtils.moveFile(src, dest)
         }
 
         fun moveDirectory(src: File, dest: File) {
-            log2_trace("step7752 move dir $src to $dest")
+            AtLogger.trace { "step7752 move dir $src to $dest" }
 //            val cr = ICmdRunner.Companion.defaultCmdRunner
             assert(dest.exists().not()) { "err7754 $dest" }
             FileUtils.moveDirectory(src, dest)
         }
 
         fun mergeDirectory(src: File, dest: File) {
-            log2_trace("step7752 move directory $src to $dest")
+            AtLogger.trace { "step7752 move directory $src to $dest" }
 //            val cr = ICmdRunner.Companion.defaultCmdRunner
             dest.mkdirs()
             src.listFiles().forEach { ef -> FileUtils.moveToDirectory(ef, dest, false) }

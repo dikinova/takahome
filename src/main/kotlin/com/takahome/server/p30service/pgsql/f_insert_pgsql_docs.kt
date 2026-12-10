@@ -7,7 +7,7 @@ import com.dkn.common.acommon.log_info
 import com.dkn.dkmp.etc.SimpleFileItem
 import com.dkn.dkmp.ytb.*
 import com.dkn.jvm.bcommon._app_get_logger
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.listSequence_WalkAllFilesAndDirs
 import com.dkn.jvm.bcommon.toFile
 import com.dkn.jvm.ccommon.WTS_
@@ -44,14 +44,14 @@ public fun require_dev(value: Boolean): Unit {
     /*
     这是一个几乎可以关闭的语句。
      */
-    if (!app_is_prod) {
+    if (!appIsProd) {
         require(value) { "Failed requirement." }
     }
 }
 
 @OptIn(ExperimentalContracts::class)
 inline fun require_dev(value: Boolean, lazyMessage: () -> Any): Unit {
-    if (!app_is_prod) {
+    if (!appIsProd) {
         require(value, lazyMessage)
     }
 }
@@ -300,7 +300,7 @@ fun f_sync_fs_meta_with_pgsql() {
 
     val ss = PgSqlRepoIfc.curr
 
-    val batchBase = if (app_is_prod) 99 else 11
+    val batchBase = if (appIsProd) 99 else 11
 
     fun files_seq_202609(): Sequence<SimpleFileItem> {
         return f_listfiles_202609()

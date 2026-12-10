@@ -7,7 +7,7 @@ import com.dkn.jvm.ytbtool.YtbInfoJsonJava
 import com.dkn.jvm.ytbtool.YtbMetaJson
 import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.takahome.server.p35parser.meili.etc.GuavaHashUtils
-import com.takahome.server.p35parser.solr.IVideoSearchDoc
+import com.takahome.server.p35parser.solr.VideoSearchDocIfc
 //import com.takahome.server.p35parser.solr.test_old.IVideoSearchDoc
 import kotlinx.serialization.Serializable
 import org.apache.commons.codec.digest.DigestUtils
@@ -47,7 +47,7 @@ class YtbVideoDoc(
     val tag_downloading: Boolean = false,
 
 
-    ) : IDocKeyPojo, IVideoSearchDoc {
+    ) : IDocKeyPojo, VideoSearchDocIfc {
 
     /*
     

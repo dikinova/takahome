@@ -2,6 +2,7 @@
 
 package com.takahome.server.main
 
+import com.dkn.common.acommon.NN
 import com.dkn.common.acommon.log_info
 import com.dkn.common.acommon.log_warn
 import com.dkn.common.acommon.ytb.VideoServerRoutes
@@ -9,19 +10,19 @@ import com.dkn.jvm.bcommon.appLogger
 import com.dkn.jvm.dcommon.ATAssert
 import com.takahome.installer.InstallAppIfc.Companion.RunLevel49_InitCommonOK
 import com.takahome.server.jcommon.etc.parseNumberWithSuffix
-
 import com.takahome.server.jcommon.memory.JvmInfo
 import com.takahome.server.jcommon.memory.f_auto_force_FULLGC
 import com.takahome.server.p30service.CommonServiceIfc
 import com.takahome.server.p30service.CommonServiceImpl
 import com.takahome.server.p30service.UserDataServiceIfc
-import com.takahome.server.p30service.bookmark.FFBKServiceBIfc
+import com.takahome.server.p30service.bookmark.FirefoxBKServiceBIfc
 import com.takahome.server.p30service.etc.AppDirLayout.Companion.app_check目录读写权限
 import com.takahome.server.p30service.etc.appDirLayout
 import com.takahome.server.p30service.etc.appEnvInstance
 import com.takahome.server.p30service.jobs.main_common_jobs
 import com.takahome.server.p30service.pgsql.InitCommonParaIfc
 import com.takahome.server.p30service.pgsql.PgsqlDataBaseService
+import com.takahome.server.p30service.redis.AppRedisConfig
 import com.takahome.server.p30service.web.WebApp
 import com.takahome.server.p33download.AppContext
 import com.takahome.server.p33download.appCtx
@@ -32,7 +33,6 @@ import com.takahome.server.p33download.config.AppConfigJson.Companion.getEnvStr
 import com.takahome.server.p33download.config.AppConfigJson.Companion.getEnv_Tkh_host_ip
 import com.takahome.server.p33download.config.AppConfigJson.Companion.replaceEnv
 import com.takahome.server.p33download.jobs.IMyWrapper
-import com.takahome.server.p30service.redis.AppRedisConfig
 import com.takahome.server.p33download.service.mp4_r_para_init
 import com.takahome.server.p33download.starter.app_timer_scheduler_slow
 import com.takahome.server.p33download.user_data.zxxx.UserDataServiceImplA
@@ -42,9 +42,9 @@ import java.io.File
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
 
-fun appSetRunLevel(a: Int) {
-    appLogger.info("step57958 runlevel $a")
-    appCtx.runLevel.store(a)
+fun appSetRunLevel(level: Int) {
+    appLogger.info("step57958 runlevel $level")
+    appCtx.runLevel.store(level)
 }
 
 
@@ -56,12 +56,20 @@ fun mainInitPreparationCommon(para: InitCommonParaIfc) {
         如果环境变量 tkh-host-ip没有设置 则将docker中缺省使用的 host-name常量 写入到properties中
         java中是不能写入环境变量的。只能读取环境变量。
         replaceEnv()函数会优先从properties中读取。
-
+        host-ip暂时没有使用。
          */
-        System.setProperty(AppConfigJson.ENVKEY_host_ip, getEnv_Tkh_host_ip())
+        if (getEnv_Tkh_host_ip() != null) {
+            System.setProperty(
+                AppConfigJson.ENVKEY_host_ip,
+                getEnv_Tkh_host_ip().NN("err88740")
+            )
+        }
 
-        //确保这个环境变量的存在
-        System.setProperty(ENVKEY_TKH_HTTP_PROXY, getEnvStr(ENVKEY_TKH_HTTP_PROXY, ""))
+        //确保 https_proxy 环境变量的存在
+        System.setProperty(
+            ENVKEY_TKH_HTTP_PROXY,
+            getEnvStr(ENVKEY_TKH_HTTP_PROXY, "")
+        )
 
 
     }
@@ -73,7 +81,6 @@ fun mainInitPreparationCommon(para: InitCommonParaIfc) {
 
     //调用app-para本身也是对用户配置数据的校验。
     VideoServerRoutes.site_prefix = appPara.site_prefix
-
 
     WebApp.start()
 
@@ -133,12 +140,6 @@ fun mainInitPreparationCommon(para: InitCommonParaIfc) {
         }
 
 
-        appSetRunLevel(14)
-
-
-
-
-
         appSetRunLevel(15)
 
         UserDataServiceIfc._curr = UserDataServiceImplA().apply { service_init() }
@@ -148,7 +149,7 @@ fun mainInitPreparationCommon(para: InitCommonParaIfc) {
 
         appCtx.userdata_service.curr_user_dir()
 
-        FFBKServiceBIfc.buildCurr()
+        FirefoxBKServiceBIfc.buildCurr()
 
         appSetRunLevel(16)
 
@@ -168,10 +169,8 @@ fun mainInitPreparationCommon(para: InitCommonParaIfc) {
     }
 
     L必要的初始化检查@ run {
-
-
         //初始化para数据
-        ATAssert(appPara.down_max_rate.parseNumberWithSuffix() >= 0) { "err15301" }
+        ATAssert(appPara.down_max_rate.parseNumberWithSuffix() > 0) { "err15301 config error down_max_rate" }
 
         app_timer_scheduler_slow.submit {
 
@@ -180,12 +179,9 @@ fun mainInitPreparationCommon(para: InitCommonParaIfc) {
             }
         }
 
-
-
         L初始化rid@ run {
-
-            val ir = mp4_r_para_init(appCtx.repo_service_base.list_cttdir_names())
-            VNameHandlerIfc._r_id.set(ir)
+            val rValue = mp4_r_para_init(appCtx.repo_service_base.list_cttdir_names())
+            VNameHandlerIfc._r_id.set(rValue)
         }
 
         appSetRunLevel(29)
@@ -197,8 +193,6 @@ fun mainInitPreparationCommon(para: InitCommonParaIfc) {
     }
 
     appSetRunLevel(RunLevel49_InitCommonOK)
-    appLogger.info("step16315 com.takahome.installer.main preparation end")
-
-
+    appLogger.info("step16315 main preparation end")
 }
 

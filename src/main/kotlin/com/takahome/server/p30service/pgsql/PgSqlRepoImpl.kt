@@ -1,7 +1,7 @@
 package com.takahome.server.p30service.pgsql
 
 import com.dkn.dkmp.etc.SimpleFileItem
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.dcommon.ATAssert
 import com.takahome.server.p30service.pgsql.PgSqlRepoIfc.Companion.curr_dsl
@@ -96,7 +96,7 @@ class PgSqlRepoImpl(override val dataSource: DataSource) : PgSqlRepoIfc {
 
 
     override fun dev_delete_pysical_allfiles() {
-        ATAssert(!app_is_prod)
+        ATAssert(!appIsProd)
         val dsl = curr_dsl()
         dsl.deleteFrom(FSITEM).execute()
         dsl.deleteFrom(FSCTT).execute()

@@ -2,7 +2,7 @@
 
 package com.dkn.jvm.dcommon
 
-import com.dkn.common.acommon.ytb.ATI
+import com.dkn.common.acommon.ytb.ATIfc
 import com.dkn.jvm.dcommon.AT2.Companion.RecordLogError
 import kotlinx.coroutines.CoroutineScope
 import java.io.File
@@ -13,7 +13,7 @@ import java.time.format.DateTimeFormatter
 import kotlin.uuid.ExperimentalUuidApi
 
 
-class AT3 : ATI {
+class AT3 : ATIfc {
 
     companion object {
 

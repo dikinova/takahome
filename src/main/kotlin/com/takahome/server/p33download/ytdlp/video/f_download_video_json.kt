@@ -7,7 +7,10 @@ import com.takahome.server.p30service.etc.app_work_save_dir
 import com.takahome.server.p33download.ytdlp.YtdlpDownloaderIfc
 import java.io.File
 
-fun YtdlpDownloaderIfc.videoDownloadSingleJson(yvid: String, destDir: File? = null): DownResult {
+fun YtdlpDownloaderIfc.videoDownloadSingleJson(
+    yvid: String,
+    destDir: File? = null
+): DownResult {
     val destDir = destDir ?: app_work_save_dir()
     //得到视频的简单信息
     val sap = VideoParaSimpleA(
@@ -22,7 +25,7 @@ fun YtdlpDownloaderIfc.videoDownloadSingleJson(yvid: String, destDir: File? = nu
         ignore_msg_dir = true,
     )
 
-    val dres: DownResult = YtdlpDownloaderIfc.default().videoDownloadSingle(
+    val dres: DownResult = videoDownloadSingle(
         para = sap,
     )
 

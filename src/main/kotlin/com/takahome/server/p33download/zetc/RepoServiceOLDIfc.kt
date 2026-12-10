@@ -10,7 +10,7 @@ import com.takahome.server.p33download.repo.YtbRepoBag2026
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
 
-interface IRepoServiceOLD : GetMp4fileIfc, IRepoServicebaseOLD {
+interface RepoServiceOLDIfc : GetMp4fileIfc, RepoServicebaseOLD {
 
 
     val core_mp4s: Set<YtbRepoDItem>
@@ -41,11 +41,11 @@ interface IRepoServiceOLD : GetMp4fileIfc, IRepoServicebaseOLD {
     /*
     为了防止数据更新 保持数据一致性 将自身进行数据clone
      */
-    fun snapshot(): IRepoServiceOLD
+    fun snapshot(): RepoServiceOLDIfc
 
 
     companion object {
-        lateinit var curr: IRepoServiceOLD
+        lateinit var curr: RepoServiceOLDIfc
     }
 
 

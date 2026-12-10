@@ -7,12 +7,13 @@ import com.dkn.jvm.bcommon.toJsonStringPretty_fastjson2
 import com.dkn.jvm.dcommon.AT2
 import com.dkn.jvm.dcommon.ATAssert
 import com.dkn.z_taka_etc.p42etc.book.IDkSingleBookBuilder
+import com.takahome.installer.EnvWrapperIfc
 import com.takahome.server.jcommon.etc.EnvParserUtil
 import com.takahome.server.p30service.pgsql.JdbcPara
 import com.takahome.server.p30service.redis.AppRedisConfig
 import com.takahome.server.p33download.starter.v元数据查询损耗
 import com.takahome.server.p33download.user_data.config.UserConfigJson
-import com.takahome.server.p33download.user_data.zdkn.VideoResolution.Companion.toVideoRes
+import com.takahome.server.p33download.user_data.zdkn.VideoResolutionType.Companion.toVideoResType
 import com.takahome.server.p35parser.meili.MeiliParaIfc
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -162,9 +163,6 @@ class AppConfigJson(
 
         https://github.com/yt-dlp/yt-dlp/wiki/EJS
 
-        //                    dev_para_jsruntimes_node:String=
-        //                    " --js-runtimes node:/usr/bin/node "
-
          */
 
         " --no-js-runtimes --js-runtimes node:/usr/bin/node "
@@ -185,11 +183,17 @@ class AppConfigJson(
         $$"""export PATH=$$usrBin:$HOME/.local/bin:$$denoEle:$PATH""".trim()
     },
 
-    /*
-    在docker容器内是用ytdlp 会因为找不到firefox对应的目录而出错。
-    后来在docker中安装了firefox 不知道是否可行。暂时关闭该选项。
-     */
-    val sys_para_use_cookies_from_firefox: Boolean = false,
+
+    val sys_para_use_cookies_from_firefox: Boolean = run {
+        /*
+        在docker容器内是用ytdlp 会因为找不到firefox对应的目录而出错。
+        后来在docker中安装了firefox 不知道是否可行。暂时关闭该选项。
+
+        20261210 运行 DownTest100的时候 最好打开cookie 否则容易出错。
+         */
+
+        true
+    },
 
     val sys_para_check_oversea_urls: List<String> = listOf(
         "https://1.1.1.1",
@@ -205,12 +209,15 @@ class AppConfigJson(
         "https://www.baidu.com",
     ),
 
+    val sys_para_limit_download_bytes_perday: Long = size_1GB * 15,
+    val sys_para_limit_download_rate: Long = size_1MB * 1,
+
     val sys_para_ytdlp_verbose: Boolean = true,
 
     //span下载时间的开始时刻 小时
     val sys_para_span_star_default: Int = 3,
 
-    val sys_recent_video_keep_number:Int=10,
+    val sys_recent_video_keep_number: Int = 10,
 
     //-----------------下面是一些dev 等临时使用的控制参数 -------------------
     //在正式版本中 这些参数应该完全使用默认值。
@@ -292,7 +299,7 @@ class AppConfigJson(
         }
     }
 
-    fun resType() = resolution.toVideoRes()
+    fun videoResType() = resolution.toVideoResType()
 
 
     fun nginx_port() = port
@@ -324,7 +331,8 @@ class AppConfigJson(
 
 
         fun getEnvNN(vk: String): String {
-            return System.getenv(vk).NN("err55649 env not exists. vk:$vk")
+            return EnvWrapperIfc.getPropOrEnv(vk)
+                .NN("err55649 env not exists. vk:$vk")
         }
 
         fun getEnvPassword() = getEnvNN(ENVKEY_password)
@@ -340,12 +348,12 @@ class AppConfigJson(
             name: String,
             defaultValue: String,
         ): String {
-            return System.getenv(name)
+            return EnvWrapperIfc.getPropOrEnv(name)
                 ?.takeIf { it.trimToNull() != null }
                 ?: defaultValue
         }
 
-        fun getEnv_Tkh_host_ip(): String = getEnvStr(ENVKEY_host_ip, docker_hostip_default)
+        fun getEnv_Tkh_host_ip(): String? = getEnvStr(ENVKEY_host_ip, "").trimToNull()
 
 
         val user_json_pretty = Json {
@@ -434,19 +442,6 @@ class AppConfigJson(
             )
             /*
 
-{
-	"downMaxRate":1572864.0,
-	"downMinRate":1572864.0,
-	"jkj目录保存天数":5,
-	"jkj视频选择的时间倍数":5.0,
-	"socks_prod":"socks5://192.168.0.98:7890",
-	"v_泛读_sbs_start_book":"20251020",
-	"v_泛读_sbs_start_day":"20251020",
-	"v_精读_sbs_start_book":"20251020",
-	"v_精读_sbs_start_day":"20251020",
-	"v每日总下载字节配额":19041021678,
-	"v每日错误数量限制":50
-}
 
              */
         }

@@ -4,7 +4,7 @@ import com.dkn.jvm.bcommon.file.scan.SimpleFileItemJava
 import com.dkn.jvm.ytbtool.YtbRepoDItem
 import com.dkn.jvm.ytbtool.download.VFileItem
 
-class RepoServiceDummy : IRepoServiceC {
+class RepoServiceCDummy : RepoServiceCIfc {
     override fun repo_init100() {
         TODO("Not yet implemented")
     }

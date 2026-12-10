@@ -14,7 +14,7 @@ import com.takahome.server.p33download.appPara
 import com.takahome.server.p33download.repo.YtbRepoBag2026
 import com.takahome.server.p35parser.SearchDemoStr
 import com.takahome.server.p35parser.meili.app_meili_search_service
-import com.takahome.server.p35parser.solr.ISearchResultBase
+import com.takahome.server.p35parser.solr.SearchResultBaseIfc
 import io.javalin.http.Context
 import kotlinx.html.*
 
@@ -330,7 +330,7 @@ fun basic_simple_search(q: String): Sequence<YtbMetaJson> {
 
 
 interface SearchServiceForUiIfc {
-    fun search(q: String, pubFlag: Boolean, maxRows: Int): ISearchResultBase
+    fun search(q: String, pubFlag: Boolean, maxRows: Int): SearchResultBaseIfc
 }
 
 

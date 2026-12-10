@@ -28,22 +28,16 @@ fun YtdlpDownloaderIfc.videoDownloadSingleSimpleA(
         channel_id = "NA",
         ytb_resolution = ytb_resolution,
         maxsize = VideoParaIfc.maxsize_default_3G,
-//        localCacheDir = work_cache_dir(),
-//        remote_dir = app_ssh_params.remoteDataDir,
         ignore_msg_dir = true,
-
     )
     log_info("step23297 testurl download start. url:${sap.url}")
 
-    val dres: DownResult = YtdlpDownloaderIfc.default().downloadVideoBatch(
+    val dres: DownResult = downloadVideoBatch(
         paras = sap.wrapAsList(),
         v下载总字节额度 = size_1GB,
-//        _autoCleanAfterDownloaded = autoCleanDownloadedAfter,
-//        nhandler = object : IVNameHandler {},
     ).getOrNull(0).NN("err65872")
     val dresok = dres.ok
     return dres
-
 }
 
 val Demo_PList: String
@@ -53,11 +47,12 @@ val Demo_PList: String
 
 fun ytb_yid_autotest_yid_random(n: Int): List<String> {
     /*
-        val ytb_url_demo_moyun = "https://www.youtube.com/watch?v=gf6v59c5yuY"
-val ytb_url_demo_see_you_again2024 = "https://www.youtube.com/watch?v=8ezhD4uLRQY"
-val ytb_url_demo_guoqin = "https://www.youtube.com/watch?v=IJqR_9GXDR4"
+
+    val ytb_url_demo_moyun = "https://www.youtube.com/watch?v=gf6v59c5yuY"
+    val ytb_url_demo_see_you_again2024 = "https://www.youtube.com/watch?v=8ezhD4uLRQY"
+    val ytb_url_demo_guoqin = "https://www.youtube.com/watch?v=IJqR_9GXDR4"
+
      */
-//        val a = AT.fepochSecs_double().toInt() % 3
     val ids = listOf(
         *YtbCtt.ytb_yid_ppps.toTypedArray(),
         *YtbCtt.yid_test_2026.toTypedArray(),

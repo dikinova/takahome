@@ -26,13 +26,13 @@ fun YtdlpDownloaderIfc.channelListVideos(
 
     log_trace("step40085 24")
 //        val cha: YtbChannelInfo? = chalib_2025.all_channels[req.channel_id]
-    val cha: IYtbChannelInfo? = appCtx.userdata_service.channel_lib()[req.channel_id.toChanId()]
+    val cha: IYtbChannelInfo? = null// appCtx.userdata_service.channel_lib()[req.channelId.toChanId()]
     val cmd: String = with(req) {
         """
 # ${cha?.toSimpleStr()}
-${bashScriptSshKillProcess}
+$bashScriptSshKillProcess
 $base_cmd_ \
-    $channel_cmd_ \
+    $channelCmd_ \
     ${url.wrapDoubleQuotes()} 
             
         """.trimIndent().trim()
@@ -43,7 +43,6 @@ $base_cmd_ \
 
     val prcs: ProcessResultIfc = YtdlpService.curr.ytdlpRunWithRedisLock(
         rdsClient = appCtx,
-//        hostKey = appCtx.redisHostKey,
         info = ""
     ) {
 
@@ -82,7 +81,7 @@ $base_cmd_ \
 
     appLogger.trace("step40085 out: {} {}", prcs.stdout, vits)
 
-    vits.forEach { it.channel_id = req.channel_id }
+    vits.forEach { it.channel_id = req.channelId }
 
     //log item
     AT2.recordCnt(TakaServerLogEvent.v2167_ChannelSearchVideoOk)

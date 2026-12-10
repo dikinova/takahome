@@ -655,10 +655,10 @@ fun copyDdirToVideoRecent(ddir: File) {
             }
 
         val NF = 100*3
-        val aFile = ddir.listFilesAsList()
-            .filter { it.name.startsWith("_dlog_") }
-            .first()
-        val bFile = appDirLayout.app_index_etc_dlog_dir.resolve(aFile.name)
+//        val aFile = ddir.listFilesAsList()
+//            .filter { it.name.startsWith("_dlog_") }
+//            .first()
+//        val bFile = appDirLayout.app_index_etc_dlog_dir.resolve(aFile.name)
 //        FileUtils.copyFile(aFile, bFile)
         appDirLayout.app_index_etc_dlog_dir.listFilesAsList()
             .sortedBy { it.name }

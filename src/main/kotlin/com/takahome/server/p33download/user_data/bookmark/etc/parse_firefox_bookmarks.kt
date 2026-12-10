@@ -7,11 +7,9 @@ import com.alibaba.fastjson2.JSON
 import com.alibaba.fastjson2.JSONArray
 import com.alibaba.fastjson2.TypeReference
 import com.dkn.common.acommon.log_debug
-import com.dkn.dkmp.etc.BmkTag
 import com.dkn.dkmp.etc.FFBookMarkItem
 import com.dkn.jvm.dcommon.AT3
 import com.jayway.jsonpath.JsonPath
-import com.takahome.server.jcommon.UserResItemJava
 import java.io.File
 import java.util.*
 
@@ -29,60 +27,48 @@ fun list_ffbk_files(dir: File): List<File> {
 
 }
 
-interface IFirefoxBookmarkService {
-
-    fun getitem(yvid: String): FFBookMarkItem?
-
-    val all_url_items: List<UserResItemJava>
-
-    val all_tags: List<BmkTag>
-
-    val L5bks: Set<FFBookMarkItem>
-    val L4bks: Set<FFBookMarkItem>
-    val L3bks: Set<FFBookMarkItem>
-    val L2bks: Set<FFBookMarkItem>
-
-}
-
 val rnd = Random()
 
-val _jsondemo = """
-    
-    
-{ "store": {
-    "book": [ 
-      { "category": "reference",
-        "author": "Nigel Rees",
-        "title": "Sayings of the Century",
-        "price": 8.95
-      },
-      { "category": "fiction",
-        "author": "Evelyn Waugh",
-        "title": "Sword of Honour",
-        "price": 12.99
-      },
-      { "category": "fiction",
-        "author": "Herman Melville",
-        "title": "Moby Dick",
-        "isbn": "0-553-21311-3",
-        "price": 8.99
-      },
-      { "category": "fiction",
-        "author": "J. R. R. Tolkien",
-        "title": "The Lord of the Rings",
-        "isbn": "0-395-19395-8",
-        "price": 22.99
-      }
-    ],
-    "bicycle": {
-      "color": "red",
-      "price": 19.95
+val _jsondemo: String
+    get() {
+        return """
+            
+            
+        { "store": {
+            "book": [ 
+              { "category": "reference",
+                "author": "Nigel Rees",
+                "title": "Sayings of the Century",
+                "price": 8.95
+              },
+              { "category": "fiction",
+                "author": "Evelyn Waugh",
+                "title": "Sword of Honour",
+                "price": 12.99
+              },
+              { "category": "fiction",
+                "author": "Herman Melville",
+                "title": "Moby Dick",
+                "isbn": "0-553-21311-3",
+                "price": 8.99
+              },
+              { "category": "fiction",
+                "author": "J. R. R. Tolkien",
+                "title": "The Lord of the Rings",
+                "isbn": "0-395-19395-8",
+                "price": 22.99
+              }
+            ],
+            "bicycle": {
+              "color": "red",
+              "price": 19.95
+            }
+          }
+        }
+            
+            
+        """.trimIndent().trim()
     }
-  }
-}
-    
-    
-""".trimIndent().trim()
 
 
 fun ffbk_find_by_目录标题(json: String, title: String): ArrayList<Map<String, Any>> {

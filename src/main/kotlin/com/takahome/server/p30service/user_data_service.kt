@@ -13,12 +13,12 @@ interface UserDataServiceIfc {
 
     fun plist_files(): List<File>
 
-    fun user_config(): UserConfigJson = user_para
+    fun user_config(): UserConfigJson = userPara
 
     fun curr_user_dir(): File
 
 
-    val user_para: UserConfigJson
+    val userPara: UserConfigJson
 
     val video_blacklist: List<YtbIdJava>
 

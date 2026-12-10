@@ -1,11 +1,11 @@
 package com.takahome.server.jcommon.memory
 
-import com.dkn.common.acommon.ISysBase
+import com.dkn.common.acommon.SysBaseIfc
 import com.dkn.common.acommon.log_debug
 import com.dkn.jvm.bcommon.appLogger
 import com.dkn.jvm.ccommon.WTS_
 import com.dkn.jvm.dcommon.AT2
-import com.dkn.jvm.dcommon.build_atsys_demo1
+import com.dkn.jvm.dcommon.build_atsys_demo_jvm
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p33download.jobs.inSeconds
 import kotlinx.coroutines.*
@@ -276,7 +276,7 @@ fun f_auto_force_FULLGC(delay: Duration = 3.seconds) {
 
 // 使用示例
 fun main() = runBlocking {
-    ISysBase.curr = ISysBase.build_atsys_demo1()
+    SysBaseIfc.curr = SysBaseIfc.build_atsys_demo_jvm()
 
     // 模拟一些内存使用
     val memoryHogs = mutableListOf<ByteArray>()

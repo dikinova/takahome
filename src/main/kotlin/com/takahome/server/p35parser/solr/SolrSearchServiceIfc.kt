@@ -28,7 +28,7 @@ val SolrSearchServiceForUi by lazy {
             qstr: String,
             pubFlag: Boolean,
             maxRows: Int,
-        ): ISearchResultBase {
+        ): SearchResultBaseIfc {
 
             val serv = SolrSearchServiceIfc.curr
 

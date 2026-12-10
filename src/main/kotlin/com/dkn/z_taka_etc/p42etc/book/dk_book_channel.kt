@@ -6,7 +6,7 @@ package com.dkn.z_taka_etc.p42etc.book
 import com.dkn.common.acommon.printLines
 import com.dkn.common.acommon.size_1KB
 import com.dkn.dkmp.ytb.ext_mp4
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.bcommon.file.deleteIgnoreError
 import com.dkn.jvm.bcommon.log2_info
 import com.dkn.jvm.bcommon.str_to_dayn_from2000
@@ -29,7 +29,7 @@ import kotlin.random.Random
 
 private val book_channel_dir: File by lazy {
     when {
-        app_is_prod -> {
+        appIsProd -> {
             val patha =
                 "/mnt/w_hot/_DISC_H_BAK/100G_English_Download/zqd_podcasts/Audio.Book.-.The.Little.Prince/podcast_files/"
             File(patha)
@@ -250,7 +250,7 @@ fun build_media_simple_a(
 
     assert(files.isNotEmpty()) { "err26789 bkdirs:$sbbs" }
 
-    if (!app_is_prod) {
+    if (!appIsProd) {
         files.forEach { f ->
             assert(FFMpegUtils.ffprobe_stream_duration_info(f, get_res = false)[0].duration > 0) {
                 "err68132"

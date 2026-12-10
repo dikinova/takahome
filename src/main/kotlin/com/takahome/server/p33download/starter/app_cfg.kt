@@ -4,7 +4,7 @@ package com.takahome.server.p33download.starter
 
 
 import com.dkn.common.acommon.trimToNull
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.takahome.server.p33download.appCtx
 
 
@@ -17,8 +17,7 @@ val cache30_file_version: String
     }
 
 
-val _dev_tmp_bad_keywords by lazy {
-    return@lazy emptyList<String>()
+val _dev_tmp_bad_keywords:List<String> by lazy {
     val r = """
 
 TXCaOWI
@@ -39,11 +38,16 @@ Q2Lx6Xt17l2aE
         .take(0)
         .toList()
 
+
+
+     emptyList<String>()
+
+
 }
 
 
 fun user_fulldownload_视频数量限制_全量下载频道内视频时的限制(): Int {
-    return if (app_is_prod) {
+    return if (appIsProd) {
         appCtx.userdata_service.user_config().downloadPhrases.first { it.name == "M" }
             .v_count!!
 

@@ -10,7 +10,7 @@ import com.dkn.jvm.ccommon.etc.IShuffle
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.ytbtool.download.VFileItem
 import com.dkn.z_taka_etc.p42etc.parse_ffbkOLD
-import com.takahome.server.p30service.bookmark.IFirefoxBookmarkParserPara
+import com.takahome.server.p30service.bookmark.FirefoxBookmarkParserParaIfc
 import com.takahome.server.p33download.user_data.bookmark.FFBKData
 import java.io.File
 import java.time.Duration
@@ -121,7 +121,7 @@ fun f_jkj_group_join(
     val today_zero = LocalDate.now().atStartOfDay().toEpochMillis()
     val day_millis = Duration.ofDays(1).toMillis()
 
-    val ffbk_data: FFBKData = parse_ffbkOLD(object : IFirefoxBookmarkParserPara {
+    val ffbk_data: FFBKData = parse_ffbkOLD(object : FirefoxBookmarkParserParaIfc {
         override val firefoxBookmarkFile: File? =null// app_ctx.app_read_ffbk_json(app_ctx.userdata_service)
     })
 

@@ -7,7 +7,7 @@ import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.dkn.jvm.ytbtool.toYtbIdSimple
 import java.io.File
 
-class FFBKServiceBImpl(
+class FirefoxBKServiceBImpl(
     override val file: File?,
     val userRoot: FFBookMarkItem?,
     val tagcntMap: Map<String, Int>,
@@ -16,7 +16,7 @@ class FFBKServiceBImpl(
     private val ytbIdMap: Map<YtbIdJava, YtbIdJava>,
     private val audioSet: Set<YtbIdJava>,
     private val downloadSet: Set<YtbIdJava>,
-) : FFBKServiceBIfc {
+) : FirefoxBKServiceBIfc {
     override fun checkTagAudio(yvid: YtbIdJava): Boolean {
         return audioSet.contains(yvid)
     }

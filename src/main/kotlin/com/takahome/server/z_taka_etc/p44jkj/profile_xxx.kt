@@ -2,7 +2,7 @@ package com.takahome.server.z_taka_etc.p44jkj
 
 
 import com.dkn.dkmp.ytb.pojo.YtbChannelInfo
-import com.dkn.jvm.bcommon.app_is_prod
+import com.dkn.jvm.bcommon.appIsProd
 import com.dkn.jvm.ccommon.learn.RandomExample
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.z_taka_etc.p42etc.book.*
@@ -222,7 +222,7 @@ fun app_main_run_jkj_zac(today_title: String) {
                 Cat_chinese to 50,
             )
             val m = when {
-                app_is_prod -> m_base
+                appIsProd -> m_base
                 else -> m_base
             }
             assert(m.values.sum() == 100)

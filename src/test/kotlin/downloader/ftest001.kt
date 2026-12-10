@@ -1,5 +1,6 @@
 package downloader
 
+import com.dkn.common.acommon.NN
 import com.dkn.common.acommon.log_info
 import com.dkn.common.acommon.printLines
 import com.dkn.common.acommon.trimToNull
@@ -12,7 +13,7 @@ import com.takahome.server.p33download.ytdlp.video.videoDownloadSingleJson
 import com.takahome.server.p33download.zetc.channel_tool.AtIdCmd
 import com.takahome.server.p33download.zetc.channel_tool.InfoCmd
 import com.takahome.server.p33download.zetc.channel_tool.VideoCmd
-import com.takahome.server.p33download.zetc.channel_tool.f_test_download_channel_video_json_data
+import com.takahome.server.p33download.zetc.channel_tool.downloadChannelVideoJsonData
 
 fun ftest001() {
 
@@ -69,10 +70,11 @@ https://www.youtube.com/watch?v=kTcVDOV3iV8
 
             log_info("step95594 $idx/${urls2.size} cmd:$cmd")
 
+            val downloader = YtdlpDownloaderIfc.default()
             when (cmd) {
                 is VideoCmd -> {
                     runCatching {
-                        val dr = YtdlpDownloaderIfc.default().videoDownloadSingleJson(cmd.yvid)
+                        val dr = downloader.videoDownloadSingleJson(cmd.yvid)
                         Pair(cmd, dr)
                     }.getOrNull()
                 }
@@ -80,7 +82,8 @@ https://www.youtube.com/watch?v=kTcVDOV3iV8
                 is AtIdCmd -> {
                     val channel_url = cmd.atid
                     runCatching {
-                        val dr = f_test_download_channel_video_json_data(channel_url)
+                        val dr = downloader.downloadChannelVideoJsonData(channel_url)
+                            .NN("err72044")
                         Pair(cmd, dr)
                     }.getOrNull()
                 }

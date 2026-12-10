@@ -11,7 +11,7 @@ import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p30service.web.compo.IMetaJsonData
 import com.takahome.server.p30service.web.compo.compo_video_card
 import com.takahome.server.p30service.web.compo.general_bottom_links
-import com.takahome.server.p30service.web.html.IGenCtx
+import com.takahome.server.p30service.web.html.GenCtxIfc
 import com.takahome.server.p33download.appPara
 import com.takahome.server.p35parser.meili.httpd_url_mp4_demo
 import com.takahome.server.p35parser.solr.SolrRepoIfc
@@ -58,7 +58,7 @@ fun route_video_html(ctx: Context, pubFlag: Boolean = false) {
         }
     }
 
-    val gctx = object : IGenCtx {
+    val gctx = object : GenCtxIfc {
         override val public_flag: Boolean = pubFlag
         override val load_video: Boolean = true
         override val action: VideoActionType = action

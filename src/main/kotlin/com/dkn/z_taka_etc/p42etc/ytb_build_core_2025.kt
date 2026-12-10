@@ -115,8 +115,8 @@ fun ytb_read_repo_core_2025(para: BuildRepoCoreParaIfc): YtbRepoBag {
 
                             val oka = fa() || fb()
                             return when {
-                                app_is_prod -> oka//fa()//return false
-                                !app_is_prod -> oka
+                                appIsProd -> oka//fa()//return false
+                                !appIsProd -> oka
                                 else -> AT3.never()
                             }
 

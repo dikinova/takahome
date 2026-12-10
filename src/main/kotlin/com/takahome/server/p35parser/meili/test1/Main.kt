@@ -2,11 +2,11 @@
 
 package com.takahome.server.p35parser.meili.test1
 
-import com.dkn.common.acommon.ISysBase
+import com.dkn.common.acommon.SysBaseIfc
 import com.dkn.common.acommon.WDQ_
 import com.dkn.common.acommon.ktx_json_oneline
 import com.dkn.jvm.dcommon.ATAssert
-import com.dkn.jvm.dcommon.build_atsys_demo1
+import com.dkn.jvm.dcommon.build_atsys_demo_jvm
 import com.dkn.jvm.ytbtool.YtbInfoJsonJava
 import com.dkn.jvm.ytbtool.YtbMetaJson
 import com.meilisearch.sdk.Client
@@ -34,7 +34,7 @@ object Main {
     @JvmStatic
     fun main(args: Array<String>) {
 
-        ISysBase.curr = ISysBase.build_atsys_demo1()
+        SysBaseIfc.curr = SysBaseIfc.build_atsys_demo_jvm()
         // Connect
         val mc = MyMeiliCtt
 

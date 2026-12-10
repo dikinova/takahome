@@ -41,7 +41,7 @@ fun dk_retry_catch_exception(
 fun <T> dk_ignore_exception(
     msg: Any = "",
     loge: LoggingEventBuilder? = null,
-    loge_level_default: Level = Level.DEBUG,
+    loge_level_default: Level? = Level.DEBUG,
     call_back: () -> T,
 ): Pair<T?, String?> {
     try {
@@ -50,8 +50,17 @@ fun <T> dk_ignore_exception(
     } catch (e: Exception) {
         //ignore
         val mm = "err5127 msg=${msg} ${e.javaClass.name} ${e.message ?: e.toString()}"
-        val logeb = loge ?: logOLD.atLevel(loge_level_default)
-        logeb.log("ignore ${mm}", e)
+        val logeb = loge ?: (if (loge_level_default != null) logOLD.atLevel(loge_level_default) else null)
+        when {
+            logeb != null -> {
+                logeb.log("ignore $mm", e)
+            }
+
+            else -> {
+                println(mm)
+                e.printStackTrace()
+            }
+        }
         return Pair(null, mm)
     }
 }

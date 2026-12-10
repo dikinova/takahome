@@ -1,6 +1,6 @@
 package solr.test;
 
-import com.takahome.server.p35parser.solr.IVideoSearchDoc;
+import com.takahome.server.p35parser.solr.VideoSearchDocIfc;
 import org.apache.lucene.analysis.Analyzer;
 import org.apache.lucene.analysis.core.WhitespaceAnalyzer;
 import org.apache.lucene.analysis.standard.StandardAnalyzer;
@@ -24,7 +24,7 @@ public class SearchParserDemo4 {
 
         // 2. 创建 Lucene QueryParser (默认搜索字段设为 "filename")
         QueryParser parser = new QueryParser(
-                IVideoSearchDoc.Companion.getQuery_default(),
+                VideoSearchDocIfc.Companion.getQuery_default(),
                 new StandardAnalyzer());
 
         // 3. 解析并得到抽象的 Query 对象树
@@ -110,7 +110,7 @@ yvid:HVazhxoA3b8 OR yvid:xHPp-jMRciY OR yvid:K21yj2lEgrA OR yvid:hPbgVyBKeWs OR 
 
         // 2. 创建 Lucene QueryParser (默认搜索字段设为 "filename")
         if(true){
-            QueryParser parser = new QueryParser(IVideoSearchDoc.Companion.getQuery_default(), wanalyzer);
+            QueryParser parser = new QueryParser(VideoSearchDocIfc.Companion.getQuery_default(), wanalyzer);
             parser.setDefaultOperator(QueryParser.Operator.AND); // 将空格改为 MUST 逻辑
             // 3. 解析并得到抽象的 Query 对象树
             Query query = parser.parse(searchInput);

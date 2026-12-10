@@ -10,5 +10,6 @@ data class ChanId(val id: String) {
 
     companion object {
         fun String.toChanId(): ChanId = ChanId(this)
+//            if(this.startsWith("UC")) ChanId(this) else null
     }
 }

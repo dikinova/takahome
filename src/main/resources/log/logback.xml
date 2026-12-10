@@ -2,13 +2,10 @@
 
     <property name="STDOUT_LEVEL" value="${STDOUT_LEVEL:-INFO}"/>
 
-
-
     <!--    <property name="TKH_INSTANCE" value="${TKH_INSTANCE:TKH}" />-->
 
     <property name="LOG_PATH" value="/takahome/work/log"/>
     <property name="APP" value="takahome"/>
-
 
     <appender name="ERROR_COLLECTOR"
               class="com.takahome.server.jcommon.logging.ErrorCollector">

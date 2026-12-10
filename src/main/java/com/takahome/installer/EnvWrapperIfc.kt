@@ -137,21 +137,22 @@ interface EnvWrapperIfc {
 
 
     companion object {
+
+
+        fun getPropOrEnv(k: String): String? = System.getProperty(k) ?: System.getenv(k)
+
+
         val curr by lazy {
 
             val envIfc: EnvWrapperIfc = object : EnvWrapperIfc {
 
-                val profile = InstallAppIfc.curr
+//                val profile = InstallAppIfc.curr
 
                 override fun getProp(k: String): String? {
 
                     return when {
-//                        profile.dummyData != null -> {
-//                            profile.dummyData!![k]
-//                        }
-
                         else -> {
-                            System.getProperty(k) ?: System.getenv(k)
+                            getPropOrEnv(k)
                         }
                     }
                 }
