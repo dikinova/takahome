@@ -15,7 +15,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.toJavaDuration
 
 
-fun fulldownload_build_para_2025PhraseChan(jpara: IJobPara?): SearchDownV100VideoParaIfc {
+fun fulldownload_build_para_2025PhraseChan(jpara: JobParaIfc?): SearchDownV100VideoParaIfc {
     /*
     这是一个示例 可以将指定的一些频道的大量的视频都下载下来。
     每个月流量用不完的时候 可以用这个方法下载较多的数据。

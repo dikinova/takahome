@@ -20,7 +20,7 @@ import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p30service.etc.app_work_save_dir
 import com.takahome.server.p33download.service.app_download_direct_url_time_limit
-import com.takahome.server.p33download.starter.IJobPara
+import com.takahome.server.p33download.starter.JobParaIfc
 import com.takahome.server.p33download.starter.SimpleJobPara
 import com.takahome.server.p33download.user_data.app_video_bytes_OneDayDownloadLimit
 import com.takahome.server.p33download.user_data.parser.parse_VListMd_ctt_toYtbUrlItem
@@ -48,7 +48,7 @@ fun load_resfile_as_bytes(fn: String) = DKResourceUtils.readAsBytes(fn)
 /*
 后来临时增加的全局变量 用来传递限制资源的参数
  */
-var appState_phraseN_job_para: IJobPara? = null
+var appState_phraseN_job_para: JobParaIfc? = null
 fun downloadUrlVideosPhraseDirect(jpara: SimpleJobPara) {
 
 //    ytb_down_PListMeta()

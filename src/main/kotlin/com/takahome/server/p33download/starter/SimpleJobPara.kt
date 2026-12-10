@@ -5,7 +5,7 @@ import com.dkn.jvm.ccommon.WTS_
 import com.takahome.server.p33download.DownloadPhraseConfig
 import kotlin.time.Duration.Companion.milliseconds
 
-interface IJobPara {
+interface JobParaIfc {
 
     val v下载总时间限制毫秒: Long
     val v下载总字节限制: Long
@@ -22,7 +22,7 @@ class SimpleJobPara(
     //单位 字节数量 总的下载数据的上限
     val sizeLmt: Long,
     override val phConfig: DownloadPhraseConfig,
-) : IJobPara, IToSimpleStr {
+) : JobParaIfc, IToSimpleStr {
 
     override val v下载总时间限制毫秒: Long = timeLmt
     override val v下载总字节限制: Long = sizeLmt

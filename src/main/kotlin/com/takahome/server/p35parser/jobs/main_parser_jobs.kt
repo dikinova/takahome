@@ -23,7 +23,6 @@ import com.takahome.server.p33download.starter.app_timer_scheduler_slow
 import com.takahome.server.p35parser.meili.MeiliSearchServiceIfc
 import com.takahome.server.p35parser.meili.ScanDocDBType
 import com.takahome.server.p35parser.meili.etc.MeilisearchIdFetcher
-import com.takahome.server.p35parser.meili.f_insert_meili_docsV2
 import com.takahome.server.p35parser.solr.SolrRepoIfc
 import com.takahome.server.p35parser.solr.insertSolrDocs
 import java.io.File

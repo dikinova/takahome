@@ -11,7 +11,7 @@ import java.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.toJavaDuration
 
-fun search_chanel_频道内视频搜索_2025L(jobPara: IJobPara?): SearchDownV100VideoParaIfc {
+fun search_chanel_频道内视频搜索_2025L(jobPara: JobParaIfc?): SearchDownV100VideoParaIfc {
 
     val N = if (appIsProd) Int.MAX_VALUE else 2
     val cidsa: List<ChanId> = emptyList()

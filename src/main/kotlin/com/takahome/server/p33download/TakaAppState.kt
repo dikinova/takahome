@@ -3,8 +3,6 @@ package com.takahome.server.p33download
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
-//import java.util.concurrent.atomic.AtomicLong
-
 /*
 
 为什么使用java atomic?
