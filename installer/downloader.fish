@@ -314,7 +314,7 @@ function user_fetch_takahome
         and git log -1 --format='%D %H'
         or exit 75
 
-        sleep 3
+        sleep 5
     end
 
     if true
@@ -400,13 +400,15 @@ function __main__
 
     check_software
     check_proxy
-    if true
-        pull_images
-    end
+
     clean_files
     user_fetch_takahome
     build_images
     build_installer
+
+    if true
+        pull_images
+    end
 
     if false
         if set -q localUrl
