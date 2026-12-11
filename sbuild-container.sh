@@ -1,7 +1,8 @@
 #!/bin/bash
+#不要执行任何clean的动作。方便重复调用编译。该脚本是自动build的一部分。
+
 set -e
 
-#不要执行任何clean的动作。方便重复调用编译。
 
 echo step26539
 
@@ -9,9 +10,6 @@ if (( 1 == 0 )); then
   echo hello
 
 fi
-
-
-#source tetc/java_version.sh
 
 # 设置 JAVA_HOME 为 JDK 17
 # 确保 PATH 也更新

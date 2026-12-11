@@ -155,18 +155,10 @@ end
 
 
 if true
-
     sudo podman run --rm takahome:latest hello
     or exit 65
     echo "step95570 takahome:latest check hello ok"
 
-    # sudo -E podman run --rm \
-    #     --entrypoint fish \
-    #     -v "$PWD/tetc/check_baidu.fish:/app/check.fish:ro" \
-    #     takahome:latest \
-    #     /app/check.fish
-
-    # or exit 103
 end
 
 

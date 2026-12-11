@@ -268,7 +268,7 @@ function user_fetch_takahome
         set -q gitProxy; or set -gx gitProxy "$https_proxy"
     end
 
-    log "git proxy:$gitProxy url:$gitUrl branch:$gitBranch"
+    log "step47866 git. url:$gitUrl branch:$gitBranch proxy:$gitProxy"
     # 开始正式下载和编译
     if false
         #这个过程是没有问题的。只是git clone不能重复利用以前的下载。已经改成使用复杂的 git init+git fetch的方法。
