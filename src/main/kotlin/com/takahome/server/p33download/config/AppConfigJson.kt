@@ -25,16 +25,13 @@ import java.io.File
 目前没有自动刷新读取的功能。只在启动阶段的时候读取一次。
 所以如果有改动需要生效，需要重启程序。
 
+为了方便配置 字段规范 使用 下划线分割。camel-style.
+
+在解析配置文件的时候 出现不能识别的字段 将抛出异常。
+
+
+
  */
-
-
-@Serializable
-class UserInfo(
-    val id: String,
-    val name: String,
-    val note: String,
-    val email: String,
-)
 
 
 @Suppress("PropertyName")
@@ -45,9 +42,13 @@ class AppConfigJson(
 
     val database: JdbcPara? = null,
 
-
     val redis: AppRedisConfig,
 
+    val solr_url: String = "http://localhost:8983/solr",
+
+    val solr_core: String = "taka_video",
+
+    val solr_search_max_rows: Int = 333,
 
     val site_prefix: String = "/takahome",
 
@@ -71,10 +72,12 @@ class AppConfigJson(
     改为http proxy 如此可以内置对dns的支持。
 
      */
-    val http_proxy: ProxyConfig? = null,
+    val http_proxy: AppProxyConfig? = null,
 
     var ssh: List<AppSSHConfig>? = emptyList(),
+
     val ip: String? = null,
+
     val port: Int = -1,
 
     //每日最大的错误数量限制
@@ -106,11 +109,7 @@ class AppConfigJson(
 
     val resolution_gen_small_to: Int = 360,
 
-    val solr_url: String = "http://localhost:8983/solr",
 
-    val solr_core: String = "taka_video",
-
-    val solr_search_max_rows: Int = 333,
 
 //    val http_js_dummy_allocate: Int = 256,//MB
 
@@ -137,6 +136,7 @@ class AppConfigJson(
     var read_core_cache: Boolean = false,
 
     val cache_maxbytes_tmp_video: Long = size_1GB * 20,
+
     val cache_maxbytes_tmp_tmp: Long = size_1GB * 5,
 
 

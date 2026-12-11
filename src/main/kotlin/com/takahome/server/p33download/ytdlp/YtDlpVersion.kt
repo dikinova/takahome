@@ -4,7 +4,7 @@ package com.takahome.server.p33download.ytdlp
 
 import com.dkn.common.acommon.log_warn
 import com.dkn.jvm.dcommon.ATAssert
-import com.takahome.server.p33download.config.ProxyConfig
+import com.takahome.server.p33download.config.AppProxyConfig
 import java.net.InetSocketAddress
 import java.net.ProxySelector
 import java.net.URI
@@ -18,9 +18,9 @@ import java.util.regex.Pattern
 object YtDlpVersion {
 //    private val CLIENT: HttpClient get() = _client()
 
-    private var _pinfo: ProxyConfig? = null
+    private var _pinfo: AppProxyConfig? = null
 
-    private fun _client(_pinfo: ProxyConfig?): HttpClient {
+    private fun _client(_pinfo: AppProxyConfig?): HttpClient {
         val client = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
             .let {
@@ -31,7 +31,7 @@ object YtDlpVersion {
         return client
     }
 
-    private fun setProxyConfig(builder: HttpClient.Builder, _pinfo: ProxyConfig?): HttpClient.Builder {
+    private fun setProxyConfig(builder: HttpClient.Builder, _pinfo: AppProxyConfig?): HttpClient.Builder {
         return when {
             _pinfo?.urlReplaceEnv() == null -> builder
             else -> {
@@ -91,7 +91,7 @@ object YtDlpVersion {
     }
 
 
-    fun ytdlpLatestVersionFromGithub(proxyInfo: ProxyConfig?): Result<String> {
+    fun ytdlpLatestVersionFromGithub(proxyInfo: AppProxyConfig?): Result<String> {
         _pinfo = proxyInfo
 
         val v = runCatching {
@@ -137,7 +137,7 @@ object YtDlpVersion {
 @Throws(Exception::class)
 fun main(args: Array<String>) {
     val latest: String? =
-        YtDlpVersion.ytdlpLatestVersionFromGithub(ProxyConfig(url = "http://192.168.8.80:7894")).getOrNull()
+        YtDlpVersion.ytdlpLatestVersionFromGithub(AppProxyConfig(url = "http://192.168.8.80:7894")).getOrNull()
     println("yt-dlp 最新版本: [$latest]")
 }
 

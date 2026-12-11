@@ -95,10 +95,11 @@ end
 function check_proxy
     if set -q https_proxy
         set -gx http_proxy "$https_proxy"
+    else if set -q http_proxy
+        set -gx https_proxy "$http_proxy"
     else
-        if set -q http_proxy
-            set -gx https_proxy "$http_proxy"
-        end
+        set -gx http_proxy ""
+        set -gx https_proxy ""
     end
     log "step73136 https_proxy=$https_proxy"
 end
@@ -229,7 +230,7 @@ function pull_images
     sudop podman pull docker.io/library/redis:8.2 &&\
     sudop podman pull docker.io/library/solr:9.11 &&\
     sudop podman pull docker.io/nginx/nginx-unprivileged:alpine3.24
-    or exit 34
+    or log "err84115 Failed to podman pull"; and exit 34
 end
 
 function clean_files
@@ -245,7 +246,8 @@ function user_fetch_takahome
         #     localUrl被定义
         set -g gitUrl "$localUrl.git"
         set -g gitProxy ""
-        set -g gitBranch "dev"
+        set -q gitBranch; or set -gx gitBranch "dev"
+
     else if set -q takaUrl
         #     takaUrl被定义
         set -q https_proxy; or set -gx https_proxy ""
@@ -254,7 +256,8 @@ function user_fetch_takahome
         set -g gitProxy "$https_proxy"
         set -q gitBranch; or set -gx gitBranch "main"
     else
-        exit 77
+        log "must set env: takaUrl or localUrl"
+        exit 60
     end
 
     if false

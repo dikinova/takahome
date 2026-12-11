@@ -9,7 +9,7 @@ import com.dkn.jvm.server.ssh.bashScriptUrlConnect
 import com.dkn.jvm.server.ssh.sshExecCmd
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p33download.appCtx
-import com.takahome.server.p33download.config.ProxyConfig.Companion.appNetworkHttpProxy
+import com.takahome.server.p33download.config.AppProxyConfig.Companion.appNetworkHttpProxy
 import com.takahome.server.p33download.user_data.zdkn.appSshParams
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay

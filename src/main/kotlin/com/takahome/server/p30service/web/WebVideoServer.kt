@@ -12,6 +12,7 @@ import com.dkn.jvm.dcommon.AT2
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.dcommon.listFilesAsList
 import com.dkn.jvm.ytbtool.toYtbIdJava
+import com.takahome.server.jcommon.logging.ErrorCollector
 import com.takahome.server.jcommon.logging.ErrorCollector.Companion.getErrorCollector
 import com.takahome.server.p30service.CommonServiceIfc
 import com.takahome.server.p30service.YvTotalReport
@@ -218,9 +219,10 @@ object VideoServer : VideoServerRoutes() {
                 runLevel = appCtx.runLevel.load(),
                 env = envMap,
                 recordLogError = AT2.recordGetValue(AT2.RecordLogError),
-                errCnt = ec.getTotal(),
-                errLast = ec.getRecentErrorsLast(n = 5).map { it.formattedMessage },
-                errStatistics = ec.getStatistics(),
+                errCnt = ErrorCollector.totalError.get(),
+                errLast = ErrorCollector.getRecentErrorsLast(n = 5).map { it.message },
+                errStatistics = ErrorCollector.getStatistics(),
+                warnCnt = ErrorCollector.totalWarn.get(),
                 report = report,
                 appPara = _appPara,
                 recordInfoStr = ReportState.curr.report_ctt.trim().lines(),
@@ -235,7 +237,8 @@ object VideoServer : VideoServerRoutes() {
                     val msg = """
                     runLevel=${appCtx.runLevel.load()}
                     ctimeStr=${AT3.dt_str_simple_a}
-                    errCnt=${ec.getTotal()}
+                    errCnt=${ErrorCollector.totalError.get()}
+                    warnCnt=${ErrorCollector.totalWarn.get()}
                     """.trimIndent().trim()
                     ctx.result(msg)
                 }

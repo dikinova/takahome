@@ -5,13 +5,14 @@
     <!--    <property name="TKH_INSTANCE" value="${TKH_INSTANCE:TKH}" />-->
 
     <property name="LOG_PATH" value="/takahome/work/log"/>
+
     <property name="APP" value="takahome"/>
 
     <appender name="ERROR_COLLECTOR"
               class="com.takahome.server.jcommon.logging.ErrorCollector">
 
         <filter class="ch.qos.logback.classic.filter.LevelFilter">
-            <level>ERROR</level>
+            <level>INFO</level>
             <onMatch>ACCEPT</onMatch>
             <onMismatch>DENY</onMismatch>
         </filter>
@@ -202,7 +203,7 @@ K            <charset>UTF-8</charset>
 
     <logger name="com.jayway.jsonpath" level="INFO"/>
 
-    7    <!-- 2. 定义专用的 Logger，并关联上面创建好的 Appender -->
+    <!-- 2. 定义专用的 Logger，并关联上面创建好的 Appender -->
     <!-- name 属性指定要拦截的包名或类名，例如：com.example.special 或 com.example.SpecialService -->
     <logger name="download.user" level="debug" additivity="true">
         <!-- 将我们自定义的 Appender 关联到此 Logger -->

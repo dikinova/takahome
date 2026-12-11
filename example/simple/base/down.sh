@@ -1,8 +1,11 @@
 set -e
 
-cp ../database.env ./database.env
-
-
+if [ -f "../database.env" ]; then
+    cp ../database.env ./database.env
+else
+    echo "step71075 ../database.env not exist"
+fi
+#cp ../database.env ./database.env
 
 set -a
 source database.env

@@ -11,6 +11,7 @@ data class WebApiInfoResponse(
     val errCnt: Long,
     val errStatistics: Map<String, Long>,
     val errLast: List<String>,
+    val warnCnt: Long,
     val message: String,
     val runLevel: Int,
     val report: YvTotalReport,

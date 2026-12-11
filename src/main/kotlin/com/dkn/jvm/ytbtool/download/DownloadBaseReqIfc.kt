@@ -6,7 +6,7 @@ import com.dkn.common.acommon.trimToNull
 import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.ytbtool.appYtdlpCmd
 import com.takahome.server.p33download.appPara
-import com.takahome.server.p33download.config.ProxyConfig.Companion.appNetworkHttpProxy
+import com.takahome.server.p33download.config.AppProxyConfig.Companion.appNetworkHttpProxy
 import com.takahome.server.p33download.config.sshN
 import com.takahome.server.p33download.zetc.channel_tool.rate_limit_default_300KB
 

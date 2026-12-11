@@ -6,7 +6,7 @@ import com.takahome.server.p33download.config.AppConfigJson.Companion.replaceEnv
 import kotlinx.serialization.Serializable
 
 @Serializable
-class ProxyConfig(
+class AppProxyConfig(
     // http://xxxx:1234
     val url: String,
     val port: Int? = null,

@@ -6,6 +6,11 @@ set -euo pipefail
 #这个down-sh会删除env文件。所以只能放在第一行执行。
 bash ./down.sh
 
+#if [ -f "../database.env" ]; then
+#    cp ../database.env ./database.env
+#else
+#    echo "step71075 ../database.env not exist"
+#fi
 cp ../database.env ./database.env
 
 set -a

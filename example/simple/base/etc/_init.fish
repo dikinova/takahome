@@ -3,6 +3,8 @@
 # 遇到錯誤時退出
 # set -e
 
+sleep 10s
+
 #
 function str_contains
 #函数直接返回 string match 的退出状态码：
@@ -72,14 +74,14 @@ sleep 3s
 if true
 
     # 6. 查看 Solr 系統信息
-    echo "cmd: curl -s $solr_info"
+    echo "step27540 cmd: curl -s $solr_info"
     curl -s "$solr_info" | head -222
     set response (curl -fsS "$solr_info")
     or exit 78
     echo
 
     # 7. 查看 Solr Core 信息
-    echo "cmd: curl -s $solr_cores"
+    echo "step45480 cmd: curl -s $solr_cores"
     curl -s "$solr_cores" | head -222
     set response (curl -fsS "$solr_cores")
     or exit 88
