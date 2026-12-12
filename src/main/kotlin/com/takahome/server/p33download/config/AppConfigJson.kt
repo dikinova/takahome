@@ -134,6 +134,7 @@ class AppConfigJson(
     搜索页面的最多项目。（目前没有支持分页）。
      */
     val search_page_max_lmt: Int = 300,
+
     val search_page_max_lmt_public: Int = 55,
 
     var read_core_cache: Boolean = false,
@@ -213,6 +214,7 @@ class AppConfigJson(
     ),
 
     val sys_para_limit_download_bytes_perday: Long = size_1GB * 15,
+
     val sys_para_limit_download_rate: Long = size_1MB * 1,
 
     val sys_para_ytdlp_verbose: Boolean = true,

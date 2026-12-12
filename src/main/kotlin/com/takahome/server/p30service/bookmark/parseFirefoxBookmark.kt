@@ -1,6 +1,5 @@
 package com.takahome.server.p30service.bookmark
 
-//import com.dkn.jvm.ytbtool.*
 import com.dkn.common.acommon.NN
 import com.dkn.common.acommon.ktx_json_oneline
 import com.dkn.common.acommon.log_info
@@ -82,7 +81,7 @@ c-2024_ytb_r-1080
         }
     }
 
-    fun seq_ffbmi(
+    fun seqFfbmi(
         ele: FFBookMarkItem,
         parent: FFBookMarkItem? = null
     ): Sequence<BkPair> = sequence {
@@ -93,7 +92,7 @@ c-2024_ytb_r-1080
             else -> AT3.never()
         }
         ele.children.forEach { c ->
-            yieldAll(seq_ffbmi(c, ele))
+            yieldAll(seqFfbmi(c, ele))
         }
     }
 
@@ -105,7 +104,7 @@ c-2024_ytb_r-1080
     都不能包含/字符
      */
 
-    seq_ffbmi(docRoot).forEach { (ele, parent) ->
+    seqFfbmi(docRoot).forEach { (ele, parent) ->
         AT2.assert_(ele.typeCodeType != null) {
             "err72292 ${ele.typeCode}"
         }
@@ -128,7 +127,7 @@ c-2024_ytb_r-1080
     }
 
     val userRoot: FFBookMarkItem = run {
-        var ur: FFBookMarkItem? = seq_ffbmi(docRoot)
+        var ur: FFBookMarkItem? = seqFfbmi(docRoot)
             .firstOrNull { (ele, parent) ->
                 if (para.rootTitle == null) false else ele.title == para.rootTitle
             }?.ele
@@ -261,7 +260,7 @@ c-2024_ytb_r-1080
      */
 
     val ytbIdMap: Map<YtbIdJava, FFBookMarkItem> = run {
-        fun update_YtbIdMap(userRoot: FFBookMarkItem): Map<YtbIdJava, FFBookMarkItem> {
+        fun updateYtbIdMap(userRoot: FFBookMarkItem): Map<YtbIdJava, FFBookMarkItem> {
             val r: Map<YtbIdJava, List<FFBookMarkItem>> = userRoot.seq_tree()
                 .map { (ele, parent) ->
                     when {
@@ -289,7 +288,7 @@ c-2024_ytb_r-1080
             }
             return r2
         }
-        update_YtbIdMap(userRoot)
+        updateYtbIdMap(userRoot)
 
     }
 
