@@ -5,8 +5,8 @@ import com.dkn.jvm.bcommon.toJsonStringPretty_fastjson2
 import com.dkn.jvm.dcommon.AT3
 import com.takahome.server.APPVERSION
 import com.takahome.server.p30service.etc.appEnvInstance
-import com.takahome.server.p30service.web.compo.general_bottom_links
-import com.takahome.server.p30service.web.html.IPublicFlag
+import com.takahome.server.p30service.web.compo.generalBottomLinks
+import com.takahome.server.p30service.web.html.PublicFlagIfc
 import com.takahome.server.p33download.jobs.ReportState
 import com.takahome.server.p35parser.search.hash_murmur3To64Bit
 import io.javalin.http.Context
@@ -15,7 +15,7 @@ import kotlinx.html.h1
 import kotlinx.html.pre
 import kotlinx.html.unsafe
 
-fun route_api_report(ctx: Context, gctx: IPublicFlag) {
+fun route_api_report(ctx: Context, gctx: PublicFlagIfc) {
     val cserv = VideoServer.cserv
     val ms = AtSys.fepochMS()
 //    val report = cserv.report().let { dkn_json_pretty.encodeToString(it) }
@@ -60,7 +60,7 @@ $cttc
 
             div(classes = "bottom") {
                 unsafe {
-                    +general_bottom_links(gctx)
+                    +generalBottomLinks(gctx)
                 }
             }
 

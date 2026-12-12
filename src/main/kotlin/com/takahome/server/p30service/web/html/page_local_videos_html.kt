@@ -1,8 +1,8 @@
 package com.takahome.server.p30service.web.html
 
 import com.takahome.server.p30service.web.compo.compo_video_card
-import com.takahome.server.p30service.web.compo.general_bottom_links
-import com.takahome.server.p30service.web.compo.script_tag_stop_other_videosOLD
+import com.takahome.server.p30service.web.compo.generalBottomLinks
+import com.takahome.server.p30service.web.compo._script_tag_stop_other_videosOLD
 import com.takahome.server.p30service.web.mainLayout
 import com.takahome.server.p35parser.search.gen.IGenYtbIFrame
 import kotlinx.html.h2
@@ -35,10 +35,10 @@ fun page_local_videos_html(para: IGenYtbIFrame, gctx: GenCtxIfc): String {
 
     val all = """
 
-${general_bottom_links(GenCtxIfc.all_false_a)}
-${script_tag_stop_other_videosOLD}
+${generalBottomLinks(GenCtxIfc.all_false_a)}
+${_script_tag_stop_other_videosOLD}
 $video_cards       
-${general_bottom_links(GenCtxIfc.all_false_a)}
+${generalBottomLinks(GenCtxIfc.all_false_a)}
 
     """.trimIndent()
 

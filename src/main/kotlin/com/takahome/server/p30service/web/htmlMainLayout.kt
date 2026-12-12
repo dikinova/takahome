@@ -9,8 +9,8 @@ import com.dkn.jvm.dcommon.AT3
 import com.dkn.jvm.dcommon.ATAssert
 import com.takahome.server.p30service.etc.appEnvInstance
 import com.takahome.server.p30service.web.VideoServer.PRE
-import com.takahome.server.p30service.web.compo.general_bottom_links
-import com.takahome.server.p30service.web.compo.script_tag_stop_other_videosOLD
+import com.takahome.server.p30service.web.compo.generalBottomLinks
+import com.takahome.server.p30service.web.compo._script_tag_stop_other_videosOLD
 import com.takahome.server.p30service.web.html.GenCtxIfc
 import com.takahome.server.p30service.web.html.js_functionsOLD
 import com.takahome.server.p35parser.etc.PrintJvmEncoding
@@ -82,6 +82,7 @@ height: auto;
 }
 
 // 定义一个通用的 HTML 页面模板组件
+@Suppress("LocalVariableName")
 fun HTML.mainLayout(
     pageTitle: String,
     encodedInDiv: Boolean,
@@ -95,11 +96,12 @@ fun HTML.mainLayout(
 
     val pageTitle2 = "$pageTitle (${appEnvInstance})"
 
-    val pctx_para by lazy {
+    val pctxPara by lazy {
         val pctx = ClientPageContext(
             cats = IPlugin._default.searchTemplates()
         )
         val jstr = ktx_json_pretty.encodeToString(pctx)
+        //方便简单的传递给客户端js处理。
         jstr.toBase64Str()
     }
 
@@ -189,7 +191,7 @@ fun HTML.mainLayout(
         if (false) {
             //代码已经拷贝到js库中
             unsafe {
-                raw(script_tag_stop_other_videosOLD)
+                raw(_script_tag_stop_other_videosOLD)
             }
         }
 
@@ -204,7 +206,7 @@ import {test_all,myapp_curr,setupMedia,setupTemplatePicker,client_page_context} 
 
 myapp_curr();
 
-client_page_context("$pctx_para");
+client_page_context("$pctxPara");
 
 async function app_init(){
     await test_all();
@@ -316,7 +318,7 @@ fun f_gen_videos_index_first(root: File) {
                 h1 { +"some info" }
 
                 unsafe {
-                    +general_bottom_links(GenCtxIfc.all_false_a)
+                    +generalBottomLinks(GenCtxIfc.all_false_a)
                 }
             }
         }

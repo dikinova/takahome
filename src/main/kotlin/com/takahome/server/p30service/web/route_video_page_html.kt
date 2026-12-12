@@ -10,7 +10,7 @@ import com.dkn.jvm.ytbtool.toYtbIdJava
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.p30service.web.compo.IMetaJsonData
 import com.takahome.server.p30service.web.compo.compo_video_card
-import com.takahome.server.p30service.web.compo.general_bottom_links
+import com.takahome.server.p30service.web.compo.generalBottomLinks
 import com.takahome.server.p30service.web.html.GenCtxIfc
 import com.takahome.server.p33download.appPara
 import com.takahome.server.p35parser.meili.httpd_url_mp4_demo
@@ -91,7 +91,7 @@ fun route_video_html(ctx: Context, pubFlag: Boolean = false) {
             div(classes = "bottom") {
                 div(classes = "video-hint") {
                     unsafe {
-                        +general_bottom_links(gctx)
+                        +generalBottomLinks(gctx)
                     }
                     +pub_hinta
                 }

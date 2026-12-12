@@ -32,18 +32,16 @@ import java.io.File
 import java.util.*
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 
-fun f_L_Database(
-//    fast: ScheduledExecutorService,
-//    slow: ScheduledExecutorService
-) {
+fun f_L_Database() {
 
     val fast = app_timer_scheduler_fast
     val slow = app_timer_scheduler_slow
 
-    val veryslow = app_timer_scheduler_veryslow
+    val verySlow = app_timer_scheduler_veryslow
 
     run L更新today下载数据@{
 
@@ -60,6 +58,15 @@ fun f_L_Database(
     }
 
 
+    fun Duration.adjustByJobspanRatio(): Duration {
+        return this.inMillis.let {
+            (AppConfigJson.getEnvJobspanRatio() * it).toLong()
+                .coerceAtLeast(1000 * 10)
+                .milliseconds
+        }
+    }
+
+
 
     run L更新fsctt@{
         /*
@@ -71,16 +78,13 @@ fun f_L_Database(
 
          */
 
-        val period = profileValue(30, 2).minutes
-            .inMillis.let {
-                (AppConfigJson.getEnvJobspanRatio() * it).toLong().milliseconds
-            }
+        val period = profileValue(30, 2).minutes.adjustByJobspanRatio()
+
         slow.scheduleWithFixedDelay(
             catchAllRunnable {
                 AT2.recordCallback(keybase = TakaServerLogEvent.v2255_UpdateFsctt) {
-
-                    val f114 = object : F114JobIfc {}
-                    f114.f114_update_fsctt()
+                    val f114 = object : UpdateFscttF114JobIfc {}
+                    f114.updateFsctt()
                 }
             },
             period.inSeconds / 3, period.inSeconds, TimeUnit.SECONDS
@@ -192,7 +196,7 @@ fun f_L_Database(
 
         val delay = profileValue(333.minutes, 2.minutes)
         //目前还控制不了这个运行时间 都放在veryslow之中运行
-        veryslow.scheduleWithFixedDelay(
+        verySlow.scheduleWithFixedDelay(
             catchAllRunnable {
                 fjob()
             },

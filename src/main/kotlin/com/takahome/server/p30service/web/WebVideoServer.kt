@@ -17,11 +17,11 @@ import com.takahome.server.jcommon.logging.ErrorCollector.Companion.getErrorColl
 import com.takahome.server.p30service.CommonServiceIfc
 import com.takahome.server.p30service.YvTotalReport
 import com.takahome.server.p30service.etc.appEnvInstance
-import com.takahome.server.p30service.web.compo.general_bottom_links
+import com.takahome.server.p30service.web.compo.generalBottomLinks
 import com.takahome.server.p30service.web.etc.fdemo_main
 import com.takahome.server.p30service.web.etc.route_api_counter
 import com.takahome.server.p30service.web.html.GenCtxIfc
-import com.takahome.server.p30service.web.html.IPublicFlag
+import com.takahome.server.p30service.web.html.PublicFlagIfc
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.appPara
 import com.takahome.server.p33download.config.AppConfigJson
@@ -128,7 +128,7 @@ object VideoServer : VideoServerRoutes() {
 
                             div(classes = "bottom") {
                                 unsafe {
-                                    +general_bottom_links(pf)
+                                    +generalBottomLinks(pf)
                                 }
                             }
 
@@ -175,7 +175,7 @@ object VideoServer : VideoServerRoutes() {
         })
 
         app.getAndPost("$PRE/public/api/report", Handler { ctx: Context ->
-            route_api_report(ctx, gctx = object : IPublicFlag {
+            route_api_report(ctx, gctx = object : PublicFlagIfc {
                 override val public_flag: Boolean = true
             })
         })

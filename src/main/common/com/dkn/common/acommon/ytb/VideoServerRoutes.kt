@@ -1,3 +1,5 @@
+@file:Suppress("FunctionName", "PropertyName", "LocalVariableName")
+
 package com.dkn.common.acommon.ytb
 
 import com.dkn.common.acommon.ktx_json_pretty
@@ -10,13 +12,14 @@ import kotlin.time.Duration.Companion.hours
 //下面注解不能改动。
 //@JsExport
 open class VideoServerRoutes {
+
     val PRE: String get() = site_prefix
+
     val appPRE get() = PRE
 
     private val Ytb = "y"
 
     val TAKA get() = "TAKA"
-
 
     fun js_myplayer_url() = "${url_takahome_static()}/my_player/my_player.js"
 
@@ -30,7 +33,7 @@ open class VideoServerRoutes {
 
     fun yv_video_search_pubic(website: String = "") = "${website.trim()}${PRE}/public/search"
 
-    private val VENC_VER by lazy {
+    val VENC_VER by lazy {
         //这是常量。CS两端共享的。如果变动 必须编译客户端。
         "V02"
     }
@@ -46,12 +49,6 @@ open class VideoServerRoutes {
          */
         return "${PRE}/public/$Ytb/${yv_video_action_dir_part(yvid, action = action)}/default.mpd"
     }
-
-//    fun yv_audio_dir_part(yvid: String): String {
-//        return "audio_${VENC_VER}_$yvid"
-//
-//    }
-
 
     fun yv_video_action_dir_part(yvid: String, action: String): String {
         /*
@@ -75,19 +72,17 @@ open class VideoServerRoutes {
         /*
         路径中两个yvid
         是考虑到mpd的分片文件 m4s 的获取 可能指向相对路径。所以需要这种结构，方便设计 m4s文件的路径。
-
-
         给javalin做路由mapping的时候
         一个是 /a/b/c/d.mpd
         一个是 /a/b/c/{file}
         这两个映射会互相冲突吗
 
          */
-//        val action = action ?: "video"
         return "${PRE}/public/$Ytb/${yv_video_action_dir_part(yvid, action = action)}/${segment}"
     }
 
     fun yv_image_url(yvid: String) = "${PRE}/api/$Ytb/video/${yvid}.webp"
+
     fun yv_image_url_public(yvid: String): String {
         return "${PRE}/public/$Ytb/img_enc/${yvid}_i"
     }
@@ -116,7 +111,6 @@ open class VideoServerRoutes {
         12.hours.inWholeSeconds.toInt()
     }
 
-
     val search_tpl_data: List<KtTemplateCategory> by lazy {
         val VER = 1
         when (VER) {
@@ -139,14 +133,15 @@ open class VideoServerRoutes {
     lateinit var _client_store: ClientStore
     fun client_set_store(ts: ClientStore) {
         /*
-        这是一个实验。尝试看能否通过ts将接口的实现 注入到kt代码之中。已经可以正常使用。
+        这是一个实验。尝试看能否通过 ts代码 将接口的实现 注入到kt代码之中。已经可以正常使用。
         该接口只能从ts客户端调用。
          */
         _client_store = ts
 
         val cinfo = ts.client_info()
-        val sprefix = cinfo.pathname.split("/").first { it.trim().isNotEmpty() }
-        site_prefix = "/$sprefix"
+        //浏览器prefix来源于pathname第一个目录层级的名称。这个规则不变。
+        val prefix = cinfo.pathname.split("/").first { it.trim().isNotEmpty() }
+        site_prefix = "/$prefix"
 
         ts.log("step47154 site_prefix $site_prefix ${ts.hello()}")
 
@@ -162,9 +157,16 @@ open class VideoServerRoutes {
 
     companion object {
         /*
-        这个改为外部注入。服务端以及客户端都需要注入。因为是全局变量，不要使用类变量。
+        这个必须外部注入。服务端以及客户端都需要注入。是全局变量，不要使用类变量。
 
-        //    val PRE by lazy { "/takahome" }
+        服务端来自配置文件。目前仅仅使用缺省值。
+
+        客户端是如何注入的？数据从何处来？
+            在函数中 client_set_store 初始化。
+            浏览器prefix来源于pathname第一个目录层级的名称。这个规则不变。不需要从服务端注入页面数据。
+
+        val PRE by lazy { "/takahome" }
+
         */
         lateinit var site_prefix: String
     }
@@ -178,7 +180,11 @@ class ClientPageContext(
     val hello: String = "HelloABC",
     val cats: List<KtTemplateCategory> = listOf(),
 
-    ) {
+) {
+    /*
+    这个类会在每个页面之中 传递给客户端js之中。
+
+     */
     companion object {
 
         val dummy by lazy {
@@ -191,12 +197,16 @@ class ClientPageContext(
 }
 
 
-private val appc get() = AppCommon.curr_obj()
+private val _appc get() = AppCommon.curr_obj()
 
 //@JsExport
 fun client_page_context(s: String) {
-    fun String.encodeBase64() = appc.routes._client_store.encodeBase64Utf8(this)
-    fun String.decodeBase64() = appc.routes._client_store.decodeBase64Utf8(this)
+    /*
+    该函数仅仅在客户端编译为js运行。不会在服务端调用。
+
+     */
+    fun String.encodeBase64() = _appc.routes._client_store.encodeBase64Utf8(this)
+    fun String.decodeBase64() = _appc.routes._client_store.decodeBase64Utf8(this)
 
     val serializer = ClientPageContext.serializer()
 //    val s_default by lazy {
@@ -205,7 +215,7 @@ fun client_page_context(s: String) {
     val s = s
     val decodedS = s.decodeBase64()
     val pctx = ktx_json_pretty.decodeFromString(serializer, decodedS)
-    appc.routes.pageContext = pctx
+    _appc.routes.pageContext = pctx
 }
 
 

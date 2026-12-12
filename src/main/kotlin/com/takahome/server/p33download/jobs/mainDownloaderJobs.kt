@@ -16,7 +16,7 @@ import com.takahome.server.p33download.ytdlp.video.fgen_small_mp4
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration.Companion.minutes
 
-fun main_downloader_jobs() {
+fun mainDownloaderJobs() {
 
     /*
     ScheduledExecutorService中 scheduleAtFixedRate其中的任务 如何统一记录其中抛出的异常到日志中

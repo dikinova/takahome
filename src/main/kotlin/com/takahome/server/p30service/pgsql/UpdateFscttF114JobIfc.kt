@@ -21,7 +21,7 @@ import org.jooq.impl.DSL
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
-interface F114JobIfc {
+interface UpdateFscttF114JobIfc {
 
 
     private fun f_calculate_batch_size(items: MutableList<Fsitem>): Int {
@@ -82,7 +82,7 @@ interface F114JobIfc {
 
     }
 
-    fun f114_update_fsctt() {
+    fun updateFsctt() {
         /*
         这个函数的运行时间很短，一般不超过5秒钟。
         在empty的情况下，大概3秒钟就可以结束。

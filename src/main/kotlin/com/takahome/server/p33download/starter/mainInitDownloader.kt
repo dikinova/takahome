@@ -4,9 +4,8 @@ import com.dkn.jvm.dcommon.AT2
 import com.takahome.installer.InstallAppIfc.Companion.RunLevel59_InitDownloaderOK
 import com.takahome.server.jcommon.TakaServerLogEvent
 import com.takahome.server.main.appSetRunLevel
-import com.takahome.server.p33download.AppContext
 import com.takahome.server.p33download.appPara
-import com.takahome.server.p33download.jobs.main_downloader_jobs
+import com.takahome.server.p33download.jobs.mainDownloaderJobs
 
 fun mainInitDownloader() {
 
@@ -35,7 +34,7 @@ fun mainInitDownloader() {
 
 
 
-    main_downloader_jobs()
+    mainDownloaderJobs()
 
     appSetRunLevel(RunLevel59_InitDownloaderOK)
 

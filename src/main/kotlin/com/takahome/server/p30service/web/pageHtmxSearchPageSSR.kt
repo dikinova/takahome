@@ -7,8 +7,8 @@ import com.dkn.common.acommon.ytb.base64_encode_str
 import com.dkn.jvm.bcommon.appLogger
 import com.dkn.jvm.ytbtool.YtbMetaJson
 import com.dkn.jvm.ytbtool.toYtbIdJava
-import com.takahome.server.p30service.web.compo.general_bottom_links
-import com.takahome.server.p30service.web.html.IPublicFlag
+import com.takahome.server.p30service.web.compo.generalBottomLinks
+import com.takahome.server.p30service.web.html.PublicFlagIfc
 import com.takahome.server.p33download.appCtx
 import com.takahome.server.p33download.appPara
 import com.takahome.server.p33download.repo.YtbRepoBag2026
@@ -201,7 +201,7 @@ fun renderSearchPage(ctx: Context, pubflag: Boolean) {
             div(classes = "bottom") {
 
                 unsafe {
-                    +general_bottom_links(object : IPublicFlag {
+                    +generalBottomLinks(object : PublicFlagIfc {
                         override val public_flag: Boolean = pubflag
                     }
                     )

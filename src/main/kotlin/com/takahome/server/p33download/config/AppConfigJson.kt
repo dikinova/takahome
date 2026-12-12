@@ -110,19 +110,22 @@ class AppConfigJson(
     val resolution_gen_small_to: Int = 360,
 
 
-
 //    val http_js_dummy_allocate: Int = 256,//MB
 
     override val meili_host_url: String = "http://192.168.0.142:7700",
     override val meili_host_apikey: String = "hellomeili",
 
     /*
-    结尾不要包括/字符
+
+    todo check: 结尾不要包括/字符
+
      */
     val url_public_prefix: String = "",
 
     /*
     这是什么作用？
+
+    目前并没有用到。使用的缺省值。
 
      */
     val url_lan_prefix: String = "",
@@ -326,6 +329,11 @@ class AppConfigJson(
         val ENVKEY_host_ip = "TKH_HOST_IP"
 
         val ENVKEY_TKH_HTTP_PROXY = "TKH_HTTP_PROXY"
+        val ENVKEY_TKH_JobPeriodRatio: String
+            get() {
+                //用于调试时加速的变量 加速某些job的等待时间的。缺省值1. 很少用到。
+                return "TKH_JOBPERIOD_RATIO"
+            }
 
         val docker_hostip_default = "host.docker.internal"
 
@@ -339,8 +347,8 @@ class AppConfigJson(
 
 
         fun getEnvJobspanRatio(): Double {
-            val k = "TKH_JOBPERIOD_RATIO"
-            return getEnvNN(k).toDouble()
+            val k = ENVKEY_TKH_JobPeriodRatio
+            return getEnvStr(k, "1.0").toDouble()
         }
 
 

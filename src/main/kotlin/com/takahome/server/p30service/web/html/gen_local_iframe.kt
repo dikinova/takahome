@@ -22,12 +22,12 @@ http://192.168.0.142:5244/ytb_video/z_all_videos/ad/%5BAsEbPhfOmd0%5D/%5BAsEbPhf
 }
 
 
-interface IPublicFlag {
+interface PublicFlagIfc {
     val public_flag: Boolean
 
 }
 
-interface GenCtxIfc : IPublicFlag {
+interface GenCtxIfc : PublicFlagIfc {
     val load_video: Boolean
 
     val action: VideoActionType
